@@ -1,25 +1,20 @@
 # Feed audit
 
-2026-11-29T00:48+00:00 · **WARN** · Published, with warnings.
+2026-11-29T19:31+00:00 · **WARN** · Published, with warnings.
 
-## WARN: Read 1786 of the 6874 company boards due this run.
+## WARN: Read 1120 of the 5761 company boards due this run.
 
 - What the feed did: Boards not read keep their jobs for a few days.
 - What to do: Check direct.adapter_health for failing or late systems.
 
-## INFO: 1 linkedin job(s) left the feed without a confirmed closing.
-
-- What the feed did: Left out (too few to suggest a broken reader).
-  - DLA Piper: Sr FP&A Analyst
-
-## INFO: 694 jobs are shown from earlier runs (287 on unchanged boards not due for a read, 227 job-site listings past the 3-day search window, 128 missed by this run only, 52 not shown by their source for 2+ days); the oldest was last confirmed 2026-11-25.
+## INFO: 360 jobs are shown from earlier runs (227 job-site listings past the 3-day search window, 79 on unchanged boards not due for a read, 31 missed by this run only, 23 not shown by their source for 2+ days); the oldest was last confirmed 2026-11-25.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - Passage Health: Customer Strategy & Operations Specialist (last 2026-11-27)
   - Revin: Implementation Specialist (last 2026-11-26)
   - TMS LLC: Grants Data and Analytics Specialist | Remote | In-Person Interview | Local to Indiana (last 2026-11-27)
-  - TIAA: TIAA Ventures - Finance & Operations (last 2026-11-25)
-  - Fifth Third Bank: Associate Payments Strategist - Financial Institutions Group (last 2026-11-27)
+  - Armory: Strategy & Product Operations (All Levels) (last 2026-11-27)
+  - Pyrovio: Analyst (last 2026-11-27)
 
 ## INFO: 59 sets of rows share employer, title, place and description.
 
