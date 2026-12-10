@@ -1,0 +1,57 @@
+name: Question sheets
+
+on:
+  schedule:
+    - cron: "17 10 * * *"             # about 5:17am New York time (EST), before the day's feed runs
+  workflow_dispatch:                  # "Run workflow" button
+
+permissions: {}                       # nothing by default; each job asks only for what it needs
+
+concurrency:
+  group: questions
+  cancel-in-progress: false
+
+jobs:
+  fetch:                              # our own code only, stdlib only (questions.py + ats.py); reads public question sheets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m unittest tests.test_questions
+      - run: python -I questions.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: questions
+          path: questions.json
+          retention-days: 3
+
+  publish:                            # only job that can write; runs no third-party Python
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8.0.2
+        with:
+          name: questions
+      - name: Save questions.json
+        run: |
+          git config user.name "job-feed"
+          git config user.email "job-feed@users.noreply.github.com"
+          python3 -c "import json; d=json.load(open('questions.json')); assert isinstance(d.get('jobs'), dict) and d['jobs']"
+          git add questions.json
+          git commit -m "Update questions" || echo "No changes"
+          for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase origin main || exit 1; done
+          exit 1
