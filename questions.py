@@ -13,7 +13,8 @@ import os
 import sys
 from datetime import datetime, timezone
 
-import ats
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python -I leaves the script's folder off the path
+import ats  # noqa: E402
 
 MAX_JOBS = 450            # Greenhouse rows in jobs.csv, best fit first (393 on Dec 10); 8 requests a second: about a minute
 DESC_CAP = 400            # a question's description sometimes carries the real question; the rest is boilerplate
