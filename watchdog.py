@@ -70,6 +70,19 @@ def _f(level, key, title, todo=""):
     return {"level": level, "key": key, "title": title, "todo": todo}
 
 
+def gated(run):
+    """v12b: a scheduled try the gate job turned away (scrape.yml tries hourly): success in under 3 minutes. A real run takes
+    15+ minutes (tests, then the collect), so these are not runs for the watchdog's purposes."""
+    if run.get("status") != "completed" or run.get("conclusion") != "success":
+        return False
+    try:
+        t0 = datetime.fromisoformat(str(run.get("run_started_at") or run.get("created_at")).replace("Z", "+00:00"))
+        t1 = datetime.fromisoformat(str(run.get("updated_at")).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return (t1 - t0).total_seconds() < 180
+
+
 def check(status, runs, now, failure=None, collect_minutes=None):
     """Findings, red first. status: feed_status.json; runs: the API's workflow_runs (newest first)."""
     out = []
@@ -208,7 +221,8 @@ def main():
         print("no GITHUB_TOKEN / GITHUB_REPOSITORY: nothing to do")
         return 0
     now = datetime.now(timezone.utc)
-    runs = gh("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs?per_page=8", token).get("workflow_runs", [])
+    runs = gh("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs?per_page=40", token).get("workflow_runs", [])
+    runs = [r for r in runs if not gated(r)][:8]        # v12b: hourly tries the gate turned away are not runs
     try:
         status = json.load(open("feed_status.json", encoding="utf-8"))
     except (OSError, ValueError):

@@ -2,7 +2,10 @@ name: Scrape jobs
 
 on:
   schedule:
-    - cron: "41 11,15,19,23 * * *"   # about 6:41am, 10:41am, 2:41pm, 6:41pm New York time (EST)
+    # v12b (Dec 10): GitHub fired only 1-2 of the 4 daily schedules from Nov 26 (every run that started succeeded). Now a try
+    # every hour from about 6:41am to 9:41pm New York time (EST); the gate job lets a scheduled try through only when the
+    # published feed is GATE_HOURS old, so it still publishes about 4 times a day and a dropped trigger is made up within an hour.
+    - cron: "41 0-2,11-23 * * *"
   workflow_dispatch:                  # "Run workflow" button
 
 permissions: {}                       # nothing by default; each job asks only for what it needs
@@ -12,7 +15,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:                               # our own code, stdlib only: is a scheduled try due? ("Run workflow" always runs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: main                   # the feed as published now, not as it was when the trigger fired
+          persist-credentials: false
+      - id: due
+        run: python -I gate.py
+
   collect:                            # runs third-party code (JobSpy), so it can read the repo but never write to it
+    needs: gate
+    if: ${{ needs.gate.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     permissions:
