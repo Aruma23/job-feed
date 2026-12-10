@@ -102,6 +102,10 @@ def check(status, runs, now, failure=None, collect_minutes=None):
         elif due + late >= 20 and read == 0:
             out.append(_f("red", f"system-zero-{prov}", f"{prov}: 0 boards read ({due} due, {late} out of time).",
                           "A whole application system is silent: format change, block, or starved by the sweep budget."))
+        elif h.get("state") == "degraded" and prov in ("workday", "oracle") and h.get("coverage") is not None \
+                and h["coverage"] < 0.25:      # v12 (Dec 10): Workday read 6% of its due boards for 9 days behind amber noise
+            out.append(_f("red", f"system-starved-{prov}", f"{prov} starved: {h.get('why')}",
+                          "Throttled or out of time: see direct.requests_by_system, adapter_health and workday_searches."))
         elif h.get("state") == "degraded":
             out.append(_f("amber", f"system-degraded-{prov}", f"{prov} degraded: {h.get('why')}", "See direct.adapter_health."))
     due, ok = d.get("boards_due"), d.get("boards_ok")

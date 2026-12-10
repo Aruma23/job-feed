@@ -50,6 +50,32 @@ _LOCK = threading.Lock()
 _NEXT = {}
 
 
+class Throttled(Exception):
+    """v12 (Dec 10): a Workday or Oracle host kept answering 429/503 this run, so it is left alone until the next run."""
+
+
+BREAKER_LIMIT = 2          # throttled answers from one Workday / Oracle host before it is left alone for the rest of the run
+_THROTTLES = {}
+BROKEN = set()             # hosts left alone this run (reset by reset_run at the start of each sweep)
+DEADLINE = 0.0             # set by discover.sweep: no retry wait and no new Workday search runs past it (0 = no deadline)
+
+
+def reset_run():
+    global DEADLINE
+    with _LOCK:
+        _THROTTLES.clear()
+        BROKEN.clear()
+    DEADLINE = 0.0
+
+
+def past_deadline(extra=0.0):
+    return bool(DEADLINE) and time.time() + extra > DEADLINE
+
+
+def _breakable(key):
+    return any(key == s or key.endswith("." + s) for s in PER_HOST)
+
+
 def _provider(url):
     host = urllib.parse.urlsplit(url).netloc.lower().split(":")[0]
     for suffix, rps in LIMITS:
@@ -104,6 +130,8 @@ def http(url, data=None, method=None, tries=3, timeout=TIMEOUT, want_json=True, 
     key, rps = _provider(url)
     last = None
     for i in range(tries):
+        if key in BROKEN:                      # v12: this host is throttling us; asking again only adds waits
+            raise Throttled(key)
         _wait_turn(key, rps)
         _count(key, "requests")
         req = urllib.request.Request(url, data=body, method=method or ("POST" if body else "GET"),
@@ -127,6 +155,14 @@ def http(url, data=None, method=None, tries=3, timeout=TIMEOUT, want_json=True, 
             last = HttpError(e.code, url)
             if e.code in (429, 503):
                 _count(key, "throttled")
+                if _breakable(key):            # v12: a per-employer host (Workday, Oracle) gets BREAKER_LIMIT tries a run
+                    with _LOCK:
+                        _THROTTLES[key] = _THROTTLES.get(key, 0) + 1
+                        if _THROTTLES[key] >= BREAKER_LIMIT:
+                            BROKEN.add(key)
+                    if key in BROKEN:
+                        _count(key, "failed")
+                        raise Throttled(key)
                 wait = min(60.0, _retry_after(e.headers) or _backoff(i + 1))
                 _hold(key, wait)
             else:
@@ -137,6 +173,8 @@ def http(url, data=None, method=None, tries=3, timeout=TIMEOUT, want_json=True, 
             last = e
             wait = _backoff(i)
         if i < tries - 1:
+            if past_deadline(wait):            # v12: the sweep's time is up; don't sleep past it to retry
+                break
             _count(key, "retries")
             time.sleep(wait)
     _count(key, "failed")
@@ -467,21 +505,41 @@ def workday(spec, want, get=http):
     api = f"{base}/wday/cxs/{tenant}/{site}"
     seen, out = set(), Jobs()
     out.complete = False                      # searches, not the whole board: a missing job is checked on its own page
+    out.searches = [0, len(WORKDAY_SEARCHES)]  # v12: searches finished / searches meant to run
+    out.cut = ""                              # v12: why the read stopped early: throttled | out of time | a search failed
+    out.qstats = {}                           # v12: per search: [listing requests, jobs the filters kept]
     for q in WORKDAY_SEARCHES:
+        if past_deadline():
+            out.cut = out.cut or "out of time"
+            break
         total = None
         seen_pages = set()
+        stop = done = False
+        qs = out.qstats.setdefault(q, [0, 0])
         for page in range(WORKDAY_PAGES):
+            if page and past_deadline():
+                out.cut, stop = "out of time", True
+                break
+            qs[0] += 1
             try:
                 data = get(f"{api}/jobs", data={"appliedFacets": {}, "limit": 20, "offset": 20 * page, "searchText": q})
+            except Throttled:
+                out.cut, stop = "throttled", True
+                break
             except HttpError as e:
                 if e.code in (404, 400, 422) and not out and page == 0 and q == WORKDAY_SEARCHES[0]:
                     raise
+                if e.code in (429, 503):       # v12: the host is throttling: the next search would hit the same wall
+                    out.cut, stop = "throttled", True
+                else:
+                    out.cut = out.cut or "a search failed"
                 break
             if total is None:
                 total = int(data.get("total") or 0)        # only the first page carries the real total
             postings = data.get("jobPostings") or []
             page_ids = tuple(str(j.get("externalPath") or "") for j in postings)
             if not page_ids or page_ids in seen_pages:
+                done = True
                 break                                      # empty page or API ignored the offset; duplicates across queries do not stop paging
             seen_pages.add(page_ids)
             for j in postings:
@@ -492,6 +550,7 @@ def workday(spec, want, get=http):
                 job = {"id": f"workday:{path.split('_')[-1]}", "title": j.get("title", ""), "company": tenant, "location": j.get("locationsText", ""),
                        "remote": "remote" in str(j.get("locationsText", "")).lower(), "url": f"{base}/{site}{path}", "posted": wd_posted(j.get("postedOn")), "description": ""}
                 if want(job):
+                    qs[1] += 1
                     try:
                         d = get(f"{api}{path}").get("jobPostingInfo") or {}
                         job["description"] = text_of(d.get("jobDescription"))
@@ -503,7 +562,18 @@ def workday(spec, want, get=http):
                         pass
                 out.append(job)
             if 20 * (page + 1) >= (total or 0):
+                done = True
                 break
+        else:
+            done = True                                    # read every page allowed
+        if done:
+            out.searches[0] += 1
+        if stop:
+            break
+    if out.cut == "throttled" and not out:
+        raise Throttled(base)                              # nothing read: not a read, not a failure
+    if out.searches[0] == out.searches[1]:
+        out.cut = ""
     return out
 
 

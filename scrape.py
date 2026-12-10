@@ -100,6 +100,10 @@ LOCATION = "New York, NY"
 DISTANCE_MILES = 30          # covers Jersey City, Hoboken and Stamford
 HOURS_OLD = 72               # postings from the last 3 days (the best odds)
 KEEP_DAYS = 4                # keep a job this long after it was last seen, so a failed run loses nothing
+UNREAD_KEEP_DAYS = 14        # v12: a company-board job whose board hasn't been read since it was last seen (reader throttled
+                             # or out of time) is kept this long, held unconfirmed; its own page is checked when possible
+UNREAD_CHECKS = 25           # v12: such jobs checked on their own page each run, best fit first
+UNREAD_CHECK_SECONDS = 120   # v12: and never for longer than this (a slow Workday host must not stretch collect)
 DESC_CAP = 6000
 
 # (site, search, results). Each search is tried on its own; a failure skips only that search.
@@ -259,6 +263,47 @@ def merge(previous, fresh, today, index_out=None):
         idx.update(slot, merged)
     cutoff = (datetime.fromisoformat(today) - timedelta(days=KEEP_DAYS)).date().isoformat()
     return [r for r in idx.rows if r["last_seen"] >= cutoff]
+
+
+def unread_since(db, board, row):
+    """v12: the date of the board's last complete read when it hasn't been read completely since this job was last seen
+    (so the job's absence was never observed), else "". A board read after that day and not listing the job, or a board the
+    feed no longer has, keeps the KEEP_DAYS rule."""
+    info = ((db or {}).get("boards") or {}).get(board or "")
+    if not info:
+        return ""
+    ok, seen = str(info.get("ok") or "")[:10], str(row.get("last_seen") or "")[:10]
+    if not seen or (ok and ok > seen):
+        return ""
+    return ok or "never"
+
+
+def keep_unread(unread, rows, closed, today, get, budget):
+    """v12: jobs older than KEEP_DAYS on boards the reader hasn't reached since. Best fit first, up to `budget` are asked on
+    their own page: gone -> closed, up -> current; the rest are kept unconfirmed (held at C, never auto-queued) with the reason."""
+    import ats
+    n_closed = n_open = n_checks = 0
+    t_end = time.time() + UNREAD_CHECK_SECONDS
+
+    def fit(x):
+        try:
+            return -float(x[1].get("fit_score") or 0)
+        except ValueError:
+            return 0.0
+    for k, r, since in sorted(unread, key=fit):
+        v = None
+        if get and n_checks < budget and time.time() < t_end:
+            n_checks += 1
+            v = ats.still_open(r.get("job_url"), get)
+        if v is False:
+            closed.append(k)
+            n_closed += 1
+        elif v:
+            rows[k] = dict(r, last_seen=today, _confirm="current")
+            n_open += 1
+        else:
+            rows[k] = dict(r, _unread_since=since)
+    return len(unread) - n_closed - n_open, n_closed, n_open, n_checks
 
 
 def verdict(row, cache=None):
@@ -446,6 +491,8 @@ def direct_step(agg_rows, prev_direct, today, db_path, get=None, resolve=None, c
             put(j, held)
     kept_old, closed, checks, still, reclassified, kept_skipped = 0, [], 0, 0, [], 0
     cutoff = (datetime.fromisoformat(today) - timedelta(days=KEEP_DAYS)).date().isoformat()
+    unread_cutoff = (datetime.fromisoformat(today) - timedelta(days=UNREAD_KEEP_DAYS)).date().isoformat()
+    unread = []
     for k, r in prev.items():
         if k in rows or k in held:
             continue
@@ -477,6 +524,11 @@ def direct_step(agg_rows, prev_direct, today, db_path, get=None, resolve=None, c
         if r.get("last_seen", today) >= cutoff:        # board unreadable, or no answer: keep it a while
             rows[k] = r
             kept_old += 1
+        elif r.get("last_seen", "") >= unread_cutoff:
+            since = unread_since(db, b or r.get("_board", ""), r)
+            if since:                                   # v12: absence not observed: the reader never got back to the board
+                unread.append((k, r, since))
+    kept_unread_board, unread_closed, unread_open, unread_checks = keep_unread(unread, rows, closed, today, get, UNREAD_CHECKS)
     held_ok = True
     try:                                            # the saved review queue: carried until reviewed or shown to be gone
         stats["held"] = backlog.carry(db, held, rows, ok_boards, D.SKIPPED, D.PRESENT, today, ats.board_of,
@@ -496,6 +548,8 @@ def direct_step(agg_rows, prev_direct, today, db_path, get=None, resolve=None, c
     stats["reclassified"] = len(reclassified)
     stats["rows_direct"] = len(out)
     stats["kept_unread"] = kept_old
+    stats["kept_unread_board"] = kept_unread_board
+    stats["unread_board_checks"] = {"checked": unread_checks, "closed": unread_closed, "open": unread_open}
     stats["kept_not_due"] = kept_skipped
     stats["closed_confirmed"] = len(closed)
     stats["still_open_checked"] = checks

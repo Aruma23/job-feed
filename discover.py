@@ -36,6 +36,8 @@ SEEDS = "seeds.txt"
 PROBE_BUDGET = 30          # company names tried per run
 CC_VERIFY = 80             # Common Crawl candidates checked per run (Workday ones count three times: heavier)
 SWEEP_SECONDS = 15 * 60    # time for reading boards (12 until Nov 14: collect ran 30.5 of its 50 min with Workday back)
+SWEEP_GRACE = 90           # v12: a board already started may run this long past the budget; then no retry or new search starts
+DAILY_SYSTEMS = ("workday", "oracle")   # v12: search-based systems meant to be read once a day (due())
 DESC_CAP = 6000
 
 # ---- the same rules the tracker's finder uses (engine CFG), so the feed carries what the finder would keep ----
@@ -425,8 +427,29 @@ def adapter_health(db, today, per):
     fail (4+), or half of its kept jobs (5+) lack a description or location. db["adapters"] remembers since when."""
     mem = db.setdefault("adapters", {})
     out, bad = {}, []
+    try:
+        ages = read_age(db, today)
+    except Exception:
+        ages = {}
     for prov, h in sorted(per.items()):
         why = []
+        att = h["due"] + h["late"]
+        if prov in DAILY_SYSTEMS and att >= 10:
+            # v12 (Dec 10): Workday read 23 of 390 due boards a run for 9 days (297 of 322 NYC-listing boards 4+ days old) and
+            # stayed "ok", because only a system reading zero boards was flagged. A daily system is degraded when it reads under
+            # half of its due boards and a quarter of its NYC-listing boards are 4+ days old.
+            ra = ages.get(prov) or {}
+            stale, nb = int(ra.get("over_4_days") or 0), int(ra.get("boards") or 0)
+            if h["read"] < 0.5 * att and stale >= max(5, 0.25 * nb):
+                bits = [f"read {h['read']} of {att} boards due ({round(100 * h['read'] / att)}%)",
+                        f"{stale} of {nb} NYC-listing boards 4+ days old"]
+                if h.get("throttled"):
+                    bits.append(f"{h['throttled']} boards stopped by throttling")
+                if h.get("partial"):
+                    bits.append(f"{h['partial']} read in part")
+                if h.get("throttled_requests"):
+                    bits.append(f"{h['throttled_requests']} throttled answers")
+                why.append(", ".join(bits))
         if h["drops"] >= 2 and h["drops"] >= 0.3 * max(1, h["read"]):
             why.append(f"{h['drops']} of {h['read']} boards suddenly shrank")
         if h["due"] >= 4 and h["failed"] >= 0.5 * h["due"]:
@@ -443,6 +466,8 @@ def adapter_health(db, today, per):
             m.update(state=state, since=today)
         m.update(last=today, why="; ".join(why))
         out[prov] = dict(h, state=state, since=m["since"], why=m["why"])
+        if att:
+            out[prov]["coverage"] = round(h["read"] / att, 2)
         if why:
             bad.append(prov)
     return out, bad
@@ -450,7 +475,8 @@ def adapter_health(db, today, per):
 
 def _h(per, b):
     return per.setdefault(b.split(":")[0], {"due": 0, "read": 0, "failed": 0, "drops": 0, "repeated": 0, "kept": 0, "no_desc": 0,
-                                            "no_loc": 0, "no_link": 0, "skipped": 0, "new": 0, "late": 0})
+                                            "no_loc": 0, "no_link": 0, "skipped": 0, "new": 0, "late": 0, "throttled": 0,
+                                            "partial": 0})
 
 
 def sweep(db, today, stats, get=ats.http, seconds=SWEEP_SECONDS):
@@ -475,12 +501,17 @@ def sweep(db, today, stats, get=ats.http, seconds=SWEEP_SECONDS):
     rates = system_rates(db)
     boards.sort(key=lambda b: priority(db["boards"][b], today, rates.get(b.split(":")[0], RATE_PRIOR[0] / RATE_PRIOR[1]) if rates else None))
     rows, borderline, ok_boards, failed = [], [], {}, []
+    wd_searches = {}
+    ats.reset_run()
+    ats.DEADLINE = t0 + seconds + SWEEP_GRACE
 
     def one(b):
         if time.time() - t0 > seconds:
             return b, None, "out of time"
         try:
             return b, ats.fetch_board(b, want, get), ""
+        except ats.Throttled:
+            return b, None, "throttled"
         except Exception as e:
             return b, None, f"{type(e).__name__}: {str(e)[:100]}"
 
@@ -498,6 +529,7 @@ def sweep(db, today, stats, get=ats.http, seconds=SWEEP_SECONDS):
     finally:
         for ex in exs:
             ex.shutdown(wait=True)
+        ats.DEADLINE = 0.0
     for b, jobs, err in results:
         info = db["boards"][b]
         h = _h(per, b)
@@ -506,6 +538,10 @@ def sweep(db, today, stats, get=ats.http, seconds=SWEEP_SECONDS):
         else:
             h["due"] += 1
         if jobs is None:
+            if err == "throttled":             # v12: the host said slow down; not the board's fault, so not a failure
+                h["throttled"] += 1
+                info["throttled"] = today
+                continue
             if err != "out of time":
                 info["fails"] = info.get("fails", 0) + 1
                 failed.append(b)
@@ -513,6 +549,7 @@ def sweep(db, today, stats, get=ats.http, seconds=SWEEP_SECONDS):
                 footprint.after_failure(info, err, run)
             continue
         h["read"] += 1
+        cut, qstats = getattr(jobs, "cut", ""), getattr(jobs, "qstats", None)   # v12: guard() returns a plain copy
         jobs, complete, note = guard(info, jobs)
         suspect = note.startswith("sudden drop")
         if note == "repeated pages":
@@ -520,7 +557,15 @@ def sweep(db, today, stats, get=ats.http, seconds=SWEEP_SECONDS):
         if suspect:
             h["drops"] += 1
             drops.append(f"{b}: {note}")
-        info.update(ok=today, fails=0, polls=info.get("polls", 0) + 1)
+        if cut:                                 # v12: some searches never ran: the board stays due (oldest first next run)
+            h["partial"] += 1
+            info.update(fails=0, polls=info.get("polls", 0) + 1, part=today, part_why=cut)
+        else:
+            info.update(ok=today, fails=0, polls=info.get("polls", 0) + 1)
+        for q, (n, k) in (qstats or {}).items():
+            a = wd_searches.setdefault(q, [0, 0])
+            a[0] += n
+            a[1] += k
         ok_boards[b] = complete
         if complete:
             PRESENT[b] = freshness.board_keys(jobs) | {j["id"] for j in jobs}
@@ -546,7 +591,13 @@ def sweep(db, today, stats, get=ats.http, seconds=SWEEP_SECONDS):
             h["no_desc"] += 0 if (j.get("description") or "").strip() else 1
             h["no_loc"] += 0 if (j.get("location") or "").strip() else 1
             h["no_link"] += 0 if str(j.get("url") or "").startswith("http") else 1
+    fam = requests_by_system()
+    for prov, a in fam.items():
+        if prov in per:
+            per[prov]["throttled_requests"] = a["throttled"]
     health, degraded = adapter_health(db, today, per)
+    stats["requests_by_system"] = fam
+    stats["workday_searches"] = {q: {"requests": n, "kept": k} for q, (n, k) in wd_searches.items()}
     stats.update(boards_total=len(db["boards"]), boards_due=len(boards), boards_ok=len(ok_boards), boards_failed=len(failed),
                  failed_sample=failed[:8], sweep_seconds=round(time.time() - t0, 1), borderline=len(borderline),
                  boards_hot=sum(1 for i in db["boards"].values() if i.get("last_hit") and (date.fromisoformat(today) - date.fromisoformat(i["last_hit"])).days <= 14),
@@ -555,6 +606,28 @@ def sweep(db, today, stats, get=ats.http, seconds=SWEEP_SECONDS):
     learn_rates(db, stats["footprint"].get("by_system"))
     stats["system_rates"] = system_rates(db)
     return rows, ok_boards, borderline
+
+
+def requests_by_system():
+    """v12: Workday and Oracle requests summed over every employer host (feed_status kept only the 12 busiest hosts, so most
+    Workday tenants never showed), the hosts that throttled most, and the hosts left alone this run."""
+    out = {}
+    for key, v in list(ats.STATS.items()):
+        prov = "workday" if key.endswith("myworkdayjobs.com") else "oracle" if key.endswith("oraclecloud.com") else None
+        if not prov:
+            continue
+        a = out.setdefault(prov, {"hosts": 0, "requests": 0, "retries": 0, "throttled": 0, "failed": 0, "_t": []})
+        a["hosts"] += 1
+        for f in ("requests", "retries", "throttled", "failed"):
+            a[f] += v.get(f, 0)
+        if v.get("throttled"):
+            a["_t"].append((v["throttled"], key))
+    for prov, a in out.items():
+        a["throttled_hosts"] = [f"{k} {n}" for n, k in sorted(a.pop("_t"), reverse=True)[:5]]
+        gone = sorted(k for k in ats.BROKEN if (k.endswith("myworkdayjobs.com") if prov == "workday" else k.endswith("oraclecloud.com")))
+        a["left_alone"] = len(gone)
+        a["left_alone_sample"] = gone[:5]
+    return out
 
 
 def to_row(j, company, today):

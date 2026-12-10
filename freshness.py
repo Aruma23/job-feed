@@ -72,6 +72,9 @@ def assess(row, entry, fam, today, route_gone="", ):
         signals.append(f"reposted {len(earlier)} times in 6 months")
     if refreshed >= 3 and (since_change or 0) > 30:
         signals.append(f"re-dated {refreshed} times with no real change")
+    if row.get("_unread_since"):
+        s = row["_unread_since"]
+        signals.append(f"its board hasn't been read since {s}" if s != "never" else "its board hasn't been read in full yet")
     if route_gone:
         state, risk = "gone", "high"
         signals.insert(0, f"no longer listed on {route_gone}'s own board")
