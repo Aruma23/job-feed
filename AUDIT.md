@@ -1,13 +1,13 @@
 # Feed audit
 
-2026-12-11T00:34+00:00 · **WARN** · Published, with warnings.
+2026-12-11T09:51+00:00 · **WARN** · Published, with warnings.
 
-## WARN: Read 3648 of the 8070 company boards due this run.
+## WARN: Read 2551 of the 5569 company boards due this run.
 
 - What the feed did: Boards not read keep their jobs for a few days.
 - What to do: Check direct.adapter_health for failing or late systems.
 
-## INFO: 549 jobs are shown from earlier runs (218 on unchanged boards not due for a read, 138 job-site listings past the 3-day search window, 101 missed by this run only, 92 not shown by their source for 2+ days); the oldest was last confirmed 2026-12-07.
+## INFO: 293 jobs are shown from earlier runs (138 job-site listings past the 3-day search window, 70 not shown by their source for 2+ days, 46 missed by this run only, 39 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-07.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - Rowan: Integrated Marketing Analyst (last 2026-12-09)
@@ -16,7 +16,7 @@
   - SIXT: Rental Sales Agent (Battery Park) (last 2026-12-08)
   - Bank of America: Treasury Sales Associate I - Financial Institutions & Governments (FIG) Private Capital & Investment Management (last 2026-12-09)
 
-## INFO: 51 sets of rows share employer, title, place and description.
+## INFO: 50 sets of rows share employer, title, place and description.
 
 - What the feed did: Kept apart: employers sometimes post several seats with one description.
 - What to do: If the tracker shows these twice, tell Claude so identity can merge them.
