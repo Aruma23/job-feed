@@ -831,7 +831,10 @@ def main(scrape=None, out="jobs.csv", status_path="feed_status.json", now=None, 
     with open(status_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=1)
     rows, dup = unique_ids(rows)
-    if dup:
+    rows, same = same_text(rows)
+    if same:
+        summary["same_text_merged"] = same
+    if dup or same:
         summary["duplicate_ids_merged"] = dup
         with open(status_path, "w", encoding="utf-8") as f:
             json.dump(summary, f, indent=1)
@@ -873,6 +876,42 @@ def unique_ids(rows):
             continue
         seen[k] = r
         out.append(r)
+    return out, ({"count": len(ids), "ids": ids[:10]} if ids else {})
+
+
+def _text_key(r):
+    d = re.sub(r"[^a-z0-9]+", " ", str(r.get("description") or "").replace("\\n", " ").lower()).strip()
+    return (identity.title_ident(r.get("title")), d) if len(d) >= 400 else None
+
+
+def same_text(rows):
+    """Dec 12 (matching audit): one opening listed under two names or on two sites, with the same title and the same full
+    description, is one row. Lucky Brand and Aeropostale both carried Catalyst Brands' "Senior Finance Analyst FP&A"; MongoDB's
+    roles came once from LinkedIn and once from Greenhouse. Two rows that each carry a requisition ID from the employer's own
+    application system, and the IDs differ, are two openings and both stay (NBCUniversal posts several roles with one text).
+    The copy kept is the one with a requisition ID, then the better links; the other's source ids are kept on it.
+    Returns (rows, {"count", "ids"})."""
+    groups = {}
+    for i, r in enumerate(rows):
+        k = _text_key(r)
+        if k:
+            groups.setdefault(k, []).append(i)
+    drop, ids = set(), []
+    for idx in groups.values():
+        if len(idx) < 2:
+            continue
+        keep = []                                  # (index, req keys) of the openings kept in this group
+        for i in sorted(idx, key=lambda i: (-bool(identity.req_keys(rows[i])), -quality(rows[i]), i)):
+            rk = identity.req_keys(rows[i])
+            twin = next((j for j, jk in keep if not (rk and jk and not rk & jk)), None)
+            if twin is None:
+                keep.append((i, rk))
+                continue
+            first = rows[twin]
+            first["source_ids"] = ";".join(dict.fromkeys(identity.source_ids(first) + identity.source_ids(rows[i])))
+            drop.add(i)
+            ids.append(rows[i].get("id"))
+    out = [r for i, r in enumerate(rows) if i not in drop]
     return out, ({"count": len(ids), "ids": ids[:10]} if ids else {})
 
 
