@@ -1,27 +1,27 @@
 # Feed audit
 
-2026-12-11T09:51+00:00 · **WARN** · Published, with warnings.
+2026-12-12T04:31+00:00 · **WARN** · Published, with warnings.
 
-## WARN: Read 2551 of the 5569 company boards due this run.
+## WARN: Read 3286 of the 8685 company boards due this run.
 
 - What the feed did: Boards not read keep their jobs for a few days.
 - What to do: Check direct.adapter_health for failing or late systems.
 
-## INFO: 293 jobs are shown from earlier runs (138 job-site listings past the 3-day search window, 70 not shown by their source for 2+ days, 46 missed by this run only, 39 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-07.
+## INFO: 718 jobs are shown from earlier runs (334 on unchanged boards not due for a read, 154 job-site listings past the 3-day search window, 135 missed by this run only, 95 not shown by their source for 2+ days); the oldest was last confirmed 2026-12-08.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
-  - Rowan: Integrated Marketing Analyst (last 2026-12-09)
-  - NYS Unified Court System: Court Analyst (Human Resources), 37608 (last 2026-12-09)
-  - Amazon.com Services LLC: Sr. Financial Analyst, Amazon Ads, Amazon Ads (last 2026-12-08)
-  - SIXT: Rental Sales Agent (Battery Park) (last 2026-12-08)
-  - Bank of America: Treasury Sales Associate I - Financial Institutions & Governments (FIG) Private Capital & Investment Management (last 2026-12-09)
+  - MongoDB: Senior Financial Analyst (last 2026-12-10)
+  - YAI - Seeing Beyond Disability: G&A Financial Analyst (last 2026-12-09)
+  - The Cigna Group: Strategy Acceleration Office Value Management Principal (last 2026-12-09)
+  - PJT Partners: Analyst - Strategic Advisory (Power, Utilities & Renewables) (last 2026-12-09)
+  - Anthropic: Public Sector Partner Program Lead (last 2026-12-09)
 
-## INFO: 50 sets of rows share employer, title, place and description.
+## INFO: 51 sets of rows share employer, title, place and description.
 
 - What the feed did: Kept apart: employers sometimes post several seats with one description.
 - What to do: If the tracker shows these twice, tell Claude so identity can merge them.
-  - li-4498848498 / greenhouse:8462996 / greenhouse:8237572 (MongoDB: Senior Financial Analyst)
-  - li-4500033714 / greenhouse:8463001 / greenhouse:8417337 (MongoDB: Senior Financial Analyst)
-  - li-4500051031 / greenhouse:8462999 / greenhouse:8393141 (MongoDB: Senior Financial Analyst)
-  - in-f778ba17b15523fc / greenhouse:8462952 / greenhouse:8328622 (MongoDB: Financial Analyst, P&T)
+  - li-4498848498 / greenhouse:8462996 (MongoDB: Senior Financial Analyst)
+  - li-4500033714 / greenhouse:8463001 (MongoDB: Senior Financial Analyst)
+  - li-4500051031 / greenhouse:8462999 (MongoDB: Senior Financial Analyst)
   - in-f2a0926e690de053 / greenhouse:4660868006 (CoreWeave: Corporate Development Associate)
+  - in-161fbcbb3f089715 / greenhouse:6288487004 (K Health: Senior Strategic Insights Analyst)
