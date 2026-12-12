@@ -120,8 +120,61 @@ def rippling_detail(slugs=("clarity-clinic", "advisor360-llc", "vouch-inc")):
             print(slug, "list failed:", type(e).__name__, str(e)[:160])
 
 
+def workday_pace(n_slow=30, n_fast=15, gap=4.0):
+    """Dec 12: why most Workday boards come back throttled since Dec 2 (0 of 905 requests on Nov 30, about 3 in 4 since,
+    with no code change). One listing request per board, the same request the feed makes. Slow: one at a time, a few
+    seconds apart. Fast: 6 at once, like the feed. If slow reads pass and fast ones fail, pacing is the fix; if the very
+    first request to a host fails even when slow, the block is on the address, not the speed. Reads only; writes nothing."""
+    import urllib.error
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+    db = json.load(open("boards.json", encoding="utf-8"))["boards"]
+    wd = sorted((k for k in db if k.startswith("workday:")), key=lambda k: (-(db[k].get("hits") or 0), -(db[k].get("nyc") or 0), k))
+    def one(b):
+        tenant, shard, site = b.split(":", 1)[1].split("|")
+        url = f"https://{tenant}.{shard}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs"
+        body = json.dumps({"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": "financial analyst"}).encode()
+        req = urllib.request.Request(url, data=body, method="POST", headers={"User-Agent": ats.UA, "Accept": "application/json",
+                                                                             "Content-Type": "application/json"})
+        t = time.time()
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                raw = r.read()
+                ok = raw[:1] == b"{"
+                return b, r.status if ok else "html", round(time.time() - t, 1), r.headers.get("Server", ""), "", ""
+        except urllib.error.HTTPError as e:
+            return b, e.code, round(time.time() - t, 1), e.headers.get("Server", ""), e.headers.get("Retry-After", ""), (e.headers.get("Content-Type") or "")[:30]
+        except Exception as e:
+            return b, type(e).__name__, round(time.time() - t, 1), "", "", ""
+    def show(label, res):
+        codes = {}
+        for r in res:
+            codes[str(r[1])] = codes.get(str(r[1]), 0) + 1
+        print(f"== {label}: {len(res)} boards, answers {codes}")
+        for r in res:
+            print("  ", r[0][:60], "->", r[1], f"{r[2]}s", "server=" + str(r[3]), "retry-after=" + str(r[4]), r[5])
+    slow = []
+    for b in wd[:n_slow]:
+        slow.append(one(b))
+        time.sleep(gap)
+    show(f"slow, one at a time, {gap}s apart", slow)
+    time.sleep(60)
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        fast = list(ex.map(one, wd[n_slow:n_slow + n_fast]))
+    show("fast, 6 at once", fast)
+    time.sleep(30)
+    again = []
+    for b in wd[:5]:
+        again.append(one(b))
+        time.sleep(gap)
+    show("slow again, first 5 boards", again)
+
+
 if __name__ == "__main__":
     what = (sys.argv[1:] or ["all"])[0]
+    if what == "workday":
+        workday_pace()
+        sys.exit(0)
     if what == "rippling":
         for slug in ("clarity-clinic", "advisor360-llc", "vouch-inc"):      # the adapter itself, end to end
             try:
