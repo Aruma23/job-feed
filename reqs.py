@@ -52,6 +52,9 @@ CERT_HARD = re.compile(r"\bcpa\b|\bcfa\b|series (7|63|65|66|79|24|86|87)|\bfrm\b
 _SENIOR = [("intern", r"\bintern(s|ship|ships)?\b|\bco-?op\b|\bundergrad\w*|\bstudents?\b|\bnew grad\w*|\bcampus\b|\bclass of\b|"
                       r"\bsummer (analyst|associate)\b|\bfellowship\b|\bapprentice\w*|\btrainee\b|\b202[6-9]\b"), ("director+", r"\b(director|head of|vice president|s?vp|evp|chief|cfo)\b|\bc1[5-9]\b"),
            ("manager", r"\bmanager\b|\bteam lead\b|\bsupervisor\b|\bavp\b|\bassistant vice president\b|\bc1[34]\b"),
+           # Dec 12 (matching audit): his profile (tracker Settings) rules out lead roles. A "Lead" or "Founding" title is out
+           # unless "Lead" names an analyst ("Lead Financial Analyst", "Lead Analyst, FP&A": an individual contributor, kept).
+           ("lead", r"\bfounding\b|\blead\b(?![^,;:()|\u2013\u2014-]{0,30}\banalyst\b)"),
            ("senior", r"\bsenior\b|\bsr\.?\b|\biii\b|\bprincipal\b|\bstaff\b"), ("entry", r"\b(junior|jr\.?|entry|graduate|associate i)\b|\banalyst i\b")]
 # "Lead" in a title is a manager only with people responsibility in the text (a Finance Lead is usually an individual contributor)
 LEAD = re.compile(r"\blead\b", re.I)
@@ -130,6 +133,57 @@ def years_preferred(text):
     return _most([m for m in _years(text) if m[2]])
 
 
+# Dec 12 (matching audit): the credential and degree columns used to come from the first clause that named one, preferred only
+# when that clause itself said so. 21 strong fits went to D because the credential sat under "Preferred Qualifications" or
+# "Bonus", was being "pursued", was a benefit ("we cover CFA exam costs"), or wasn't a credential at all (CPA as cost per
+# acquisition, "a licensed CPA firm" boilerplate). Now every mention is read with the same section rules as the years.
+SOFT_ASK = re.compile(r"prefer|nice to have|a plus|\bplus(es)?\b|bonus|desired|ideally|advantag|or equivalent|or similar|pursu|"
+                      r"working (toward|towards)|progress(ion)? (toward|towards)|in progress|willing(ness)? to (obtain|earn|pursue)|"
+                      r"helpful|not required|considered (positively|favorably|favourably|an asset)|\ban asset\b|beneficial|"
+                      r"welcome|optional|desirable", re.I)
+CERT_NOT_ASKED = re.compile(r"cost[- ]per[- ]acquisition|\bcost per\b|\bCAC\b|\bROAS\b|\bCPC\b|\bCPM\b|\bCPL\b|\bCTR\b|"
+                            r"paid (media|social|search)|performance marketing|\bbid(s|ding)?\b|\bcpas? (firm|practice)s?\b|"
+                            r"accounting firm|reimburs|tuition|sponsor|exam (fees|costs?|support)|costs? of (the )?(cpa|cfa|cma|frm)|"
+                            r"study (time|materials|support|leave)|cutting for approval", re.I)
+BENEFITS = re.compile(r"benefit|perks|what we offer|we offer|compensation|why (join|work)|total rewards", re.I)
+
+
+def asked(rx, text, not_asked=None):
+    """(the words matched, 'required' | 'preferred') for the strongest way the text asks for rx, or None.
+    A mention is preferred when its sentence or bullet says so (SOFT_ASK) or it sits in a preferred section (a heading with
+    preferred wording, until the next strong heading); a mention in a benefits section, or one not_asked matches, is not an ask."""
+    best, section = None, ""
+    for line in str(text or "").split("\n"):
+        s = line.strip()
+        kind = "" if rx.search(s) else _heading(s)      # "CPA license required" is a short line, not a heading
+        if kind:
+            if PREFERRED.search(s):
+                section = "preferred"
+            elif BENEFITS.search(s):
+                section = "benefits"
+            elif kind == "strong" or REQUIRED.search(s):
+                section = ""
+            continue
+        for clause in re.split(r"(?<=[.;•])\s", s):
+            m = rx.search(clause)
+            if not m or section == "benefits" or (not_asked and not_asked.search(clause)):
+                continue
+            c = NOT_REQUIRED.sub(" ", clause)
+            sm, rm = SOFT_ASK.search(c), REQUIRED.search(c)
+            if sm and rm:                  # "Bachelor's degree required, preferably in Finance": the nearer word decides
+                near = lambda w: min(abs(w.start() - m.end()), abs(m.start() - w.end()))
+                soft = near(sm) < near(rm)
+            else:
+                soft = bool(sm) or (section == "preferred" and not rm)
+            if not soft and NOT_REQUIRED.search(clause):
+                soft = True
+            how = "preferred" if soft else "required"
+            if how == "required":
+                return m.group(0), how
+            best = best or (m.group(0), how)
+    return best
+
+
 _CLAUSE_END = re.compile(r"[.;\n]")
 
 
@@ -153,10 +207,10 @@ def requirements(title, description):
     lo, hi = years_asked(d[:12000])
     edu = []
     for label, rx in (("degree", DEGREE_ANY), ("graduate degree", DEGREE_HIGH), ("license/cert", CERT_HARD)):
-        clause = clause_of(rx, d)
-        if clause is not None:
-            what = CERT_HARD.search(clause).group(0).upper() if label == "license/cert" else label
-            edu.append(what + (" (preferred)" if re.search(r"prefer|plus|nice to have|a bonus|desired|or equivalent", clause, re.I) else ""))
+        got = asked(rx, d, CERT_NOT_ASKED if label == "license/cert" else None)
+        if got:
+            what, how = got
+            edu.append((what.upper() if label == "license/cert" else label) + (" (preferred)" if how == "preferred" else ""))
     level = next((name for name, rx in _SENIOR if re.search(rx, t, re.I)), "")
     if not level and LEAD.search(t) and MANAGES.search(d):
         level = "manager"

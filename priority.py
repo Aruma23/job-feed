@@ -1,7 +1,7 @@
 """Opportunity priority (feed v6, Nov 1 2026): which qualified jobs deserve attention first.
 
 Not another fit score. It starts from fit_score and adds what the feed already knows about whether applying is worth the time:
-freshness and ghost risk (high risk caps it at C), employer verification, disclosed pay against the $75k floor and $100k ask, place, years and
+freshness and ghost risk (high risk caps it at C), employer verification, disclosed pay against the $95k floor and $100k ask, place, years and
 credentials asked, seniority, and whether the job is new or reposted. Columns:
 
   priority       A | B | C | D
@@ -33,8 +33,12 @@ import target
 # the review itself scored under its own "real partial fit" bar were in A/B. Now B needs that bar and A a strong fit.
 FIT_FOR_B = 65     # relevance.MODEL_RESCUE: the score at which a reviewed job counts as a real fit
 FIT_FOR_A = 75
-FLOOR = 75000
+# Dec 12 (matching audit): the floor is his tracker Settings rule, not the old $75k: a posted top under $95,000 is out, and
+# $95,000-99,999 only for a senior role or an unusually strong fit (held at C otherwise). 35 rows ranked A with a top under $95k.
+FLOOR = 95000
 ASK = 100000
+STRONG_FIT = 90
+LEAD_TITLE = re.compile(r"\blead\b", re.I)
 TIERS = ((85, "A"), (70, "B"), (55, "C"))
 HARD_CERT = re.compile(r"\b(CPA|CFA|SERIES \d+|FRM|CMA|CLEARANCE|SECURITY CLEARANCE|SECRET CLEARANCE|TOP SECRET)\b(?! \(preferred\))", re.I)
 MBA_REQ = re.compile(r"\bMBA\b(?! \(preferred\))", re.I)
@@ -69,6 +73,7 @@ def score(row):
     """(score, tier, reasons). reasons: [(points, words)], largest effect first."""
     fit = _int(row.get("fit_score")) or 0
     pts, gate = [], []
+    near_floor = False
 
     def add(p, why):
         if p:
@@ -82,9 +87,14 @@ def score(row):
     add({"verified": 5, "consistent": 2, "unverified": -3, "suspicious": -50}.get(t, 0), {"verified": "employer verified",
         "consistent": "employer consistent", "unverified": "employer unverified", "suspicious": "possible scam"}.get(t, ""))
     hi, lo = _int(row.get("pay_high")), _int(row.get("pay_low"))
+    if hi and hi < 20000:              # Dec 12: an hourly or monthly figure read as a year ($150, $46): unknown, not under the floor
+        hi = None
     if hi:
         if hi < FLOOR:
             gate.append(f"pay tops out at ${hi:,}, below the ${FLOOR:,} floor")
+        elif hi < ASK and row.get("seniority") != "senior" and fit < STRONG_FIT:
+            near_floor = True
+            add(-1, f"pay tops out at ${hi:,}: under $100k is for senior roles or very strong fits (held at C)")
         elif hi >= ASK:
             add(6, f"pay up to ${hi:,}")
         else:
@@ -112,7 +122,7 @@ def score(row):
     lvl = row.get("seniority")
     if lvl in target.LEVEL_OUT:                      # outside the target profile: never ranked (the feed doesn't publish them)
         gate.append({"director+": "director level or above", "intern": "an internship",
-                     "manager": "manager level"}.get(lvl, f"{lvl} level"))
+                     "manager": "manager level", "lead": "a lead role"}.get(lvl, f"{lvl} level"))
     add({"senior": -3, "entry": 2, "analyst": 2}.get(lvl, 0), f"{lvl} level")
     et = row.get("employer_type")
     if et in ("staffing", "search_firm", "marketplace", "undisclosed"):
@@ -134,7 +144,7 @@ def score(row):
     acct = str(row.get("fit_category") or "").startswith("Accounting")
     ev = row.get("fit_evidence") or ("title_only" if str(row.get("fit_why") or "").startswith("Title match only") else "")
     capped = fit < FIT_FOR_B or row.get("ghost_risk") == "high" or yrs >= 5 or acct or et in ("staffing", "search_firm", "marketplace",
-             "undisclosed") or cf == "unconfirmed" or ev in ("title_only", "unsupported")
+             "undisclosed") or cf == "unconfirmed" or ev in ("title_only", "unsupported") or near_floor
     if capped and tier in ("A", "B"):
         tier = "C"
         if FIT_FOR_B > fit >= 50:
@@ -145,6 +155,9 @@ def score(row):
             pts.append((-1, "no description to check the duties (held at C)"))
         if ev == "unsupported":
             pts.append((-1, "the review's evidence isn't in the posting (held at C)"))
+    elif tier == "A" and LEAD_TITLE.search(str(row.get("title") or "")):   # Dec 12: a kept "Lead Analyst" is at the edge of
+        tier = "B"                                                             # his level rule: worth a look, not the top
+        pts.append((-1, "a lead title: check the level (held at B)"))
     elif ev == "partial" and tier == "A":          # one duty of several checks out: worth a look, not the top of the list
         tier = "B"
         pts.append((-1, "only part of the review's evidence is in the posting (held at B)"))

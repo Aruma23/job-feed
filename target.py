@@ -12,7 +12,8 @@ import re
 
 import reqs
 
-LEVEL_OUT = ("manager", "director+", "intern")   # reqs.requirements()["seniority"] values that are never published
+LEVEL_OUT = ("manager", "director+", "intern", "lead")   # reqs.requirements()["seniority"] values never published (Dec 12: lead,
+                                                         # per his tracker Settings: "no manager/lead/intern")
 MAX_REQUIRED_YEARS = 4                           # a posting that REQUIRES more years than this is not published; a figure that
                                                  # is only preferred never counts (reqs.years_required)
 PROMPT_LEVEL = "analyst, senior analyst or associate roles"           # the words the review model is given for the level

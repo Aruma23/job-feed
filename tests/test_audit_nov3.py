@@ -227,11 +227,12 @@ class LeadIsNotAManagerByTitle(unittest.TestCase):
     MGR = "5+ years of experience. Manage a team of three analysts, including hiring and performance reviews."
 
     def test_lead_titles_need_management_evidence(self):
-        self.assertEqual(reqs.requirements("Finance Lead", self.IC)["seniority"], "analyst")
+        # Dec 12: his tracker Settings rule out lead roles, so a Lead title is out whatever the duties; a Lead Analyst stays
+        self.assertEqual(reqs.requirements("Finance Lead", self.IC)["seniority"], "lead")
         self.assertEqual(reqs.requirements("Lead Analyst, FP&A", self.IC)["seniority"], "analyst")
         self.assertEqual(reqs.requirements("Lead Analyst, FP&A", "6+ years of FP&A experience.")["seniority"], "senior")
-        self.assertEqual(reqs.requirements("Finance Lead", self.MGR)["seniority"], "manager")
-        self.assertEqual(reqs.requirements("FP&A Lead", "You will have 2 direct reports.")["seniority"], "manager")
+        self.assertEqual(reqs.requirements("Finance Lead", self.MGR)["seniority"], "lead")
+        self.assertEqual(reqs.requirements("FP&A Lead", "You will have 2 direct reports.")["seniority"], "lead")
         self.assertEqual(reqs.requirements("Team Lead, Finance", self.IC)["seniority"], "manager", "a team lead leads people")
         self.assertEqual(reqs.requirements("Senior Finance Manager", self.IC)["seniority"], "manager")
         self.assertEqual(reqs.requirements("Finance Manager", "")["seniority"], "manager")
