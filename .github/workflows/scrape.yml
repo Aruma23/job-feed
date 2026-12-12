@@ -5,6 +5,8 @@ on:
     # v12b (Dec 10): GitHub fired only 1-2 of the 4 daily schedules from Nov 26 (every run that started succeeded). Now a try
     # every hour from about 6:41am to 9:41pm New York time (EST); the gate job lets a scheduled try through only when the
     # published feed is GATE_HOURS old, so it still publishes about 4 times a day and a dropped trigger is made up within an hour.
+    # v12c (Dec 10): on Dec 10 evening none of these tries started either, so each real run now books the next one itself
+    # (job "book" -> chain.yml waits CHAIN_HOURS from the published feed -> starts this workflow). This schedule is the fallback.
     - cron: "41 0-2,11-23 * * *"
   workflow_dispatch:                  # "Run workflow" button
 
@@ -159,3 +161,17 @@ jobs:
           git commit -m "Update jobs" || echo "No changes"
           for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase origin main || exit 1; done
           exit 1
+
+  book:                               # v12c (Dec 10): book the next run; chain.yml waits until it is due, then starts this workflow
+    needs: [gate, publish]
+    if: ${{ always() && needs.gate.outputs.run == 'true' }}   # a real try books, even a failed one (retried 90 min later); a turned-away one doesn't
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write                  # only to start chain.yml (workflow_dispatch)
+    steps:
+      - name: Start chain.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run chain.yml -R "$REPO" --ref main

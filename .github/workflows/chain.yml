@@ -1,0 +1,41 @@
+name: Chain
+
+# v12c (Dec 10): GitHub drops most of this repo's scheduled runs (none of the 4 hourly tries started on Dec 10 evening; the
+# 6-hourly watchdog ran 3-5 hours late). Each real "Scrape jobs" run starts this workflow from its last job; it waits until the
+# next feed run is due (chain_wait.py: CHAIN_HOURS after the published feed) and then starts "Scrape jobs". A newer booking
+# cancels an older one, so there is never more than one waiting. The hourly schedule in scrape.yml stays as the fallback that
+# restarts the chain if it ever stops; "Run workflow" here restarts it by hand.
+on:
+  workflow_dispatch:
+
+permissions: {}                       # nothing by default; the job asks only for what it needs
+
+concurrency:
+  group: chain
+  cancel-in-progress: true            # the newest booking wins
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: read                  # to read feed_status.json on main
+      actions: write                  # to start "Scrape jobs" (workflow_dispatch) and see whether one is already running
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - id: wait
+        run: python -I chain_wait.py
+      - name: Wait until the next feed run is due
+        env:
+          WAIT: ${{ steps.wait.outputs.wait }}
+        run: sleep "$WAIT"
+      - name: Start "Scrape jobs" (unless one is already queued or running)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          busy=$(gh run list -R "$REPO" -w scrape.yml -L 20 --json status -q '[.[] | select(.status != "completed")] | length')
+          if [ "$busy" = "0" ]; then gh workflow run scrape.yml -R "$REPO" --ref main; else echo "a feed run is already queued or running: it books the next one"; fi
