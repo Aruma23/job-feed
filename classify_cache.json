@@ -1,9 +1,5 @@
 {
 "ab_audit": {
-"2026-11-30": {
-"held": 7,
-"reviewed": 8
-},
 "2026-12-01": {
 "held": 7,
 "reviewed": 8
@@ -55,13 +51,13 @@
 "2026-12-13": {
 "held": 33,
 "reviewed": 40
+},
+"2026-12-14": {
+"held": 5,
+"reviewed": 8
 }
 },
 "audit": {
-"2026-11-30": {
-"fits": 0,
-"reviewed": 13
-},
 "2026-12-01": {
 "fits": 1,
 "reviewed": 12
@@ -113,6 +109,10 @@
 "2026-12-13": {
 "fits": 2,
 "reviewed": 69
+},
+"2026-12-14": {
+"fits": 0,
+"reviewed": 14
 }
 },
 "jobs": {
@@ -157,17 +157,6 @@
 "pv": 1,
 "score": 65,
 "why": "Some match: build the business case, model a decision, think quantitatively, size a market. Gap: Generalist founders associate role rather than dedicated finance."
-},
-"ashby:0623f3f1-a5c8-44e4-9b8b-f6b5ef35c488": {
-"at": "2026-11-22",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "6b2304ca7993",
-"n": "1cc95ce44ece83",
-"pv": 1,
-"score": 98,
-"why": "Strong match: own the corporate model, run department budgeting, variance narrative, headcount ROI and pricing models."
 },
 "ashby:0655e3a3-e6fb-446a-8b11-e2f02c7b3e75": {
 "at": "2026-11-25",
@@ -663,6 +652,17 @@
 "score": 95,
 "why": "Strong match: owning planning and resource allocation, financial model and unit economics framework, long-range planning and investment evaluation, cross-functional executive partnership."
 },
+"ashby:19709708-e99a-4787-aa52-7f5a0874875c": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Commercial finance / business partnering",
+"ev": "grounded",
+"h": "502d22b5d439",
+"n": "ff97b25ebb9f13",
+"pv": 1,
+"score": 60,
+"why": "Some match: commission calculations, compensation plan administration, reconcile and validate commissions, deal desk support. Gap: Heavy focus on sales commissions administration rather than core FP&A or capacity planning."
+},
 "ashby:1a99f111-e09f-4f1a-91fb-470743b511eb": {
 "at": "2026-11-28",
 "by": "model",
@@ -718,17 +718,6 @@
 "reused": true,
 "score": 65,
 "why": "Some match: manage the data structure that shapes our org, reconciliation and error reporting across integrations. Gap: HRIS and employee lifecycle data management rather than operational capacity planning."
-},
-"ashby:1d782436-9172-4248-aef8-97cb81126d8d": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Workforce & capacity planning",
-"ev": "grounded",
-"h": "c682bba8510e",
-"n": "b34dceb041b2e5",
-"pv": 1,
-"score": 60,
-"why": "Some match: Shape metrics, tooling, and automation, Increase operational volume while keeping headcount flat. Gap: Operational process design rather than capacity planning for a contact center."
 },
 "ashby:1db8e754-8ee6-447f-914e-935af794fcf9": {
 "at": "2026-11-26",
@@ -817,17 +806,6 @@
 "pv": 1,
 "score": 60,
 "why": "Some match: Develop detailed financial models, Investment analysis and valuation. Gap: Contract role creating training tasks and investment memos for AI training rather than operational F."
-},
-"ashby:1fc01aaf-05fe-4da7-98df-4a6f0425c681": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "f73dfbbaf0ae",
-"n": "66b428e480c0bf",
-"pv": 1,
-"score": 20,
-"why": "Gap: This is a commercial business development and sales role focused on closing deals."
 },
 "ashby:21acac5a-dbfc-4cdf-b6be-35783bd3ce73": {
 "at": "2026-11-13",
@@ -2459,17 +2437,6 @@
 "score": 0,
 "why": "Gap: Sales and account executive role."
 },
-"ashby:69966551-1bb6-4675-869e-ba85f13178a6": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "dbf5eae82e93",
-"n": "4ac0b07df3e444",
-"pv": 1,
-"score": 5,
-"why": "Some match: Build relationships that drive results. Gap: Sales seat."
-},
 "ashby:699c2262-1f6e-40e7-b43f-8837650c1499": {
 "at": "2026-12-07",
 "by": "model",
@@ -2721,17 +2688,6 @@
 "score": 65,
 "why": "Some match: support forecasting, pipeline reporting, revenue flows, data systems and processes. Gap: Sales and revenue operations focus rather than core financial planning."
 },
-"ashby:795316d7-7b22-439d-aad0-86022f22e6a7": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Corporate / strategic finance",
-"ev": "grounded",
-"h": "0fb7bdda9bd4",
-"n": "eef5efa8d61da4",
-"pv": 1,
-"score": 85,
-"why": "Strong match: build strategic finance function from 0->1, financial forecasting, evaluate high-impact growth opportunities, build financial models and analytical frameworks. Gap: More startup-generalist and commercial negotiation focused than traditional corporate FP&A."
-},
 "ashby:79f67e47-7b85-4666-8cde-432352557034": {
 "at": "2026-11-24",
 "by": "model",
@@ -2742,17 +2698,6 @@
 "pv": 1,
 "score": 40,
 "why": "Some match: Territory planning and routing design, Pipeline forecasting, Commissions payouts and validation. Gap: GTM operations and sales commissions focus."
-},
-"ashby:7a995f99-b4e1-46e1-a805-d76c65ff63a0": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"ev": "grounded",
-"h": "1e8500e4b13f",
-"n": "52b0a0c1617b31",
-"pv": 1,
-"score": 50,
-"why": "Some match: public company financial research, M&A advisory workflows, company diligence workflows. Gap: This is a client-facing sales and solutions role for an AI product, not internal corporate finance o."
 },
 "ashby:7bd9060f-12cf-4e5b-af99-681008be6967": {
 "at": "2026-11-27",
@@ -3048,6 +2993,17 @@
 "pv": 1,
 "score": 10,
 "why": "Gap: Customer support and operational ticketing role."
+},
+"ashby:8a485920-ebc6-460e-a10e-b76e83c5c182": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Corporate / strategic finance",
+"ev": "grounded",
+"h": "7df64df03a28",
+"n": "fcd6816903fc2a",
+"pv": 1,
+"score": 88,
+"why": "Strong match: revenue and headcount models, unit economics and cash analysis, pricing change evaluation, investigating metrics. Gap: Broader finance generalist duties rather than dedicated planning focus."
 },
 "ashby:8a76c981-a5d4-493c-af72-980563cf09f1": {
 "at": "2026-12-03",
@@ -3827,17 +3783,6 @@
 "score": 70,
 "why": "Strong match: pricing judgment, business partnering with General Managers, pricing dashboard. Gap: Specialized pricing and revenue management focus."
 },
-"ashby:a78e635b-4e09-4ca7-ad1f-2e986f4e35e6": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "50a523e97952",
-"n": "73f04c30ea9eff",
-"pv": 1,
-"score": 0,
-"why": "Gap: Sales and customer service role."
-},
 "ashby:a8584148-6546-4ffa-991c-6f4976376201": {
 "at": "2026-12-12",
 "by": "model",
@@ -4590,17 +4535,6 @@
 "score": 20,
 "why": "Some match: conversion model. Gap: Sales and marketing GTM operations."
 },
-"ashby:c4b5c5d3-806e-4340-8cb1-e5a202aeec2c": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "85d22b252d9b",
-"n": "ff167958ad4a5f",
-"pv": 1,
-"score": 10,
-"why": "Some match: Identifying patterns and driving improvements. Gap: Customer experience and support role."
-},
 "ashby:c5f6c9f4-593f-4ab9-9b08-466eee6c3fb8": {
 "at": "2026-12-13",
 "by": "model",
@@ -4785,6 +4719,17 @@
 "score": 55,
 "why": "Some match: Research energy markets, Develop commercial structure of new opportunities. Gap: Commercial business development rather than finance."
 },
+"ashby:cf571c88-f1d0-4895-9256-0f6796bc1e8d": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "partial",
+"h": "b70bc16a238a",
+"n": "53feb6d254f2f8",
+"pv": 1,
+"score": 40,
+"why": "Some match: conduct deep-dive analysis. Gap: product analytics and user behavior focus."
+},
 "ashby:cf7cd452-6946-4f61-aaf0-8e7b85cf6e03": {
 "at": "2026-12-11",
 "by": "model",
@@ -4924,6 +4869,17 @@
 "pv": 1,
 "score": 25,
 "why": "Some match: financial reconciliation, program closeouts, review program ledgers. Gap: billing, auditing, and financial closeout focus."
+},
+"ashby:d55340b2-c87f-4d06-b9a9-7ca3ff2fe2f3": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "partial",
+"h": "752f821e36c4",
+"n": "22194fdd4b187a",
+"pv": 1,
+"score": 25,
+"why": "Some match: track competitor pricing and messaging. Gap: GTM enablement and sales support."
 },
 "ashby:d64609dd-c391-45a2-bfdb-c1bb34e8f93c": {
 "at": "2026-11-28",
@@ -5964,17 +5920,6 @@
 "pv": 1,
 "score": 20,
 "why": "Some match: develop reliable forecasts. Gap: marketing and YouTube channel management role."
-},
-"breezy:15a4e117629f": {
-"at": "2026-11-22",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "ae3aec2ab86e",
-"n": "537c5a270052bc",
-"pv": 1,
-"score": 95,
-"why": "Strong match: creation of budgets, reforecasts, Conduct variance analyses, detailed financial models, Collaborate with various departments."
 },
 "breezy:1c255fb2b597": {
 "at": "2026-11-28",
@@ -7198,6 +7143,17 @@
 "score": 25,
 "why": "Some match: analytical relationship management. Gap: Field intelligence and investigative research role."
 },
+"greenhouse:4453286009": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "unsupported",
+"h": "efe3ac9fc28f",
+"n": "710e5cbb7f2534",
+"pv": 1,
+"score": 10,
+"why": "Gap: Healthcare administration and prior authorization role."
+},
 "greenhouse:4453586009": {
 "at": "2026-11-24",
 "by": "model",
@@ -7284,17 +7240,6 @@
 "pv": 1,
 "score": 60,
 "why": "Some match: capacity planning, build and maintain practical templates, automations, dashboa, tracking priorities, risks, dependencies, resource needs. Gap: focused on project management and operations rather than financial planning."
-},
-"greenhouse:4468987009": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "5aca0dde2521",
-"n": "408b0a78716a33",
-"pv": 1,
-"score": 10,
-"why": "Some match: Achieve or exceed monthly and quarterly goals. Gap: outbound sales and business development representative role."
 },
 "greenhouse:4469083009": {
 "at": "2026-11-25",
@@ -7971,6 +7916,17 @@
 "score": 35,
 "why": "Some match: Estimate future impact, Automated workflows. Gap: Data science and statistical modeling role."
 },
+"greenhouse:4714493006": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "partial",
+"h": "208edd8cc9d1",
+"n": "62f5987a5340dc",
+"pv": 1,
+"score": 10,
+"why": "Some match: business operations networking. Gap: unpaid educational networking event rather than a finance role."
+},
 "greenhouse:4715197006": {
 "at": "2026-11-28",
 "by": "model",
@@ -8022,6 +7978,17 @@
 "score": 0,
 "why": "Gap: Engineering structural analysis role."
 },
+"greenhouse:4722388006": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Treasury / investment / adjacent finance",
+"ev": "grounded",
+"h": "28f8e43c0883",
+"n": "3dec0552e72962",
+"pv": 1,
+"score": 65,
+"why": "Some match: weekly forecasting cycle, cash flow management, working capital improvements, lender reporting. Gap: Primarily a treasury and cash management role rather than corporate planning or FP&A."
+},
 "greenhouse:4725002006": {
 "at": "2026-11-28",
 "by": "model",
@@ -8033,16 +8000,16 @@
 "score": 45,
 "why": "Some match: Partner with senior GTM executives, Analyze current-state sales workflows, Use data-driven insights. Gap: Sales and GTM enablement focused rather than financial FP&A."
 },
-"greenhouse:4725935006": {
-"at": "2026-11-22",
+"greenhouse:4726143005": {
+"at": "2026-12-14",
 "by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "0790a0afafe6",
-"n": "141f929284e7cc",
+"category": "FP&A / forecasting / budgeting",
+"ev": "grounded",
+"h": "88f0cd899320",
+"n": "490387f29dd7da",
 "pv": 1,
-"score": 10,
-"why": "Some match: Translating platform capabilities into provable business val. Gap: enterprise sales and business development role."
+"score": 95,
+"why": "Strong match: workforce planning and approvals, budget partnership and reporting, monthly budget-versus-actual process, financial modeling and forecasting."
 },
 "greenhouse:4726732006": {
 "at": "2026-11-22",
@@ -10064,17 +10031,6 @@
 "score": 88,
 "why": "Strong match: Strategic Workforce Planning, demand forecast, resourcing plan."
 },
-"greenhouse:5043647101": {
-"at": "2026-11-22",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "dee72baa6729",
-"n": "b12eeceabd0c6c",
-"pv": 1,
-"score": 90,
-"why": "Strong match: run the daily forecast, build the models behind the annual plan, prepare executive and board reporting, bottoms-up lead-to-cash process."
-},
 "greenhouse:5052490007": {
 "at": "2026-12-04",
 "by": "model",
@@ -10650,6 +10606,17 @@
 "pv": 1,
 "score": 0,
 "why": "Gap: Content moderation and cybersecurity enforcement role."
+},
+"greenhouse:5312426": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Treasury / investment / adjacent finance",
+"ev": "grounded",
+"h": "43720e98e403",
+"n": "96bdf0765f623e",
+"pv": 1,
+"score": 30,
+"why": "Some match: Data analysis, Large data sets. Gap: Forensic litigation support rather than corporate finance."
 },
 "greenhouse:5314494007": {
 "at": "2026-12-08",
@@ -11261,28 +11228,6 @@
 "reused": true,
 "score": 45,
 "why": "Some match: demand forecasting. Gap: pharmacy and medication fulfillment operations role."
-},
-"greenhouse:5463906008": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "99572a1be1fd",
-"n": "23e9c728511bf7",
-"pv": 1,
-"score": 10,
-"why": "Gap: This is a field-based healthcare sales and provider partnership role."
-},
-"greenhouse:5464144008": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "38b0107e6213",
-"n": "c78799e44af745",
-"pv": 1,
-"score": 10,
-"why": "Gap: Business development and outbound sales role."
 },
 "greenhouse:5465988004": {
 "at": "2026-11-15",
@@ -11909,6 +11854,17 @@
 "score": 10,
 "why": "Gap: journal entries, trial balances, and accounting advisory."
 },
+"greenhouse:5813005004": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "unsupported",
+"h": "51227c76f771",
+"n": "410c78a1f877c2",
+"pv": 1,
+"score": 0,
+"why": "Gap: Sales role."
+},
 "greenhouse:5817159004": {
 "at": "2026-11-01",
 "by": "model",
@@ -12443,17 +12399,6 @@
 "score": 90,
 "why": "Strong match: Build and maintain GTM capacity model, Connect headcount plans to revenue target coverage, Develop supporting-role staffing ratios, Quarterly planning deliverables and headcount recommendation."
 },
-"greenhouse:6237454004": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "941705e5a8c6",
-"n": "bf034943d452b9",
-"pv": 1,
-"score": 10,
-"why": "Gap: full-cycle sales executive role."
-},
 "greenhouse:6238113004": {
 "at": "2026-11-06",
 "by": "model",
@@ -12538,6 +12483,17 @@
 "score": 10,
 "why": "Some match: interview scheduling, TA operations. Gap: Talent acquisition operations and HR systems."
 },
+"greenhouse:6256976004": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "unsupported",
+"h": "1227fd264821",
+"n": "964b81f42e6b39",
+"pv": 1,
+"score": 10,
+"why": "Gap: Account management and sales role."
+},
 "greenhouse:6260821004": {
 "at": "2026-12-09",
 "by": "model",
@@ -12603,6 +12559,17 @@
 "pv": 1,
 "score": 0,
 "why": "Gap: Business development and inside sales role."
+},
+"greenhouse:6265439004": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Commercial finance / business partnering",
+"ev": "partial",
+"h": "e425174930b3",
+"n": "d81ce56fa9264a",
+"pv": 1,
+"score": 35,
+"why": "Some match: identify revenue growth opportunities. Gap: client revenue growth consulting rather than corporate FP&A."
 },
 "greenhouse:6266597004": {
 "at": "2026-12-08",
@@ -13204,6 +13171,17 @@
 "score": 55,
 "why": "Some match: servicing operations to grow efficiently, program roadmaps and execution plans. Gap: Operational enablement and change management focus."
 },
+"greenhouse:7867123": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "unsupported",
+"h": "f8b1ed03f5a3",
+"n": "a9286d2cd38823",
+"pv": 1,
+"score": 0,
+"why": "Gap: Retail sales role."
+},
 "greenhouse:7868641": {
 "at": "2026-11-24",
 "by": "model",
@@ -13269,17 +13247,6 @@
 "pv": 1,
 "score": 10,
 "why": "Gap: Sales and business development role."
-},
-"greenhouse:7988079": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "4baa2a9b0c2d",
-"n": "57e00323249104",
-"pv": 1,
-"score": 0,
-"why": "Gap: Engineering and data architecture role."
 },
 "greenhouse:7989443003": {
 "at": "2026-11-25",
@@ -13398,17 +13365,6 @@
 "pv": 1,
 "score": 60,
 "why": "Some match: Lane-level margin modeling, Build cost models and simulations, Forecast financial and service impact of network changes, Conduct shipment and transportation cost analysis. Gap: Supply chain and logistics operations strategy rather than financial FP&A."
-},
-"greenhouse:8014520003": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "462f8c63812e",
-"n": "7f86e542e34590",
-"pv": 1,
-"score": 0,
-"why": "Gap: Sales and account executive role."
 },
 "greenhouse:8016895003": {
 "at": "2026-11-25",
@@ -13888,17 +13844,6 @@
 "score": 20,
 "why": "Some match: detail-oriented. Gap: administrative operations role."
 },
-"greenhouse:8197825003": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "ad9b8da3146f",
-"n": "a37d5d481e1515",
-"pv": 1,
-"score": 20,
-"why": "Some match: Escalation management, Cross-functional collaboration. Gap: Client support and retirement plan operations, not finance."
-},
 "greenhouse:8198065": {
 "at": "2026-12-01",
 "by": "model",
@@ -14041,17 +13986,6 @@
 "pv": 1,
 "score": 50,
 "why": "Some match: Deal Desk and quoting workflows, Month-end and quarter-end activities. Gap: Sales operations and contract administration focus."
-},
-"greenhouse:8213500": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "340b1d773730",
-"n": "5386043e16c811",
-"pv": 1,
-"score": 40,
-"why": "Some match: allocates resources, hit our targets. Gap: Enrollment and admissions operations."
 },
 "greenhouse:8214194003": {
 "at": "2026-11-24",
@@ -14772,17 +14706,6 @@
 "score": 60,
 "why": "Some match: Performing financial analyses and valuations, Industry research. Gap: M&A advisory and investment banking focus rather than corporate FP&A."
 },
-"greenhouse:8328622": {
-"at": "2026-11-22",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "f7485f6ed789",
-"n": "85a4477cb63ca1",
-"pv": 1,
-"score": 95,
-"why": "Strong match: forecast coordination & modeling, budget including headcount planning, workforce planning and reporting, budget vs. actuals analysis and reporting."
-},
 "greenhouse:8329719": {
 "at": "2026-12-12",
 "by": "model",
@@ -14867,6 +14790,17 @@
 "score": 15,
 "why": "Gap: Career advising and student coaching."
 },
+"greenhouse:8347922": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "grounded",
+"h": "623187a888af",
+"n": "a9f8174e8e0df9",
+"pv": 1,
+"score": 40,
+"why": "Some match: Build dashboards, Sizing with the Analytics team. Gap: Marketing operations and data governance role."
+},
 "greenhouse:8350124": {
 "at": "2026-11-25",
 "by": "model",
@@ -14930,6 +14864,17 @@
 "pv": 1,
 "score": 75,
 "why": "Strong match: Weekly forecasting calls, Monthly business reviews, Annual planning process, Resource planning. Gap: Sales operations and enablement focus rather than pure FP&A."
+},
+"greenhouse:8365552": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Commercial finance / business partnering",
+"ev": "grounded",
+"h": "4782d64e64fc",
+"n": "1748075897914f",
+"pv": 1,
+"score": 40,
+"why": "Some match: turn business needs into clear systems, partner with sales and marketing, deal desk support. Gap: Sales operations and GTM systems configuration role rather than financial analysis."
 },
 "greenhouse:8367599": {
 "at": "2026-12-04",
@@ -15067,15 +15012,6 @@
 "pv": 1,
 "score": 90,
 "why": "Strong match: build the forecast for subscription and sales, communicate forecast and performance trends, finance business partner to the marketing organization, facilitate financial planning and strategic decision making."
-},
-"greenhouse:8386140": {
-"at": "2026-11-14",
-"by": "model",
-"category": "Corporate / strategic finance",
-"h": "0222ee7f96e4",
-"n": "130241baa68610",
-"score": 65,
-"why": "Some match: strategic planning, monthly business reviews, quarterly planning, executive flash reports. Gap: focused on business operations and internal communications rather than core financial planning."
 },
 "greenhouse:8386162": {
 "at": "2026-12-05",
@@ -16828,6 +16764,17 @@
 "score": 45,
 "why": "Some match: Knowledge base and AI tooling management. Gap: Commercial ops and tooling focus rather than financial planning."
 },
+"greenhouse:8950375002": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "partial",
+"h": "073b021379a1",
+"n": "1773cab22c6d87",
+"pv": 1,
+"score": 20,
+"why": "Some match: build and review dbt models. Gap: data engineering and analytics infrastructure."
+},
 "greenhouse:8950555002": {
 "at": "2026-11-25",
 "by": "model",
@@ -17298,17 +17245,6 @@
 "score": 40,
 "why": "Some match: Prepare client reports and financial analyses. Gap: Client relationship and investment sales focus."
 },
-"in-1541f73303adf38a": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "fe9a29442e34",
-"n": "951692fb3152b4",
-"pv": 1,
-"score": 40,
-"why": "Some match: Revenue and margin accountability, Invoicing current. Gap: General management and operations execution role."
-},
 "in-1570ddf243a009d9": {
 "at": "2026-12-02",
 "by": "model",
@@ -17419,17 +17355,6 @@
 "pv": 1,
 "score": 70,
 "why": "Strong match: Comfort with operational metrics such as SLAs and capacity, Experience with workforce or queue modeling, Python for analysis or capacity modeling, Analyze queue times and throughput. Gap: Healthcare operations data analyst focus."
-},
-"in-1e2d7a1d1ecbfe35": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"ev": "grounded",
-"h": "b381a3dd8d49",
-"n": "de78cc4275d8ba",
-"pv": 1,
-"score": 55,
-"why": "Some match: Advise global corporations on interest rate and foreign exch, Help corporate treasury and finance teams manage rate risk. Gap: Derivatives risk solutions and sales rather than internal corporate FP&A."
 },
 "in-1e7512c25fc78cab": {
 "at": "2026-12-06",
@@ -18140,17 +18065,6 @@
 "pv": 1,
 "score": 10,
 "why": "Gap: Sales and wealth management advisory role."
-},
-"in-5bf84d6c73c74e5d": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"ev": "grounded",
-"h": "a1ab2e77fbbe",
-"n": "dfc9d4fb9f6cd6",
-"pv": 1,
-"score": 45,
-"why": "Some match: Valuation models, Financial analysis, Cash flow assessments. Gap: M&A brokerage and accounting operations focus."
 },
 "in-5bfe876910e9389c": {
 "at": "2026-12-10",
@@ -19325,17 +19239,6 @@
 "score": 75,
 "why": "Strong match: managing monthly close, AR, AP, translate financial metrics into meaningful commercial insig, work alongside multiple functional leaders. Gap: heavy focus on traditional accounting operations (AR, AP)."
 },
-"in-b50797e43c4d3574": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Workforce & capacity planning",
-"ev": "grounded",
-"h": "d68bb76539a8",
-"n": "19429cf2619daf",
-"pv": 1,
-"score": 85,
-"why": "Strong match: Supply chain planning, Budget requirements, Predict future demand, Extracts, analyzes and integrates data. Gap: Logistics and supply chain focus rather than contact center workforce planning."
-},
 "in-b5fd968a2e6078a9": {
 "at": "2026-11-26",
 "by": "model",
@@ -19957,17 +19860,6 @@
 "score": 85,
 "why": "Strong match: annual Budget construction/revisions, detailed financial models and forecasts, variance analysis, business-driven recommendations. Gap: heavy accounting and month-end close overlap."
 },
-"in-e5af8610849a0fb2": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"ev": "grounded",
-"h": "4879fc645ead",
-"n": "0ab7a7fcd30538",
-"pv": 1,
-"score": 55,
-"why": "Some match: valuation models, detailed financial analysis, cash flow assessments, financial modeling. Gap: brokerage and M&A transaction focus rather than internal corporate finance or FP&A."
-},
 "in-e7016543fd604fa6": {
 "at": "2026-11-26",
 "by": "model",
@@ -20401,17 +20293,6 @@
 "score": 30,
 "why": "Some match: operational workflows, financial stakeholders. Gap: applied AI operations and deployment role."
 },
-"lever:02a09594-5fca-4f31-89d7-b81fdb2bb900": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"h": "81448c475cb0",
-"n": "e89760ee404414",
-"pv": 1,
-"reused": true,
-"score": 0,
-"why": "Gap: Client experience and sales role."
-},
 "lever:02d669e9-c943-4c96-9e18-5cb0fa9faae8": {
 "at": "2026-12-12",
 "by": "model",
@@ -20422,6 +20303,18 @@
 "pv": 1,
 "score": 15,
 "why": "Some match: Remote financial-services role. Gap: Sales and insurance agency role."
+},
+"lever:03220dec-8a53-4456-8206-f52d320f55da": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "unsupported",
+"h": "a9abaed90b31",
+"n": "14d9e606b24458",
+"pv": 1,
+"reused": true,
+"score": 10,
+"why": "Gap: sales and insurance agency work."
 },
 "lever:03939d13-2ae2-4231-9a9f-7e4ecb1cb193": {
 "at": "2026-12-12",
@@ -20709,6 +20602,17 @@
 "score": 10,
 "why": "Some match: Remote work, Explain benefit options. Gap: Sales and lead generation role."
 },
+"lever:141ad02d-a1e0-4f88-ad38-e3c4d3186b08": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "unsupported",
+"h": "672baeac2081",
+"n": "c9009882114863",
+"pv": 1,
+"score": 10,
+"why": "Gap: Enterprise software sales role."
+},
 "lever:155d9b7e-0e8a-4aea-aa50-4d8222ccb363": {
 "at": "2026-11-23",
 "by": "model",
@@ -20830,16 +20734,17 @@
 "score": 10,
 "why": "Gap: sales/insurance role."
 },
-"lever:194696f9-8c29-4982-980d-fbf2e3121db7": {
-"at": "2026-11-22",
+"lever:1945e482-61ae-4e78-a74b-36a9c80faf97": {
+"at": "2026-12-14",
 "by": "model",
-"category": "Treasury / investment / adjacent finance",
+"category": "Accounting-heavy / unsuitable",
 "ev": "grounded",
-"h": "1c4171dc2d0c",
-"n": "80a885a2c21554",
+"h": "fc474456d42f",
+"n": "49a02c8633ae3b",
 "pv": 1,
-"score": 60,
-"why": "Some match: Corporate Development team, deal sourcing, diligence, integration expertise. Gap: M&A and investment focus rather than FP&A or planning."
+"reused": true,
+"score": 0,
+"why": "Some match: On-time follow-up, Fast learning on tools. Gap: Sales and insurance role."
 },
 "lever:19545157-f0d4-446a-a8da-b436eedea0a7": {
 "at": "2026-11-28",
@@ -21116,17 +21021,6 @@
 "reused": true,
 "score": 0,
 "why": "Gap: Sales and lead generation role."
-},
-"lever:23b0cf8c-db82-4d97-bb43-dc46b42cb2f3": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "145ba436d62b",
-"n": "9afe020074c784",
-"pv": 1,
-"score": 10,
-"why": "Some match: Admin is part of the job. Gap: Sales and benefits consultation role."
 },
 "lever:23b51563-2760-47d7-8e17-58dd54e7f8ed": {
 "at": "2026-11-24",
@@ -21509,6 +21403,17 @@
 "score": 0,
 "why": "Gap: Sales and appointment setting role, completely unrelated to finance."
 },
+"lever:33c93908-85d1-4528-b35f-e92b48ef3894": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "partial",
+"h": "28d42461acb9",
+"n": "66001dffe52b6d",
+"pv": 1,
+"score": 10,
+"why": "Some match: Financial-services seat. Gap: Sales and insurance role."
+},
 "lever:33f7e226-fc4e-4e5b-ae04-9d5ae1db7609": {
 "at": "2026-11-25",
 "by": "model",
@@ -21651,6 +21556,17 @@
 "pv": 1,
 "score": 30,
 "why": "Some match: analyze pharmaceutical rebate contracts, develop accurate financial assessments, financial reconciliation. Gap: heavy focus on accounts receivable, billing, and rebate operations."
+},
+"lever:399a645a-96ce-4ebd-86fa-2197cdab2cf8": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "partial",
+"h": "096b4a1e8cde",
+"n": "7eb422d8d0ddfe",
+"pv": 1,
+"score": 20,
+"why": "Some match: fundraising planning sessions. Gap: administrative and fundraising operations."
 },
 "lever:3aabfcc6-5e5e-4ebd-ad6f-ed8b0896e169": {
 "at": "2026-11-30",
@@ -22022,17 +21938,6 @@
 "score": 0,
 "why": "Gap: Sales and protection planning role."
 },
-"lever:48b1bbef-4a3d-4c5f-a3fb-6c75d72cbd0e": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "1a6a846fb7ea",
-"n": "01c6e8e07eebea",
-"pv": 1,
-"score": 0,
-"why": "Gap: Customer success role."
-},
 "lever:494ec176-9358-4a20-910d-02d85b10bc23": {
 "at": "2026-12-11",
 "by": "model",
@@ -22075,6 +21980,17 @@
 "n": "58b7e26f6e16a9",
 "score": 65,
 "why": "Some match: strategic support across corporate and business issues, assess complex situations, coordinate cross-functional work with Finance, corporate transactions and investments. Gap: heavy focus on general corporate operations and transactions rather than core FP&A."
+},
+"lever:4c3e33cb-004b-4864-98b2-91b0becf2861": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "unsupported",
+"h": "e2464a0f6804",
+"n": "61ba61ece38a9d",
+"pv": 1,
+"score": 0,
+"why": "Gap: Administrative and back-office operations."
 },
 "lever:4c4acf5c-2c9f-43bf-9369-0dc2f0edce3b": {
 "at": "2026-12-11",
@@ -22196,18 +22112,6 @@
 "score": 35,
 "why": "Some match: cross-functional coordination, identifies operational inefficiencies. Gap: consulting interview role rather than standard corporate finance."
 },
-"lever:5106357a-0d1b-4e2e-ba88-94a148a45290": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "8924d1dee7a7",
-"n": "deff33f9232853",
-"pv": 1,
-"reused": true,
-"score": 0,
-"why": "Some match: Structured days, Fast learning on tools. Gap: Sales and client enrollment role."
-},
 "lever:5174e95b-2e0a-46f8-8db7-e2c837a0ac94": {
 "at": "2026-11-24",
 "by": "model",
@@ -22285,16 +22189,6 @@
 "pv": 1,
 "score": 5,
 "why": "Gap: This is a customer protection services role."
-},
-"lever:53032788-918e-48d2-8ea2-a2b18fc330fc": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"h": "6f8646cc735d",
-"n": "fd1688e2f30a07",
-"reused": true,
-"score": 0,
-"why": "Gap: Client experience role."
 },
 "lever:53d5eb30-0f8a-4d67-9115-442afc52fe56": {
 "at": "2026-12-04",
@@ -22437,6 +22331,17 @@
 "pv": 1,
 "score": 0,
 "why": "Gap: Not a finance or analytical role."
+},
+"lever:5c575f28-2f68-4bad-a66b-bb69c5f51911": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "unsupported",
+"h": "a6bba606c33a",
+"n": "4ca99b4a75c499",
+"pv": 1,
+"score": 20,
+"why": "Gap: Client portfolio sales and financial services agency role."
 },
 "lever:5d530f58-d6ce-447a-85bf-ca084055599c": {
 "at": "2026-12-03",
@@ -22891,17 +22796,6 @@
 "score": 10,
 "why": "Gap: Sales and customer benefits advisory."
 },
-"lever:6e2f7584-de71-4fbd-ac57-bfef2e0e9689": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "979dfbf5e5e8",
-"n": "923b531820969a",
-"pv": 1,
-"score": 10,
-"why": "Some match: Scheduling and notes. Gap: Client enrollment and sales role."
-},
 "lever:6ec0829f-2b5f-4f92-b207-5e774b9e8525": {
 "at": "2026-11-27",
 "by": "model",
@@ -23001,17 +22895,6 @@
 "pv": 1,
 "score": 88,
 "why": "Strong match: budget roll-ups and variance analysis, forecast refreshes and monthly reporting, dashboards and reports tracking KPIs, budget vs. actuals tracking. Gap: Heavy automation and tooling focus."
-},
-"lever:72553710-be7e-4424-bb16-421b0791b38a": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "86a95f1aaf4a",
-"n": "9fab345178037b",
-"pv": 1,
-"score": 0,
-"why": "Gap: Client relations role."
 },
 "lever:726af0ac-f4be-4075-a346-5f44eecad274": {
 "at": "2026-12-11",
@@ -23416,18 +23299,6 @@
 "score": 10,
 "why": "Gap: Travel agency trip planning role."
 },
-"lever:81da4ab5-a434-4b16-b1bf-a79b1873a219": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "def95edc274f",
-"n": "00d89ccb71beee",
-"pv": 1,
-"reused": true,
-"score": 0,
-"why": "Gap: Sales and guidance role."
-},
 "lever:823eb168-dc41-4d10-95e5-fc9fc4addd3c": {
 "at": "2026-12-08",
 "by": "model",
@@ -23471,17 +23342,6 @@
 "pv": 1,
 "score": 45,
 "why": "Some match: building business cases, third-party spend analyses, analyzing spend, cost savings. Gap: procurement transformation and sourcing consulting focus."
-},
-"lever:837d8b8a-67b7-4cb2-a662-9937ffd4f535": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "b0ec8e259c58",
-"n": "6d8a0382598a8a",
-"pv": 1,
-"score": 0,
-"why": "Gap: teaching and education role."
 },
 "lever:83d34fad-f4dd-44b2-a44c-3abff19bbc7a": {
 "at": "2026-12-12",
@@ -23636,17 +23496,6 @@
 "score": 0,
 "why": "Gap: Data labeling and annotation role."
 },
-"lever:89415e85-126f-4499-80f0-5cf20ca077d1": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"ev": "grounded",
-"h": "da8b6ac8ddff",
-"n": "4884e1d2efb32f",
-"pv": 1,
-"score": 60,
-"why": "Some match: analyzing key drivers of financial results, improve and automate valuation and reporting processes. Gap: actuarial valuation focus rather than FP&A."
-},
 "lever:8a57bca3-d390-45ec-8438-64dbd291117a": {
 "at": "2026-11-27",
 "by": "model",
@@ -23793,6 +23642,17 @@
 "score": 0,
 "why": "Gap: benefits consulting and sales role."
 },
+"lever:8f2e4c1e-154c-474b-b0e7-1fc6d86849b3": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "partial",
+"h": "600c1a09c28f",
+"n": "097a2c9b02a8bd",
+"pv": 1,
+"score": 15,
+"why": "Some match: Analyze and evaluate claim payments. Gap: Medical billing and revenue cycle operations."
+},
 "lever:8f90987e-4440-4816-835e-227f1f863fcf": {
 "at": "2026-11-27",
 "by": "model",
@@ -23813,17 +23673,6 @@
 "pv": 1,
 "score": 35,
 "why": "Some match: cross-functional coordination, identifies operational inefficiencies. Gap: consulting interview role rather than standard corporate finance."
-},
-"lever:905a5f58-5617-4b70-a569-c31646d8a5b9": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "dc08bfcd309a",
-"n": "cb99d7c160be33",
-"pv": 1,
-"score": 0,
-"why": "Gap: Insurance sales role."
 },
 "lever:905e4e16-b404-4597-89b8-0a22fcf8c2b3": {
 "at": "2026-12-11",
@@ -24156,17 +24005,6 @@
 "reused": true,
 "score": 5,
 "why": "Some match: assess needs. Gap: sales and insurance consulting role."
-},
-"lever:9fe57a45-a416-46f9-8705-539133cbd1e6": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "5908a7fff122",
-"n": "c7882ab9f2a4d5",
-"pv": 1,
-"score": 10,
-"why": "Gap: sales and appointment setting."
 },
 "lever:9fec68ca-5acb-4c60-a8ea-e7fea68cc329": {
 "at": "2026-11-26",
@@ -24545,17 +24383,6 @@
 "score": 10,
 "why": "Gap: This is a customer retention and sales role."
 },
-"lever:b24fe5e5-dcb2-4238-a883-5fdb6bd404db": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "72fafeed6e32",
-"n": "bcac319b579534",
-"pv": 1,
-"score": 25,
-"why": "Some match: account reconciliations, flux commentary. Gap: Heavy accounting close and royalty processing focus."
-},
 "lever:b2e60909-41f2-4b50-826f-3030a3debf70": {
 "at": "2026-12-06",
 "by": "model",
@@ -24829,6 +24656,17 @@
 "score": 30,
 "why": "Some match: operational workflows, continuous improvement. Gap: Training and QA audit focus rather than capacity planning."
 },
+"lever:bf0d1b6b-54cc-4144-9dbd-f6486c848109": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Commercial finance / business partnering",
+"ev": "partial",
+"h": "e1919ea46d89",
+"n": "39255c779c532b",
+"pv": 1,
+"score": 40,
+"why": "Some match: Business consulting. Gap: General management consulting rather than core finance."
+},
 "lever:bf17e7e9-1a35-44db-a0b8-92633f790d0a": {
 "at": "2026-12-07",
 "by": "model",
@@ -24860,17 +24698,6 @@
 "reused": true,
 "score": 10,
 "why": "Some match: Enter request data in the FOIA tracking database. Gap: Legal/FOIA compliance role, not finance."
-},
-"lever:c1aa579c-1397-4c58-9f38-1ba35b96a7fc": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "7f1af07e3739",
-"n": "885b78c82d8ad7",
-"pv": 1,
-"score": 10,
-"why": "Gap: client relations and financial services sales role."
 },
 "lever:c1f24d06-8984-475e-aa4d-e47125aa1127": {
 "at": "2026-12-04",
@@ -24928,17 +24755,6 @@
 "score": 30,
 "why": "Some match: researching, collecting and analyzing data, developing metrics and statistics. Gap: legal and investigative document analysis."
 },
-"lever:c52f101e-f24c-4ce0-b954-f887c360de7d": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "65ffe33759e5",
-"n": "36225c23a03a3c",
-"pv": 1,
-"score": 5,
-"why": "Some match: Manage inventory. Gap: Warehousing and retail operations role."
-},
 "lever:c5806005-80e7-49b3-af2a-5a113f883b45": {
 "at": "2026-12-12",
 "by": "model",
@@ -24972,6 +24788,17 @@
 "score": 90,
 "why": "Strong match: Own the monthly revenue reporting cycle, Variance analysis against Budget and Forecast, Update the revenue forecast each cycle, Maintain ARR and churn reporting. Gap: Some revenue reconciliation work required."
 },
+"lever:c8042160-8cde-4f36-b942-21e46866809f": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "partial",
+"h": "6efe3295a896",
+"n": "e061dd8407769a",
+"pv": 1,
+"score": 25,
+"why": "Some match: manage core dropship accounts. Gap: sales and account management focus."
+},
 "lever:c8474921-ba11-4860-90ee-9d2606e884b4": {
 "at": "2026-12-13",
 "by": "model",
@@ -24982,18 +24809,6 @@
 "pv": 1,
 "score": 0,
 "why": "Gap: Virtual consultation and sales role."
-},
-"lever:c8fa86c2-fbc6-4383-a1e1-dee0e3d6d9e7": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "12a6faba5c5d",
-"n": "c9f7f7de041107",
-"pv": 1,
-"reused": true,
-"score": 0,
-"why": "Gap: Client retention and financial services sales."
 },
 "lever:c984eb77-af93-4382-9ccb-0c99d53c1ef4": {
 "at": "2026-11-28",
@@ -25311,16 +25126,6 @@
 "score": 75,
 "why": "Strong match: Strategic geographic expansion, Market entry analysis, Tactical target setting, Commercial growth optimization. Gap: Market activation and healthcare data analytics rather than financial planning."
 },
-"lever:db8ce61c-a1f5-43f7-bfc4-c4aba3ee1600": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"h": "3604c8e71408",
-"n": "2ddd5718ed4fc9",
-"reused": true,
-"score": 0,
-"why": "Gap: Sales and client relations role."
-},
 "lever:dc978819-93c3-40e5-8aa3-1087413f4e64": {
 "at": "2026-11-25",
 "by": "model",
@@ -25515,17 +25320,6 @@
 "score": 0,
 "why": "Gap: Client relations and sales role."
 },
-"lever:e69f5ed7-24fc-4b73-9fec-1548416d63dc": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "5e6123b10bd6",
-"n": "903c1a46b772e5",
-"pv": 1,
-"score": 10,
-"why": "Some match: CRM hygiene. Gap: sales and appointment setting."
-},
 "lever:e74db62d-229d-4e45-a35e-e46e8022d1c1": {
 "at": "2026-12-05",
 "by": "model",
@@ -25536,6 +25330,17 @@
 "pv": 1,
 "score": 65,
 "why": "Some match: Investigate financial variances, Build financial models, Cash forecasts, Budgets. Gap: Heavy month-end close and accounting reconciliation responsibilities."
+},
+"lever:e75e5d0a-f30f-4837-9aee-b304a8b883cc": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Treasury / investment / adjacent finance",
+"ev": "grounded",
+"h": "58f8b6af0053",
+"n": "351f154f011760",
+"pv": 1,
+"score": 50,
+"why": "Some match: Analyze business financial statements, Cash flow analysis. Gap: Commercial credit underwriting rather than FP&A."
 },
 "lever:e7b640f2-3d82-458f-afd0-8ee6870ebf50": {
 "at": "2026-12-11",
@@ -25611,16 +25416,6 @@
 "pv": 1,
 "score": 20,
 "why": "Some match: maintain an accurate sales pipeline and forecast. Gap: sales and business development role."
-},
-"lever:eb0860ce-0b09-4858-80fc-c56a3e943572": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"h": "a06c85dadc3d",
-"n": "8b61b27856a2b4",
-"reused": true,
-"score": 0,
-"why": "Gap: Unrelated customer-facing benefits role."
 },
 "lever:eb53a902-7e76-4faa-b24f-f0ed956a9dcc": {
 "at": "2026-12-08",
@@ -25755,16 +25550,6 @@
 "score": 65,
 "why": "Some match: create financial analysis, company valuation, projections, peer analysis. Gap: Investment banking and valuation is only a partial fit compared to corporate FP&A."
 },
-"lever:f354c489-bebd-44d7-964f-b931d8de0a62": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"h": "bd424e69e4c3",
-"n": "622cf6ecdaef59",
-"reused": true,
-"score": 0,
-"why": "Gap: Sales and client relations role."
-},
 "lever:f38846d0-7e99-4d0f-bc87-ec9950ac221d": {
 "at": "2026-12-03",
 "by": "model",
@@ -25886,17 +25671,6 @@
 "score": 10,
 "why": "Gap: insurance sales."
 },
-"lever:f9155c69-bcec-4802-b513-57188ab4a04f": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "c465145f6746",
-"n": "b355032e5924ab",
-"pv": 1,
-"score": 5,
-"why": "Some match: Confirm inventory accuracy. Gap: Retail and barista store operations role."
-},
 "lever:f9310e4e-a932-40d2-82aa-10e622128531": {
 "at": "2026-11-23",
 "by": "model",
@@ -25908,16 +25682,6 @@
 "reused": true,
 "score": 0,
 "why": "Some match: IT data management. Gap: IT data archiving role, completely unrelated to finance."
-},
-"lever:f95336d1-7c3d-4487-aac7-4cbb25963c68": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"h": "5260d13ca5e5",
-"n": "53c609a29d35c0",
-"reused": true,
-"score": 10,
-"why": "Some match: Map needs to available options. Gap: Client retention and sales role."
 },
 "lever:fa49f575-9b49-435f-aef9-1fe06ed5f1c0": {
 "at": "2026-11-25",
@@ -25982,17 +25746,6 @@
 "pv": 1,
 "score": 40,
 "why": "Gap: Insufficient job description details provided."
-},
-"lever:fceeb23a-190f-4c78-a881-bfb0377cad92": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "b68474ab646a",
-"n": "7aa17cd2ead4c2",
-"pv": 1,
-"score": 0,
-"why": "Gap: client relations."
 },
 "lever:fd60b86d-86b8-40b6-8194-6058642f4ed9": {
 "at": "2026-12-04",
@@ -26105,17 +25858,6 @@
 "score": 85,
 "why": "Strong match: commercial finance team, financial and operational models, pricing strategy, margin and cost optimization, partnering with commercial organization. Gap: Heavy focus on external customer-facing sales presentations rather than core internal FP&A."
 },
-"li-4441257681": {
-"at": "2026-11-22",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "49b314b9fe14",
-"n": "b6d11277bf17e4",
-"pv": 1,
-"score": 95,
-"why": "Strong match: Board and Investor reporting, Revenue and Cost control, annual budget and quarterly reforecasts, Analyze business unit profitability."
-},
 "li-4447751829": {
 "at": "2026-11-19",
 "by": "model",
@@ -26148,17 +25890,6 @@
 "pv": 1,
 "score": 85,
 "why": "Strong match: Partner closely with the business on strategic initiatives, Size the opportunity of new product launches, Participate in and lead parts of the quarterly guidance and , Drive insightful deep dives into our business."
-},
-"li-4456382672": {
-"at": "2026-11-19",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "e4f9574d1690",
-"n": "6d49226aade5c3",
-"pv": 1,
-"score": 90,
-"why": "Strong match: annual budgeting, forecasting, and 5-year plan, monthly business review, decision support and variance analysis, business partnering to foster cost management."
 },
 "li-4458310029": {
 "at": "2026-11-24",
@@ -26602,17 +26333,6 @@
 "score": 95,
 "why": "Strong match: quarterly forecasting, annual planning, and monthly actuals, variance reporting for business revenue and operating expens, investment and resource allocation decisions, automate, simplify, or scale finance processes."
 },
-"li-4482306126": {
-"at": "2026-11-19",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "7608d8b996c0",
-"n": "ac26867d129a20",
-"pv": 1,
-"score": 95,
-"why": "Strong match: forecasting, reporting and analysis, annual operating plan and strategic plan, financial models and analysis, Actuals vs Budget/Forecast tracking."
-},
 "li-4482536407": {
 "at": "2026-11-19",
 "by": "model",
@@ -26734,17 +26454,6 @@
 "pv": 1,
 "score": 92,
 "why": "Strong match: Clinical Spend Forecasting, Build and own the clinical trial forecast, Partner day to day with Clinical Operations and Finance, Monthly accruals and vendor budget management."
-},
-"li-4485692455": {
-"at": "2026-11-22",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "f096020f791d",
-"n": "9127a8fb6e4a79",
-"pv": 1,
-"score": 92,
-"why": "Strong match: annual budgeting, periodic forecasting, variance analysis, ad hoc analysis of business drivers."
 },
 "li-4486462389": {
 "at": "2026-11-24",
@@ -26888,17 +26597,6 @@
 "score": 65,
 "why": "Some match: cost optimization, valuation modeling, evaluate and execute initiatives. Gap: Consulting engagement focus rather than internal corporate FP&A."
 },
-"li-4491962584": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Workforce & capacity planning",
-"ev": "grounded",
-"h": "1ec93e5a762f",
-"n": "a693570f90f5fc",
-"pv": 1,
-"score": 75,
-"why": "Strong match: Workforce data, Predictive analytics, Workforce strategy, Translate business transformation agenda. Gap: HR and talent strategy focus rather than capacity planning."
-},
 "li-4492128312": {
 "at": "2026-11-20",
 "by": "model",
@@ -26932,17 +26630,6 @@
 "pv": 1,
 "score": 92,
 "why": "Strong match: Building and refining dynamic labor and staffing models, Convert production volume forecasts into headcount, Capacity recommendations, Staffing and capacity modeling."
-},
-"li-4492533851": {
-"at": "2026-11-22",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "74d361f5462a",
-"n": "803e3e985d23c8",
-"pv": 1,
-"score": 95,
-"why": "Strong match: profit plan, forecasting & analysis, variance analysis versus plan, analyze key financial drivers, charge-out planning & consolidation."
 },
 "li-4493000939": {
 "at": "2026-11-24",
@@ -26987,17 +26674,6 @@
 "pv": 1,
 "score": 92,
 "why": "Strong match: Assist in the preparation of the annual budget, Prepare quarterly forecasts, Perform monthly account and department analysis, Engage in ad-hoc financial analyses and projects."
-},
-"li-4493107373": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "f0e1213a9322",
-"n": "cb5e9b4ecb034d",
-"pv": 1,
-"score": 40,
-"why": "Some match: workforce planning. Gap: Strictly an HR Business Partner role."
 },
 "li-4493237426": {
 "at": "2026-11-22",
@@ -29061,17 +28737,6 @@
 "score": 65,
 "why": "Some match: workforce and organizational planning, tied to production volume and client demand, people data and organizational signals. Gap: This is primarily an HR Business Partner role rather than a dedicated capacity planning or finance s."
 },
-"rippling:6745d668-3c20-4eb5-8fcc-34d7a49cf74c": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "89f8503cd019",
-"n": "0779abcb8b93b4",
-"pv": 1,
-"score": 35,
-"why": "Some match: Analyze fund data efficiently, Prepare fund expenses and accruals, Process improvements. Gap: Fund administration and accounting focus."
-},
 "rippling:68f5241e-ef9c-4818-8cf6-0bf4f927b3a9": {
 "at": "2026-11-24",
 "by": "model",
@@ -30664,6 +30329,17 @@
 "score": 55,
 "why": "Some match: pricing, reimbursement, access, and life sciences valuation, launch-sequence simulation and forecasting, asset due diligence. Gap: Life sciences market access and pricing consultancy rather than core FP&A."
 },
+"smartrecruiters:744000143875623": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "grounded",
+"h": "56ce5a413924",
+"n": "96f3d59c1f91d9",
+"pv": 1,
+"score": 30,
+"why": "Some match: Research target companies, Build and refine prospect lists. Gap: Business development and sales role."
+},
 "smartrecruiters:744000144397739": {
 "at": "2026-12-12",
 "by": "model",
@@ -30989,17 +30665,6 @@
 "pv": 1,
 "score": 0,
 "why": "Gap: Podcast production and media role."
-},
-"smartrecruiters:744000158817354": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"ev": "grounded",
-"h": "be2755c41268",
-"n": "5c2782d201efab",
-"pv": 1,
-"score": 45,
-"why": "Some match: real estate financing and debt management, financial planning alignment. Gap: Focused heavily on debt compliance and real estate administration rather than FP&A."
 },
 "smartrecruiters:744000159103739": {
 "at": "2026-11-03",
@@ -32241,17 +31906,6 @@
 "score": 95,
 "why": "Strong match: Lead budgeting, forecasting, and variance analysis processes, Develop dynamic financial models, Design and implement long-range planning frameworks, Build scenario models."
 },
-"workable:08C46256C8": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "0d3edb95de94",
-"n": "f0972f21caab50",
-"pv": 1,
-"score": 20,
-"why": "Some match: Improve operational efficiency. Gap: LIMS software implementation and IT consulting."
-},
 "workable:0A3768C8CE": {
 "at": "2026-12-12",
 "by": "model",
@@ -32373,17 +32027,6 @@
 "score": 65,
 "why": "Some match: Managing sales performance, Pipeline health and forecasting, Translating complex data into clear recommendations. Gap: Sales operations focus rather than core FP&A or capacity planning."
 },
-"workable:18D9893E31": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "1b8ab81a1995",
-"n": "b3393e60624c7e",
-"pv": 1,
-"score": 10,
-"why": "Gap: Corporate attorney role focused on legal agreements and transactional law."
-},
 "workable:194B7CA516": {
 "at": "2026-12-13",
 "by": "model",
@@ -32491,17 +32134,6 @@
 "n": "2280301e8bc1de",
 "score": 50,
 "why": "Some match: economic analysis, market research, quantitative and qualitative research, strategic planning. Gap: Market research and international development focus."
-},
-"workable:2740BC9EE9": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "b171142f72a1",
-"n": "28b14cbf20c051",
-"pv": 1,
-"score": 0,
-"why": "Gap: Mental health therapist role."
 },
 "workable:296B4F17DB": {
 "at": "2026-12-09",
@@ -32623,17 +32255,6 @@
 "pv": 1,
 "score": 35,
 "why": "Some match: Order food products to meet forecasted demand, Review and analyze daily and weekly reports, Manage Accounts Payable variance processes. Gap: Merchandising and purchasing operations role rather than financial FP&A."
-},
-"workable:331F63FB0B": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "e10034129337",
-"n": "3f8b8047838e7f",
-"pv": 1,
-"score": 40,
-"why": "Some match: Support leadership with reporting, Identify process inefficiencies. Gap: general operations coordination rather than financial analysis or planning."
 },
 "workable:343F287714": {
 "at": "2026-12-04",
@@ -32776,6 +32397,17 @@
 "score": 45,
 "why": "Some match: support forecasting efforts, maintain dashboards and trackers, execute procurement operations. Gap: supply chain and procurement focus."
 },
+"workable:406FEC29F8": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Accounting-heavy / unsuitable",
+"ev": "grounded",
+"h": "a2ed6512251d",
+"n": "403aa3080f8dd2",
+"pv": 1,
+"score": 45,
+"why": "Some match: credit portfolio management, key portfolio metrics analysis, customer segmentation strategies, risk management. Gap: Credit risk and portfolio management role, not a finance or planning position."
+},
 "workable:42381C5877": {
 "at": "2026-12-04",
 "by": "model",
@@ -32874,6 +32506,17 @@
 "score": 50,
 "why": "Some match: Portfolio rebalancing activities, Account mechanics. Gap: Trading and investment operations focus."
 },
+"workable:4C0296010E": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Treasury / investment / adjacent finance",
+"ev": "grounded",
+"h": "64f0581b7c19",
+"n": "edcbc71afb0d87",
+"pv": 1,
+"score": 60,
+"why": "Some match: build and review financial models, cash flow projections, valuation analyses. Gap: real estate underwriting and lending focus."
+},
 "workable:4C31B2F2E6": {
 "at": "2026-12-06",
 "by": "model",
@@ -32906,17 +32549,6 @@
 "pv": 1,
 "score": 0,
 "why": "Gap: sales operations and CRM data maintenance role."
-},
-"workable:4FC792CDA6": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "238fc44f8ae7",
-"n": "0a7450f2e8c149",
-"pv": 1,
-"score": 35,
-"why": "Some match: Launch and scale entirely new product lines, Run each one like a mini GM. Gap: Product strategy and operations role rather than finance or FP&A."
 },
 "workable:4FD6D44BA4": {
 "at": "2026-12-04",
@@ -33691,17 +33323,6 @@
 "score": 35,
 "why": "Some match: Process invoices accurately and on time, Coordinate with accounting on reconciliations. Gap: Administrative and billing operations work."
 },
-"workable:A6CF4192C0": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "partial",
-"h": "abd75eb33bf3",
-"n": "0a9ed62463a49c",
-"pv": 1,
-"score": 10,
-"why": "Some match: Data Analysis & Performance Auditing. Gap: performance marketing role."
-},
 "workable:A73438FC11": {
 "at": "2026-11-25",
 "by": "model",
@@ -33852,17 +33473,6 @@
 "pv": 1,
 "score": 10,
 "why": "Gap: B2B sales and account executive role."
-},
-"workable:B4BAF1C3DD": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "f031c1e3f3f5",
-"n": "80c19a7ade169d",
-"pv": 1,
-"score": 25,
-"why": "Some match: variance analysis, reporting timelines. Gap: heavy month-end close and journal entries focus."
 },
 "workable:B5A489B733": {
 "at": "2026-11-20",
@@ -34023,6 +33633,17 @@
 "score": 10,
 "why": "Gap: Patient care operations role."
 },
+"workable:CA4D4FC544": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Corporate / strategic finance",
+"ev": "grounded",
+"h": "bdb61144700e",
+"n": "2efe5da87f135c",
+"pv": 1,
+"score": 85,
+"why": "Strong match: robust operating models, cash flow forecasts, sensitivity analysis and scenario planning, cost optimization efforts. Gap: Strong modeling focus but lacks deep operational business partnering context."
+},
 "workable:CB3A9C7F24": {
 "at": "2026-12-12",
 "by": "model",
@@ -34075,17 +33696,6 @@
 "n": "0c901751018c8f",
 "score": 35,
 "why": "Some match: Analyze economic and labor-market data, Define performance measures. Gap: Economic development policy planning rather than corporate finance."
-},
-"workable:CFF21F605A": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "74fae2954e32",
-"n": "8a4d52b2fa4d54",
-"pv": 1,
-"score": 0,
-"why": "Gap: Title and legal document analysis role."
 },
 "workable:D0D8F11730": {
 "at": "2026-12-02",
@@ -34140,28 +33750,6 @@
 "n": "e802ee96def387",
 "score": 40,
 "why": "Gap: vague contractor staffing posting with no specific duties."
-},
-"workable:D550717767": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "0c762aec2a76",
-"n": "2643a64f56eef1",
-"pv": 1,
-"score": 40,
-"why": "Some match: lead quality across finance work, build internal tools and systems for review. Gap: focused on quality assurance and automated review rather than core financial analysis."
-},
-"workable:D57CB75098": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "7f15b414ffd1",
-"n": "b4163ad4c350a3",
-"pv": 1,
-"score": 10,
-"why": "Gap: Performance marketing and client relationship management role."
 },
 "workable:D615D1CCDA": {
 "at": "2026-12-09",
@@ -34434,6 +34022,17 @@
 "pv": 1,
 "score": 30,
 "why": "Some match: measures impact, decision-making. Gap: volunteer organizational development and M&E role."
+},
+"workable:F7B076DC28": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Workforce & capacity planning",
+"ev": "grounded",
+"h": "58b63a58adb4",
+"n": "4bcf177e412a80",
+"pv": 1,
+"score": 75,
+"why": "Strong match: forecasting and demand planning, SKU-level demand planning, analyze sales trends, dashboards and custom reports. Gap: Supply chain and inventory demand planning rather than workforce/capacity planning."
 },
 "workable:F82C26C43D": {
 "at": "2026-11-15",
@@ -34743,18 +34342,6 @@
 "score": 65,
 "why": "Some match: delivers analysis that explains why performance is changing, supporting impact assessment of Small Business initiatives, revenue and return modeling, partners with enterprise analytics teams. Gap: More focused on data strategy and sales lead intelligence than core financial planning."
 },
-"workday:2026-0034108-1": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"ev": "grounded",
-"h": "930c3a4de00a",
-"n": "e62a59b3ec1477",
-"pv": 1,
-"reused": true,
-"score": 65,
-"why": "Some match: credit loss forecasting models, capital planning, forecast reasonableness. Gap: Heavy focus on quantitative model risk management rather than corporate FP&A."
-},
 "workday:2026-0034308-1": {
 "at": "2026-11-24",
 "by": "model",
@@ -34931,6 +34518,18 @@
 "score": 45,
 "why": "Some match: client service support to financial advisors, operational excellence goals. Gap: Wealth management client service support."
 },
+"workday:26045674": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Treasury / investment / adjacent finance",
+"ev": "grounded",
+"h": "7fcca9d49b67",
+"n": "988661a93fba55",
+"pv": 1,
+"reused": true,
+"score": 20,
+"why": "Some match: building a financial plan, recommending brokerage products. Gap: Retail client advising and sales role."
+},
 "workday:26362-1": {
 "at": "2026-12-13",
 "by": "model",
@@ -34985,16 +34584,6 @@
 "pv": 1,
 "score": 50,
 "why": "Some match: analysis of global commodity supply chains, modelling and data management. Gap: Market research and commodity analysis rather than corporate finance."
-},
-"workday:332385": {
-"at": "2026-11-04",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"h": "dca20c63d8e0",
-"n": "82a39b0f576e08",
-"reused": true,
-"score": 45,
-"why": "Some match: End-to-end credit analysis, Portfolio surveillance and risk insights, Translate complex data into narratives. Gap: Credit rating and fixed income analysis rather than corporate FP&A."
 },
 "workday:39458": {
 "at": "2026-11-30",
@@ -35476,25 +35065,6 @@
 "score": 90,
 "why": "Strong match: Investigate anomalies in customer contact demands, analysis of customer contact channels volumes, establish staffing requirements, Experience using workforce management systems. Gap: coordination rather than corporate financial planning."
 },
-"workday:JR044258": {
-"at": "2026-11-11",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"h": "be2e362e9598",
-"n": "988c122a38b2ba",
-"reused": true,
-"score": 75,
-"why": "Strong match: Execute corporate finance transactions, Perform complex financial modeling, Valuation analysis, Analyze financial statements. Gap: Investment banking advisory focus rather than corporate FP&A."
-},
-"workday:JR045954-2": {
-"at": "2026-11-03",
-"by": "model",
-"category": "Corporate / strategic finance",
-"h": "2edc5552cc24",
-"n": "aa9937ea7987e4",
-"score": 75,
-"why": "Strong match: financial analysis, financial metric benchmarking, valuation / pro-forma analyses, developing financial models. Gap: firm strategy and M&A focus rather than operational FP&A or budgeting."
-},
 "workday:JR100219": {
 "at": "2026-11-19",
 "by": "model",
@@ -35923,17 +35493,6 @@
 "score": 20,
 "why": "Some match: improve the efficiency of SEC reporting processes. Gap: SEC reporting, U.S. GAAP, and financial statement preparation."
 },
-"workday:JR2601917-1": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "65e71c86f795",
-"n": "dc847bb2a2807e",
-"pv": 1,
-"score": 10,
-"why": "Gap: Data privacy and compliance role."
-},
 "workday:JR2603249": {
 "at": "2026-11-29",
 "by": "model",
@@ -36265,6 +35824,17 @@
 "score": 30,
 "why": "Some match: Cash Flow Management Team, subscription and redemption activity. Gap: Client and cash operations role."
 },
+"workday:R-125285-3": {
+"at": "2026-12-14",
+"by": "model",
+"category": "Corporate / strategic finance",
+"ev": "grounded",
+"h": "e882d0097605",
+"n": "7a72042b7d2158",
+"pv": 1,
+"score": 65,
+"why": "Some match: competitor analysis, market evaluation and entry, mergers and acquisitions, support senior business leaders. Gap: strategic consulting and M&A focus rather than core financial planning."
+},
 "workday:R-125334": {
 "at": "2026-11-25",
 "by": "model",
@@ -36453,17 +36023,6 @@
 "pv": 1,
 "score": 85,
 "why": "Strong match: supporting financial analytics and performance insights, enhance cost transparency, operational rigor, executive reporting, forward-looking analytics."
-},
-"workday:R000110504": {
-"at": "2026-11-22",
-"by": "model",
-"category": "FP&A / forecasting / budgeting",
-"ev": "grounded",
-"h": "bc5d748a5439",
-"n": "17c8fb53b5b5b5",
-"pv": 1,
-"score": 90,
-"why": "Strong match: consolidated expense planning, annual planning process, Partner with Expense Management, Strategic expense analytics."
 },
 "workday:R000110585": {
 "at": "2026-11-11",
@@ -36846,17 +36405,6 @@
 "score": 65,
 "why": "Some match: develop detailed financial models, return analyses to evaluate potential investments, due diligence processes, investment committee materials. Gap: infrastructure private equity investment focus."
 },
-"workday:R21-00608455": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "grounded",
-"h": "a568bb65166a",
-"n": "38f7dd16ae944f",
-"pv": 1,
-"score": 60,
-"why": "Some match: annual budget, quarterly forecasts, variance analysis, forecasting, Manage and analyze operating expenses, Financial modeling. Gap: Heavy accounting operations requirements including month-end close and journal entries."
-},
 "workday:R21-00608496": {
 "at": "2026-12-12",
 "by": "model",
@@ -36901,17 +36449,6 @@
 "pv": 1,
 "score": 20,
 "why": "Some match: model lifecycle management, support model development. Gap: Data operations and machine learning engineering."
-},
-"workday:R235866-1": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Accounting-heavy / unsuitable",
-"ev": "unsupported",
-"h": "6e9d64575295",
-"n": "dbf08e27ee1312",
-"pv": 1,
-"score": 10,
-"why": "Gap: Content strategy and marketing role."
 },
 "workday:R238200-1": {
 "at": "2026-11-25",
@@ -36967,17 +36504,6 @@
 "pv": 1,
 "score": 85,
 "why": "Strong match: annual budgeting process, compensation expense reporting and consolidation, compensation forecasting, EPM administration and report creation. Gap: Niche focus heavily centered on compensation expense rather than broad P&L FP&A."
-},
-"workday:R260000007524": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Workforce & capacity planning",
-"ev": "grounded",
-"h": "d493b4d21512",
-"n": "fab4ffbfde4827",
-"pv": 1,
-"score": 88,
-"why": "Strong match: drive annual budget and reforecast activities, headcount tracking and accuracy, translate workforce budget changes, month-end close review and variance analysis. Gap: Includes some accounting/close tasks."
 },
 "workday:R261100282": {
 "at": "2026-11-25",
@@ -37185,6 +36711,17 @@
 "score": 50,
 "why": "Some match: Inventory planning & replenishment, Uses forecasts, historical demand, inventory trends. Gap: Supply chain inventory planning rather than financial or workforce planning."
 },
+"workday:R539-2026": {
+"at": "2026-12-14",
+"by": "model",
+"category": "FP&A / forecasting / budgeting",
+"ev": "grounded",
+"h": "f1afeda2b1b1",
+"n": "f47f88bc7378c4",
+"pv": 1,
+"score": 75,
+"why": "Strong match: G&A budgeting, forecasting, and variance analysis, detailed analysis of earnings, financial supplement preparation. Gap: heavy investor relations focus alongside budgeting."
+},
 "workday:R6539": {
 "at": "2026-11-26",
 "by": "model",
@@ -37261,17 +36798,6 @@
 "pv": 1,
 "score": 70,
 "why": "Strong match: performing detailed financial and market analysis, sourcing, evaluation and execution, growth initiatives. Gap: M&A, insurance strategy, and investment focus rather than core operational FP&A."
-},
-"workday:R8713": {
-"at": "2026-11-22",
-"by": "model",
-"category": "Treasury / investment / adjacent finance",
-"ev": "grounded",
-"h": "3ff1137d4ff9",
-"n": "a86e673d07e140",
-"pv": 1,
-"score": 70,
-"why": "Strong match: annual budget, periodic forecast, and long-range planning, analyze actual and forecasted performance, identify key business drivers and risks, fund-level financial models. Gap: heavy focus on investment-level fund metrics and infrastructure equity."
 },
 "workday:R8725": {
 "at": "2026-11-26",
@@ -37561,11 +37087,11 @@
 }
 ],
 "limited": false,
-"requests": 15,
+"requests": 20,
 "requests_at_limit": 0,
-"tokens": 35393,
-"tokens_in": 27200,
-"tokens_out": 8193,
+"tokens": 48201,
+"tokens_in": 37121,
+"tokens_out": 11080,
 "tokens_thinking": 0
 },
 "v": 1
