@@ -1,8 +1,13 @@
 # Feed audit
 
-2026-12-15T12:39+00:00 · **OK** · All checks passed.
+2026-12-15T17:40+00:00 · **OK** · All checks passed.
 
-## INFO: 389 jobs are shown from earlier runs (261 job-site listings past the 3-day search window, 47 not shown by their source for 2+ days, 45 missed by this run only, 36 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-09.
+## INFO: 1 linkedin job(s) left the feed without a confirmed closing.
+
+- What the feed did: Left out (too few to suggest a broken reader).
+  - Decagon: Strategic Finance, GTM
+
+## INFO: 368 jobs are shown from earlier runs (259 job-site listings past the 3-day search window, 46 not shown by their source for 2+ days, 43 missed by this run only, 20 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-09.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - tZERO Group, Inc.: Vice Chairman of the Board of Directors (last 2026-12-13)
@@ -11,7 +16,7 @@
   - Geller: Senior Associate, Special Projects & Analytics (last 2026-12-13)
   - Avis Budget Group: Financial Analyst (last 2026-12-10)
 
-## INFO: 48 sets of rows share employer, title, place and description.
+## INFO: 49 sets of rows share employer, title, place and description.
 
 - What the feed did: Kept apart: employers sometimes post several seats with one description.
 - What to do: If the tracker shows these twice, tell Claude so identity can merge them.
