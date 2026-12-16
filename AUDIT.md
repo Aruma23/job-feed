@@ -1,8 +1,8 @@
 # Feed audit
 
-2026-12-16T03:41+00:00 · **OK** · All checks passed.
+2026-12-16T08:41+00:00 · **OK** · All checks passed.
 
-## INFO: 764 jobs are shown from earlier runs (272 on unchanged boards not due for a read, 259 job-site listings past the 3-day search window, 164 missed by this run only, 69 not shown by their source for 2+ days); the oldest was last confirmed 2026-12-09.
+## INFO: 455 jobs are shown from earlier runs (259 job-site listings past the 3-day search window, 97 missed by this run only, 53 not shown by their source for 2+ days, 46 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-09.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - tZERO Group, Inc.: Vice Chairman of the Board of Directors (last 2026-12-13)
