@@ -30,7 +30,8 @@ PREFIXES = [("greenhouse", "io,greenhouse,job-boards)/"), ("greenhouse", "io,gre
             ("lever", "co,lever,jobs)/"), ("lever", "co,lever,eu,jobs)/"), ("smartrecruiters", "com,smartrecruiters,jobs)/"),
             ("smartrecruiters", "com,smartrecruiters,careers)/"), ("workday", "com,myworkdayjobs,"), ("workable", "com,workable,apply)/"),
             ("rippling", "com,rippling,ats)/"), ("breezy", "hr,breezy,"), ("pinpoint", "com,pinpointhq,"), ("recruitee", "com,recruitee,"),
-            ("teamtailor", "com,teamtailor,"), ("personio", "de,personio,jobs,")]
+            ("teamtailor", "com,teamtailor,"), ("personio", "de,personio,jobs,"),
+            ("greenhouse", "io,greenhouse,eu,job-boards)/")]   # v14: Greenhouse's EU host (appended: done lists keep their indexes)
 CRAWLS_BACK = 16
 HARVEST_SECONDS = 100
 HARVEST_BLOCKS = 200
@@ -46,7 +47,8 @@ RECHECK_DAYS = {"other": 30, "empty": 30, "gone": 120, "blocked": 7, "refused": 
 # at 30 days (42 during the backlog) such a job was first seen weeks after it was posted, past a 21-day freshness window
 # (Flock Homes "Fund Strategy Analyst": posted Nov 13, first seen Dec 13). A Greenhouse or Lever check is one list request.
 # Workable stays at 30: its 7,000+ boards already run behind (1,591 past 30 days on Dec 19).
-RECHECK_DAYS_BY_SYSTEM = {"greenhouse": {"other": 10, "empty": 14}, "lever": {"other": 10, "empty": 14}}
+# Greenhouse "gone" 120 -> 60: EU-hosted boards were marked gone by the US API (ats.gh_get now tries the EU host).
+RECHECK_DAYS_BY_SYSTEM = {"greenhouse": {"other": 10, "empty": 14, "gone": 60}, "lever": {"other": 10, "empty": 14}}
 COLS = ["board", "status", "checked", "local", "jobs", "seen", "first"]
 
 

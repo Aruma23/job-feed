@@ -39,7 +39,7 @@ class HttpError(Exception):
 # ---- request manager: one place for limits, retries and backoff, shared by every board and discovery call ----
 # Requests per second per provider. Concurrency alone doesn't cap the rate (a few fast workers can still exceed a limit), so
 # every request waits for its provider's next free slot. Workday is limited per employer host, the rest per provider.
-LIMITS = [("boards-api.greenhouse.io", 8), ("api.eu.lever.co", 2), ("api.lever.co", 2), ("api.ashbyhq.com", 4),
+LIMITS = [("boards-api.greenhouse.io", 8), ("boards-api.eu.greenhouse.io", 4), ("api.eu.lever.co", 2), ("api.lever.co", 2), ("api.ashbyhq.com", 4),
           ("api.smartrecruiters.com", 4), ("myworkdayjobs.com", 2), ("breezy.hr", 2), ("recruitee.com", 3), ("teamtailor.com", 2),
           ("workable.com", 1), ("pinpointhq.com", 2), ("rippling.com", 2), ("personio.de", 2), ("personio.com", 2),
           ("data.commoncrawl.org", 15), ("index.commoncrawl.org", 0.5), ("oraclecloud.com", 2)]
@@ -75,6 +75,7 @@ def reset_run():
         _SERVED.clear()
     DEADLINE = 0.0
     _GH_PAY["asked"] = 0
+    _GH_EU.clear()
 
 
 def past_deadline(extra=0.0):
@@ -431,14 +432,34 @@ def resolve_redirect(u, opener=None):
 # Each job: id (the same key the tracker's finder uses), title, company, location, remote, url, posted, pay_min, pay_max,
 # interval, description (only for jobs that pass `want`, to keep requests and the CSV small).
 
+GH_HOSTS = ("https://boards-api.greenhouse.io", "https://boards-api.eu.greenhouse.io")
+_GH_EU = set()            # v14: boards found on Greenhouse's EU host this run
+
+
+def gh_get(slug, path, get=http):
+    """A Greenhouse board API call. v14: boards hosted on Greenhouse's EU site (job-boards.eu.greenhouse.io) answer 404 on the
+    US API, so they were marked gone; a 404 now tries the EU API once, and a board found there is asked there for the rest
+    of the run (the same way Lever's EU boards are read)."""
+    if slug in _GH_EU:
+        return get(f"{GH_HOSTS[1]}/v1/boards/{slug}{path}")
+    try:
+        return get(f"{GH_HOSTS[0]}/v1/boards/{slug}{path}")
+    except HttpError as e:
+        if e.code != 404:
+            raise
+    data = get(f"{GH_HOSTS[1]}/v1/boards/{slug}{path}")
+    _GH_EU.add(slug)
+    return data
+
+
 def greenhouse(slug, want, get=http):
     """One request for the whole board with descriptions (?content=true) instead of one per matching job."""
-    data = get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true")
+    data = gh_get(slug, "/jobs?content=true", get)
     jobs = data.get("jobs") or []
     co = next((j.get("company_name") for j in jobs if j.get("company_name")), "")
     if not co:
         try:
-            co = get(f"https://boards-api.greenhouse.io/v1/boards/{slug}").get("name") or slug
+            co = gh_get(slug, "", get).get("name") or slug
         except Exception:
             co = slug
     out = Jobs()
@@ -450,7 +471,7 @@ def greenhouse(slug, want, get=http):
             content = j.get("content")
             if content is None:                         # an older API answer without content: ask for the job
                 try:
-                    content = get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs/{j['id']}").get("content")
+                    content = gh_get(slug, f"/jobs/{j['id']}", get).get("content")
                 except Exception:
                     content = ""
             job["description"] = text_of(content)
@@ -478,7 +499,7 @@ def greenhouse_pay(slug, job_id, get=http):
         return None
     _GH_PAY["asked"] += 1
     try:
-        d = get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs/{job_id}?pay_transparency=true")
+        d = gh_get(slug, f"/jobs/{job_id}?pay_transparency=true", get)
     except Exception:
         return None
     return pay_of_ranges((d or {}).get("pay_input_ranges") if isinstance(d, dict) else None)
@@ -908,7 +929,7 @@ def peek(board, get=http):
     if kind == "rippling":
         return rippling(slug, lambda j: False, get, pages=3)
     if kind == "greenhouse":                         # the list without descriptions: a fraction of the bytes
-        data = get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs")
+        data = gh_get(slug, "/jobs", get)
         return Jobs({"title": j.get("title", ""), "location": (j.get("location") or {}).get("name", ""), "company": j.get("company_name") or slug,
                      "remote": "remote" in str((j.get("location") or {}).get("name", "")).lower()} for j in data.get("jobs") or [])
     return fetch_board(board, lambda j: False, get)

@@ -5,6 +5,7 @@
 2. ats.greenhouse falls back to the job's pay-transparency box (pay_input_ranges) when the description has no figure.
 3. harvest rechecks Greenhouse and Lever boards with no local job after 10 days (14 when empty) instead of 30.
 4. discover.title_kind keeps strong finance titles whose qualifier names the team they support ("..., Engineering").
+5. Greenhouse boards on the EU host are read (they answered 404 on the US API and were marked gone); Sony Music's moved board.
 """
 import unittest
 
@@ -108,7 +109,8 @@ class Rechecks(unittest.TestCase):
         self.assertFalse(harvest.due_for_check(e, "2026-12-14", "greenhouse:acme"))
         self.assertTrue(harvest.due_for_check(e, "2026-12-15", "greenhouse:acme"))
         g = {"status": "gone", "checked": "2026-12-01"}
-        self.assertFalse(harvest.due_for_check(g, "2026-12-30", "greenhouse:acme"), "gone keeps 120 days")
+        self.assertFalse(harvest.due_for_check(g, "2026-12-30", "greenhouse:acme"), "gone waits 60 days on Greenhouse")
+        self.assertFalse(harvest.due_for_check(g, "2027-03-01", "lever:acme"), "and 120 elsewhere")
 
 
 class DeptQualifiers(unittest.TestCase):
@@ -122,6 +124,50 @@ class DeptQualifiers(unittest.TestCase):
                   "Chief of Staff, Finance", "Director, Financial Planning", "Financial Analyst, Engineering Manager Support",
                   "Financial Analyst Intern, Engineering"]:
             self.assertEqual(D.title_kind(t), "", t)
+
+
+class GreenhouseEU(unittest.TestCase):
+    """5. Boards on Greenhouse's EU host answer 404 on the US API; they were marked gone. A 404 now tries the EU API."""
+    def setUp(self):
+        ats.reset_run()
+
+    def fake(self, calls):
+        def get(url, data=None, **k):
+            calls.append(url)
+            if url.startswith("https://boards-api.eu.greenhouse.io/v1/boards/euco/jobs"):
+                return {"jobs": [{"id": 9, "title": "Senior Financial Analyst", "company_name": "EuCo", "location": {"name": "New York, NY"},
+                                  "absolute_url": "https://job-boards.eu.greenhouse.io/euco/jobs/9", "first_published": "2026-12-15",
+                                  "content": "Salary range: $100,000 - $120,000 per year"}]}
+            raise ats.HttpError(404, url)
+        return get
+
+    def test_eu_board_is_read(self):
+        calls = []
+        jobs = ats.greenhouse("euco", lambda j: True, self.fake(calls))
+        self.assertEqual(jobs[0]["id"], "greenhouse:9")
+        self.assertIn("eu.greenhouse.io", jobs[0]["url"])
+        self.assertEqual(jobs[0]["pay_max"], "120000")
+        ats.greenhouse("euco", lambda j: True, self.fake(calls))
+        self.assertEqual(sum(c.startswith("https://boards-api.greenhouse.io/v1/boards/euco/") for c in calls), 1,
+                         "once found on the EU host, the US host is not asked again this run")
+
+    def test_peek_finds_eu_board_and_gone_stays_gone(self):
+        self.assertEqual(len(ats.peek("greenhouse:euco", self.fake([]))), 1)
+        with self.assertRaises(ats.HttpError):
+            ats.peek("greenhouse:nobody", self.fake([]))
+
+    def test_board_of_and_harvest_prefix(self):
+        self.assertEqual(ats.board_of("https://job-boards.eu.greenhouse.io/outbraininc/jobs/4634487101"), "greenhouse:outbraininc")
+        self.assertEqual(harvest.PREFIXES[-1], ("greenhouse", "io,greenhouse,eu,job-boards)/"), "appended, so saved indexes still mean the same")
+        g = {"status": "gone", "checked": "2026-11-01"}
+        self.assertTrue(harvest.due_for_check(g, "2026-12-31", "greenhouse:euco"))
+        self.assertFalse(harvest.due_for_check(g, "2026-12-31", "lever:euco"))
+
+    def test_seed_board_for_moved_sony_board(self):
+        import discover
+        import scrape
+        _, boards = scrape.split_seeds(discover.seeds())
+        self.assertIn(("greenhouse:sonymusicentertainment", "Sony Music Entertainment"), boards)
 
 
 if __name__ == "__main__":

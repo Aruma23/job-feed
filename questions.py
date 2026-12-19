@@ -79,7 +79,7 @@ def collect(rows, db, get=ats.http, limit=MAX_JOBS):
             stats["no_board"] += 1
             continue
         try:
-            data = get(API.format(slug=slug, jid=jid))
+            data = ats.gh_get(slug, f"/jobs/{jid}?questions=true", get)    # v14: EU-hosted boards too
         except ats.HttpError as e:
             stats["gone" if e.code in (404, 410) else "failed"] += 1
             continue
