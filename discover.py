@@ -99,12 +99,30 @@ def place_ok(loc, remote=False, text=""):
     return geo.place_ok(loc, remote, text)
 
 
+# v14 (Dec 19): words that name the team a finance seat supports, not the seat. "Senior Financial Analyst, Engineering" and
+# "Finance & Strategy Analyst, Office of the Chief Executive" are FP&A jobs; the hard exclusions dropped them before any
+# description was read. Only when the part before the first separator is itself a strong finance title.
+DEPT_QUALIFIERS = ["engineering", "compliance", "recruiting", "chief"]
+
+
+def _dept_qualified(title):
+    parts = re.split(r"(\s[-–—|:]\s|,|\(|\bfor\b|\bsupporting\b)", str(title or ""), maxsplit=1)
+    if len(parts) < 3:
+        return False
+    head, sep, tail = parts
+    h, rest = words(head), words(sep + tail)
+    if not any(has(h, w) for w in STRONG) or any(has(h, w) for w in HARD_EXCLUDE):
+        return False
+    hits = [w for w in HARD_EXCLUDE if has(rest, w)]
+    return bool(hits) and all(w in DEPT_QUALIFIERS for w in hits)
+
+
 def title_kind(title):
     """'strong', 'broad', 'ambiguous' or '' (excluded)."""
     t = words(title)
     if not t.strip():
         return ""
-    if any(has(t, w) for w in HARD_EXCLUDE) and not has(t, "analytics engineer"):
+    if any(has(t, w) for w in HARD_EXCLUDE) and not has(t, "analytics engineer") and not _dept_qualified(title):
         return ""
     if any(has(t, w) for w in STRONG):
         return "strong"

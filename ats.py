@@ -74,6 +74,7 @@ def reset_run():
         _REFUSED.clear()
         _SERVED.clear()
     DEADLINE = 0.0
+    _GH_PAY["asked"] = 0
 
 
 def past_deadline(extra=0.0):
@@ -456,8 +457,47 @@ def greenhouse(slug, want, get=http):
             pay = re.findall(r"\$\s?(\d{2,3}(?:,\d{3})+)", job["description"])
             if len(pay) >= 2:
                 job["pay_min"], job["pay_max"], job["interval"] = pay[0].replace(",", ""), pay[1].replace(",", ""), "yearly"
+            elif not re.search(r"\$\s?\d", job["description"]):
+                rng = greenhouse_pay(slug, j["id"], get)    # v14: the pay-transparency box, kept outside the description
+                if rng:
+                    job["pay_min"], job["pay_max"], job["interval"] = rng[0], rng[1], "yearly"
         out.append(job)
     return out
+
+
+GH_PAY_MAX = 150          # v14: pay-transparency lookups a run (one request each, only for wanted jobs with no pay in the text)
+_GH_PAY = {"asked": 0}
+
+
+def greenhouse_pay(slug, job_id, get=http):
+    """(low, high) yearly dollars from a Greenhouse job's pay-transparency box (?pay_transparency=true -> pay_input_ranges,
+    in cents), or None. Many boards show the range in that box on the job page while the description carries no figure, so
+    the feed saw no pay and a pay floor could not be checked. Only a single USD range is used (several ranges by place are
+    left alone, as reqs.pay_from_text does for text); hourly-looking figures (under $200) are left alone too."""
+    if _GH_PAY["asked"] >= GH_PAY_MAX:
+        return None
+    _GH_PAY["asked"] += 1
+    try:
+        d = get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs/{job_id}?pay_transparency=true")
+    except Exception:
+        return None
+    return pay_of_ranges((d or {}).get("pay_input_ranges") if isinstance(d, dict) else None)
+
+
+def pay_of_ranges(ranges):
+    usd = []
+    for r in ranges or []:
+        if not isinstance(r, dict) or str(r.get("currency_type") or "USD").upper() != "USD":
+            continue
+        try:
+            lo, hi = int(r.get("min_cents") or 0) // 100, int(r.get("max_cents") or 0) // 100
+        except (TypeError, ValueError):
+            continue
+        lo = lo or hi
+        if 20000 <= lo <= hi <= 1000000 and hi <= 4 * lo:
+            usd.append((str(lo), str(hi)))
+    usd = list(dict.fromkeys(usd))
+    return usd[0] if len(usd) == 1 else None
 
 
 def lever(slug, want, get=http):

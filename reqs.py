@@ -240,8 +240,16 @@ def annual_pay(row):
 
 
 # ---------------- v10: pay stated only in the text (NY pay-transparency ranges) ----------------
-_MONEY = r"\$\s?(\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\d+(?:\.\d+)?\s?[kK]|\d{2,3}(?:\.\d{2})?)"
-_RANGE = re.compile(_MONEY + r"\s*(?:USD|usd)?\s*(?:-|–|—|to|and)\s*" + _MONEY + r"(?:\s*(?:USD|usd))?(\s*(?:/|per|an|a)\s*(?:hour|hr|year|yr|annum|annually))?", re.I)
+_FIG = r"(\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\d+(?:\.\d+)?\s?[kK]\b|\d{4,7}(?:\.\d{2})?|\d{2,3}(?:\.\d{2})?)"
+_MONEY = r"\$\s?" + _FIG
+# Dec 19 (v14): the second figure may drop its "$" ("$115,000 - 125,000", "$130k-190k"), figures may have no commas
+# ("$95000 - $115000"), and one "k" can serve both ("$100–115k"). A range in another currency ("CA$", "CAD", "£", "€")
+# is skipped, so a US range beside a Canadian one is no longer read as two ranges that cancel out.
+_RANGE = re.compile(r"(CA|C|A|AU|NZ|HK|S)?" + _MONEY + r"\s*(?:USD|usd)?\s*(?:-|–|—|to|and)\s*\$?\s?" + _FIG +
+                    r"(\s*(?:USD|CAD|AUD|GBP|EUR|usd|cad))?(\s*(?:/|per|an|a)\s*(?:hour|hr|year|yr|annum|annually))?", re.I)
+_SINGLE = re.compile(r"(?:base salary|annual salary|salary|base pay|annual base|compensation)(?: for this (?:role|position))?"
+                     r"(?: is| of| will be)?(?: up to)?:?\s*" + _MONEY + r"(\s*(?:USD|usd))?(?:\s*(?:per year|/year|/yr|a year|annually))?"
+                     r"(?!\s*(?:-|–|—|to)\s*\$?\d)", re.I)
 _PAY_WORD = re.compile(r"salary|pay|compensation|base|wage|hiring range|annual|range|ote|earn", re.I)
 _NOT_PAY = re.compile(r"budget|revenue|portfolio|aum|deal|transaction|raise|funding|bonus pool|million|billion|\bmm\b|assets", re.I)
 _NY = re.compile(r"new york|\bnyc\b|\bny\b|manhattan|brooklyn|tri-?state|new jersey|\bnj\b", re.I)
@@ -252,6 +260,26 @@ _OTHER_PLACE = re.compile(r"\b(?:california|colorado|washington|illinois|texas|m
 def _amount(x):
     x = x.replace(",", "").replace(" ", "")
     return float(x[:-1]) * 1000 if x[-1:] in "kK" else float(x)
+
+
+def _single_figure(text):
+    """One stated salary ("The base salary for this role is $120,000"): low = high. Only right after a salary word, at least
+    $20,000, never beside bonus or stipend words, and only when the posting states exactly one such figure."""
+    hits = set()
+    for m in _SINGLE.finditer(text):
+        near = text[max(0, m.start() - 60):m.end() + 20]
+        if re.search(r"bonus|stipend|reimburse|equity|commission|allowance|relocation|sign-?on", near, re.I):
+            continue
+        try:
+            v = _amount(m.group(1))
+        except ValueError:
+            continue
+        if 20000 <= v <= 1000000:
+            hits.add(v)
+    if len(hits) != 1:
+        return "", ""
+    v = hits.pop()
+    return str(int(v)), str(int(v))
 
 
 def pay_from_text(description):
@@ -266,11 +294,16 @@ def pay_from_text(description):
         near = text[max(0, m.start() - 60):m.start()]
         if not _PAY_WORD.search(ctx) or _NOT_PAY.search(near):
             continue
+        if m.group(1) or (m.group(4) and m.group(4).strip().upper() not in ("USD",)) or re.search(r"[£€]\s*$", near):
+            continue                                      # another currency's range (CA$, CAD, £, €)
+        a, b = m.group(2), m.group(3)
+        if b[-1:] in "kK" and a[-1:] not in "kK" and "," not in a and float(a) < 1000:
+            a = a + "k"                                   # "$100-115k": the k serves both figures
         try:
-            lo, hi = _amount(m.group(1)), _amount(m.group(2))
+            lo, hi = _amount(a), _amount(b)
         except ValueError:
             continue
-        hourly = bool(m.group(3) and re.search(r"hour|hr", m.group(3), re.I))
+        hourly = bool(m.group(5) and re.search(r"hour|hr", m.group(5), re.I))
         if hi < 200 and not hourly:
             continue                                      # $100-$150 could be hourly or shorthand annual salary; do not guess
         if hourly:
@@ -280,7 +313,7 @@ def pay_from_text(description):
         place = text[max(0, m.start() - 120):m.start()]
         found.append((lo, hi, bool(_NY.search(place)), bool(_OTHER_PLACE.search(place))))
     if not found:
-        return "", ""
+        return _single_figure(text)
     ny = [f for f in found if f[2]]
     if ny:
         lo, hi = ny[0][0], ny[0][1]

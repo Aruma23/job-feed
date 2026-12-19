@@ -41,6 +41,12 @@ WORKDAY_VERIFY_MAX = 25
 KIND_ORDER = ["greenhouse", "ashby", "lever", "workday", "rippling", "smartrecruiters", "workable", "breezy", "pinpoint", "recruitee",
               "teamtailor", "personio"]
 RECHECK_DAYS = {"other": 30, "empty": 30, "gone": 120, "blocked": 7, "refused": 30, "error": 2}
+# v14 (Dec 19): the systems the apply runner works on are rechecked sooner. A live board with no local job today often posts
+# one later (Nov 4-Dec 19: 197 Greenhouse and 54 Lever boards went other/empty -> local, nearly all on their first recheck);
+# at 30 days (42 during the backlog) such a job was first seen weeks after it was posted, past a 21-day freshness window
+# (Flock Homes "Fund Strategy Analyst": posted Nov 13, first seen Dec 13). A Greenhouse or Lever check is one list request.
+# Workable stays at 30: its 7,000+ boards already run behind (1,591 past 30 days on Dec 19).
+RECHECK_DAYS_BY_SYSTEM = {"greenhouse": {"other": 10, "empty": 14}, "lever": {"other": 10, "empty": 14}}
 COLS = ["board", "status", "checked", "local", "jobs", "seen", "first"]
 
 
@@ -201,10 +207,12 @@ def status_of(code):
     return "error"
 
 
-def due_for_check(r, today):
+def due_for_check(r, today, board=""):
     if r["status"] == "new":
         return True
     days = RECHECK_DAYS.get(r["status"])
+    system = str(board or r.get("board") or "").split(":", 1)[0]
+    days = RECHECK_DAYS_BY_SYSTEM.get(system, {}).get(r["status"], days)
     if days is None or not r.get("checked"):
         return False
     return (date.fromisoformat(today) - date.fromisoformat(r["checked"])).days >= days
@@ -214,7 +222,7 @@ def verify(reg, db, today, stats, place_ok, title_kind, add_board, get=ats.http,
     t0 = time.time()
     seconds = VERIFY_SECONDS if seconds is None else seconds
     limit = VERIFY_MAX if limit is None else limit
-    todo = [b for b, r in reg.items() if due_for_check(r, today) and b.split(":", 1)[0] in ats.FETCH]
+    todo = [b for b, r in reg.items() if due_for_check(r, today, b) and b.split(":", 1)[0] in ats.FETCH]
     rank = {k: i for i, k in enumerate(KIND_ORDER)}
     todo.sort(key=lambda b: (reg[b]["status"] != "new", rank.get(b.split(":", 1)[0], 99), -reg[b].get("seen", 0)))
     wd = [b for b in todo if b.startswith("workday:")][:WORKDAY_VERIFY_MAX]

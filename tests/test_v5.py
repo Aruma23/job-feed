@@ -113,7 +113,8 @@ class CommonCrawl(unittest.TestCase):
             self.assertEqual(reg["workday:gamma|wd5|External"]["status"], "local")
             self.assertEqual(reg["greenhouse:beta"]["status"], "local", "boards already read carry over")
             self.assertEqual(reg["lever:old"]["status"], "gone", "the v4 queue was migrated and checked")
-            self.assertEqual(reg["lever:gone"]["status"], "other")
+            # v14: a migrated Lever reject (checked Oct 20) is rechecked after 10 days, not 30, and the fake API answers 404
+            self.assertEqual(reg["lever:gone"]["status"], "gone")
             self.assertNotIn("cc", db)
             self.assertFalse(harvest.due_for_check(reg["ashby:OpenCo"], "2026-11-20"))
             self.assertTrue(harvest.due_for_check(reg["ashby:OpenCo"], "2026-12-15"), "rechecked after 30 days")

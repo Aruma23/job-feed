@@ -42,7 +42,7 @@ none cited; a cached grade is rechecked against the current description each run
 unsupported at C and partial at B),
 `skills`, `years_min`, `education`, `seniority`, `pay_low`, `pay_high` (yearly dollars; v8: when the pay fields are empty, the
 range the posting states in its text, read strictly: next to pay words, a New York range when several places are listed,
-nothing when it is ambiguous).
+nothing when it is ambiguous; v14: also a second figure without "$", figures without commas, one "k" for both, a single stated salary, and ranges in another currency skipped; Greenhouse jobs with no figure in the text take a single USD range from the job's pay-transparency box).
 
 Target profile (Nov 18, 2026; target.py is the one place it is written): the feed publishes analyst to senior analyst roles
 that require at most 4 years. A job whose `seniority` is manager, director+, intern or lead (reqs.py: Manager, Senior Manager,
