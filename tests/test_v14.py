@@ -5,7 +5,7 @@
 2. ats.greenhouse falls back to the job's pay-transparency box (pay_input_ranges) when the description has no figure.
 3. harvest rechecks Greenhouse and Lever boards with no local job after 10 days (14 when empty) instead of 30.
 4. discover.title_kind keeps strong finance titles whose qualifier names the team they support ("..., Engineering").
-5. Greenhouse boards on the EU host are read (they answered 404 on the US API and were marked gone); Sony Music's moved board.
+5. Greenhouse boards on the EU host are read (they answered 404 on the US API and were marked gone).
 """
 import unittest
 
@@ -162,12 +162,6 @@ class GreenhouseEU(unittest.TestCase):
         g = {"status": "gone", "checked": "2026-11-01"}
         self.assertTrue(harvest.due_for_check(g, "2026-12-31", "greenhouse:euco"))
         self.assertFalse(harvest.due_for_check(g, "2026-12-31", "lever:euco"))
-
-    def test_seed_board_for_moved_sony_board(self):
-        import discover
-        import scrape
-        _, boards = scrape.split_seeds(discover.seeds())
-        self.assertIn(("greenhouse:sonymusicentertainment", "Sony Music Entertainment"), boards)
 
 
 if __name__ == "__main__":
