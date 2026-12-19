@@ -1,8 +1,8 @@
 # Feed audit
 
-2026-12-19T15:55+00:00 · **OK** · All checks passed.
+2026-12-19T19:57+00:00 · **OK** · All checks passed.
 
-## INFO: 403 jobs are shown from earlier runs (186 job-site listings past the 3-day search window, 118 not shown by their source for 2+ days, 51 on unchanged boards not due for a read, 48 missed by this run only); the oldest was last confirmed 2026-12-09.
+## INFO: 396 jobs are shown from earlier runs (186 job-site listings past the 3-day search window, 117 not shown by their source for 2+ days, 49 on unchanged boards not due for a read, 44 missed by this run only); the oldest was last confirmed 2026-12-09.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - KPMG US: Senior Associate, Program Control (last 2026-12-17)
@@ -11,7 +11,7 @@
   - Teli Labs: Senior Associate, Strategic Finance (GTM) (last 2026-12-17)
   - Aon: Business Development Analyst (hybrid- New York) (last 2026-12-17)
 
-## INFO: 49 sets of rows share employer, title, place and description.
+## INFO: 50 sets of rows share employer, title, place and description.
 
 - What the feed did: Kept apart: employers sometimes post several seats with one description.
 - What to do: If the tracker shows these twice, tell Claude so identity can merge them.
