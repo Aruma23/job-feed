@@ -44,6 +44,11 @@ LIMITS = [("boards-api.greenhouse.io", 8), ("api.eu.lever.co", 2), ("api.lever.c
           ("workable.com", 1), ("pinpointhq.com", 2), ("rippling.com", 2), ("personio.de", 2), ("personio.com", 2),
           ("data.commoncrawl.org", 15), ("index.commoncrawl.org", 0.5), ("oraclecloud.com", 2)]
 PER_HOST = ("myworkdayjobs.com", "oraclecloud.com")
+# v13 (Dec 19): Workday throttles the caller across all employer hosts, not per host. Dec 19 run: 691 of 921 Workday requests
+# answered 429/503 while every host stayed under its own 2/s, and only 73 of 362 due boards were read. All Workday hosts now
+# also share one slot, and a slow-down from any of them pauses all of them.
+SHARED = {"myworkdayjobs.com": 1.5}
+BLOCK_LIMIT = 15           # v13: a provider refusing this many boards with 403 and serving none this run is left alone for the run
 DEFAULT_RPS = 4
 STATS = {}                 # provider -> {"requests", "retries", "throttled", "failed"} for feed_status.json
 _LOCK = threading.Lock()
@@ -57,6 +62,7 @@ class Throttled(Exception):
 BREAKER_LIMIT = 2          # throttled answers from one Workday / Oracle host before it is left alone for the rest of the run
 _THROTTLES = {}
 BROKEN = set()             # hosts left alone this run (reset by reset_run at the start of each sweep)
+_REFUSED, _SERVED = {}, set()   # v13: 403 count per provider this run / providers that answered at least once
 DEADLINE = 0.0             # set by discover.sweep: no retry wait and no new Workday search runs past it (0 = no deadline)
 
 
@@ -65,11 +71,21 @@ def reset_run():
     with _LOCK:
         _THROTTLES.clear()
         BROKEN.clear()
+        _REFUSED.clear()
+        _SERVED.clear()
     DEADLINE = 0.0
 
 
 def past_deadline(extra=0.0):
     return bool(DEADLINE) and time.time() + extra > DEADLINE
+
+
+def _shared(key):
+    """v13: the slot all hosts of a provider share (Workday), or None."""
+    for suffix, rps in SHARED.items():
+        if key == suffix or key.endswith("." + suffix):
+            return "*" + suffix, rps
+    return None
 
 
 def _breakable(key):
@@ -132,6 +148,9 @@ def http(url, data=None, method=None, tries=3, timeout=TIMEOUT, want_json=True, 
     for i in range(tries):
         if key in BROKEN:                      # v12: this host is throttling us; asking again only adds waits
             raise Throttled(key)
+        sh = _shared(key)
+        if sh:
+            _wait_turn(*sh)
         _wait_turn(key, rps)
         _count(key, "requests")
         req = urllib.request.Request(url, data=body, method=method or ("POST" if body else "GET"),
@@ -140,6 +159,7 @@ def http(url, data=None, method=None, tries=3, timeout=TIMEOUT, want_json=True, 
         try:
             with (opener or SAFE_OPENER.open)(req, timeout=timeout) as r:
                 payload = r.read()
+                _SERVED.add(key)
                 if raw:
                     return payload
                 if not want_json:
@@ -151,6 +171,15 @@ def http(url, data=None, method=None, tries=3, timeout=TIMEOUT, want_json=True, 
                     wait = _backoff(i)
         except urllib.error.HTTPError as e:
             if e.code in (404, 410, 400, 401, 403):
+                if e.code == 403 and not _breakable(key):
+                    # v13 (Dec 19): from Dec 18 Rippling answered 403 to all 713 boards. Each was counted as that board's own
+                    # failure and the refusals tied up sweep workers. A whole provider refusing everyone is a block, not 713 bad
+                    # boards: past BLOCK_LIMIT refusals with nothing served, the provider is left alone for the run (counted as
+                    # throttled, so no board is marked failing). It is asked again next run.
+                    with _LOCK:
+                        _REFUSED[key] = _REFUSED.get(key, 0) + 1
+                        if _REFUSED[key] >= BLOCK_LIMIT and key not in _SERVED:
+                            BROKEN.add(key)
                 raise HttpError(e.code, url)
             last = HttpError(e.code, url)
             if e.code in (429, 503):
@@ -165,6 +194,8 @@ def http(url, data=None, method=None, tries=3, timeout=TIMEOUT, want_json=True, 
                         raise Throttled(key)
                 wait = min(60.0, _retry_after(e.headers) or _backoff(i + 1))
                 _hold(key, wait)
+                if _shared(key):
+                    _hold(_shared(key)[0], min(wait, 20.0))   # v13: Workday's limit is shared, so every host waits
             else:
                 wait = _backoff(i)
         except UnsafeURL:                       # a refused destination: no retries

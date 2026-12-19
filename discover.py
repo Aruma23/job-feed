@@ -35,7 +35,7 @@ DB_PATH = "boards.json"
 SEEDS = "seeds.txt"
 PROBE_BUDGET = 30          # company names tried per run
 CC_VERIFY = 80             # Common Crawl candidates checked per run (Workday ones count three times: heavier)
-SWEEP_SECONDS = 15 * 60    # time for reading boards (12 until Nov 14: collect ran 30.5 of its 50 min with Workday back)
+SWEEP_SECONDS = 20 * 60    # time for reading boards (v13 Dec 19: 20; collect ran 27.5 of its 50 min at 15. 12 until Nov 14)
 SWEEP_GRACE = 90           # v12: a board already started may run this long past the budget; then no retry or new search starts
 DAILY_SYSTEMS = ("workday", "oracle")   # v12: search-based systems meant to be read once a day (due())
 DESC_CAP = 6000
@@ -521,7 +521,7 @@ def sweep(db, today, stats, get=ats.http, seconds=SWEEP_SECONDS):
     # v10 (Nov 14): both groups run at the same time, each most-promising first. They used to run one after the other, and
     # once the registry grew the fast group used the whole budget: from about Nov 10 no Workday board was read at all, and
     # "out of time" was counted nowhere. Rate limits are per provider (ats._provider), so the groups don't slow each other.
-    exs = [ThreadPoolExecutor(max_workers=8), ThreadPoolExecutor(max_workers=6)]   # Workday: per-employer-host limits keep each polite
+    exs = [ThreadPoolExecutor(max_workers=8), ThreadPoolExecutor(max_workers=4)]   # v13: Workday 6 -> 4 (one shared slot)   # Workday: per-employer-host limits keep each polite
     try:
         futs = [exs[0].submit(one, b) for b in fast] + [exs[1].submit(one, b) for b in slow]
         for f in as_completed(futs):

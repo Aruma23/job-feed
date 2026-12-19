@@ -30,7 +30,7 @@ from datetime import datetime, timezone
 
 WORKFLOW = "scrape.yml"
 COLLECT_TIMEOUT_MIN = 50          # scrape.yml collect timeout-minutes
-SWEEP_SECONDS = 15 * 60           # discover.SWEEP_SECONDS
+SWEEP_SECONDS = 20 * 60           # discover.SWEEP_SECONDS
 STALE_HOURS = 8                   # four runs a day, ~6 h apart: 8 h without a publish means one was missed
 LABEL = "feed-health"
 BIG_SYSTEMS = {"workday", "oracle", "greenhouse", "lever", "ashby", "smartrecruiters"}   # idle = something broke, not a quiet day
