@@ -1,8 +1,8 @@
 # Feed audit
 
-2026-12-20T05:59+00:00 · **OK** · All checks passed.
+2026-12-20T10:59+00:00 · **OK** · All checks passed.
 
-## INFO: 425 jobs are shown from earlier runs (193 job-site listings past the 3-day search window, 108 not shown by their source for 2+ days, 70 missed by this run only, 54 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-09.
+## INFO: 407 jobs are shown from earlier runs (193 job-site listings past the 3-day search window, 98 not shown by their source for 2+ days, 76 on unchanged boards not due for a read, 40 missed by this run only); the oldest was last confirmed 2026-12-09.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - Related Companies: Analyst, Strategic Finance (last 2026-12-18)
