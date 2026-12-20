@@ -1,8 +1,8 @@
 # Feed audit
 
-2026-12-20T00:58+00:00 · **OK** · All checks passed.
+2026-12-20T05:59+00:00 · **OK** · All checks passed.
 
-## INFO: 827 jobs are shown from earlier runs (407 on unchanged boards not due for a read, 193 job-site listings past the 3-day search window, 116 not shown by their source for 2+ days, 111 missed by this run only); the oldest was last confirmed 2026-12-09.
+## INFO: 425 jobs are shown from earlier runs (193 job-site listings past the 3-day search window, 108 not shown by their source for 2+ days, 70 missed by this run only, 54 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-09.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - Related Companies: Analyst, Strategic Finance (last 2026-12-18)
@@ -11,7 +11,7 @@
   - Sanofi: US Commercial Operations Finance Business Partner - US Vaccines (last 2026-12-17)
   - Stratus Team LLC: Software Engineer (Full-Stack) (last 2026-12-17)
 
-## INFO: 48 sets of rows share employer, title, place and description.
+## INFO: 47 sets of rows share employer, title, place and description.
 
 - What the feed did: Kept apart: employers sometimes post several seats with one description.
 - What to do: If the tracker shows these twice, tell Claude so identity can merge them.
