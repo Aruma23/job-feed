@@ -1,8 +1,8 @@
 # Feed audit
 
-2026-12-21T16:19+00:00 · **OK** · All checks passed.
+2026-12-21T20:27+00:00 · **OK** · All checks passed.
 
-## INFO: 390 jobs are shown from earlier runs (219 job-site listings past the 3-day search window, 82 not shown by their source for 2+ days, 56 on unchanged boards not due for a read, 33 missed by this run only); the oldest was last confirmed 2026-12-09.
+## INFO: 380 jobs are shown from earlier runs (219 job-site listings past the 3-day search window, 90 not shown by their source for 2+ days, 41 on unchanged boards not due for a read, 30 missed by this run only); the oldest was last confirmed 2026-12-09.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - Charge Blast: Financial Advisor (last 2026-12-18)
@@ -18,5 +18,5 @@
   - in-0609f5a5317b8883 / greenhouse:4554520009 (Atlas Air, Inc.: Sr Financial Analyst (Planning))
   - li-4476484227 / greenhouse:8278668 (DoorDash: Associate, Finance & Strategy - DashPass)
   - li-4476052200 / greenhouse:8273992 (DoorDash: Associate, Finance & Strategy - Marketplace)
+  - li-4502998350 / greenhouse:8477076 (Accordion: Associate)
   - smartrecruiters:3743990017529596 / smartrecruiters:3743990017103596 (City of New York: HR Workforce Operations Representative)
-  - lever:5ba6cdab-9113-4028-80e6-fbfd57ec9134 / lever:836dd4a2-3859-425c-87fa-27c874b57dd8 (jobgether: Middle/Senior Product Analyst)
