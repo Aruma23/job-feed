@@ -1,8 +1,8 @@
 # Feed audit
 
-2026-12-21T01:19+00:00 · **OK** · All checks passed.
+2026-12-21T06:18+00:00 · **OK** · All checks passed.
 
-## INFO: 896 jobs are shown from earlier runs (395 on unchanged boards not due for a read, 220 job-site listings past the 3-day search window, 170 missed by this run only, 111 not shown by their source for 2+ days); the oldest was last confirmed 2026-12-09.
+## INFO: 464 jobs are shown from earlier runs (220 job-site listings past the 3-day search window, 107 on unchanged boards not due for a read, 90 not shown by their source for 2+ days, 47 missed by this run only); the oldest was last confirmed 2026-12-09.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - Charge Blast: Financial Advisor (last 2026-12-18)
@@ -11,7 +11,7 @@
   - Datavant: Workforce Management Real Time Analyst (last 2026-12-19)
   - hendrenai: Financial Planning & Analysis (FP&A) Analyst (last 2026-12-17)
 
-## INFO: 48 sets of rows share employer, title, place and description.
+## INFO: 46 sets of rows share employer, title, place and description.
 
 - What the feed did: Kept apart: employers sometimes post several seats with one description.
 - What to do: If the tracker shows these twice, tell Claude so identity can merge them.
@@ -19,4 +19,4 @@
   - li-4476484227 / greenhouse:8278668 (DoorDash: Associate, Finance & Strategy - DashPass)
   - li-4476052200 / greenhouse:8273992 (DoorDash: Associate, Finance & Strategy - Marketplace)
   - in-b942425f2873ddae / in-56b0a39554adc3f2 (Pernod Ricard North America: Senior Finance Analyst, RGM Field)
-  - li-4502998350 / greenhouse:8477076 (Accordion: Associate)
+  - smartrecruiters:3743990017529596 / smartrecruiters:3743990017103596 (City of New York: HR Workforce Operations Representative)
