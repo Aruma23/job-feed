@@ -7,7 +7,7 @@
 "openings": 42,
 "new_14d": 16,
 "prev_14d": 17,
-"score": 102,
+"score": 103,
 "teams": {
 "Property and Aggregate Revenue": 1,
 "Workforce Operations": 2,
@@ -30,6 +30,11 @@
 "top_pay": "",
 "best": [
 {
+"id": "smartrecruiters:3743990017529856",
+"title": "Budget Analyst",
+"priority": "A"
+},
+{
 "id": "smartrecruiters:3743990017389781",
 "title": "Analyst - Fire",
 "priority": "A"
@@ -48,11 +53,6 @@
 "id": "smartrecruiters:3743990017362346",
 "title": "Bureau of Bridges-PAR Analyst",
 "priority": "A"
-},
-{
-"id": "smartrecruiters:3743990017362356",
-"title": "Bureau of Bridges-PAR Analyst",
-"priority": "A"
 }
 ],
 "signals": [
@@ -60,8 +60,57 @@
 "2 in Workforce Operations",
 "hiring Financial Reporting Analyst x2",
 "hiring HR Workforce Operations Representative x2",
-"hiring Human Resources Associate, Workforce Operations x2",
-"hiring Bureau of Bridges-PAR Analyst x4"
+"hiring Budget Analyst x2",
+"hiring Human Resources Associate, Workforce Operations x2"
+]
+},
+{
+"employer": "JPMorganChase",
+"key": "jpmorganchase",
+"openings": 6,
+"new_14d": 6,
+"prev_14d": 0,
+"score": 21,
+"teams": {
+"Pay Chase & Bill Pay": 1
+},
+"seniority": {
+"analyst": 3,
+"senior": 2,
+"entry": 1
+},
+"top_pay": 235000,
+"best": [
+{
+"id": "in-4608c0cb66d3b5da",
+"title": "Corporate Planning & Analysis Senior Associate",
+"priority": "A"
+},
+{
+"id": "in-1790747422e87e5d",
+"title": "Finance & Business Management",
+"priority": "A"
+},
+{
+"id": "in-9d031e0488b8782c",
+"title": "Asset Management - Infrastructure Investments - Associate",
+"priority": "A"
+},
+{
+"id": "in-f19dd5e722bcdd02",
+"title": "Public Finance - Real Estate Infrastructure Development Team - Analyst",
+"priority": "C"
+},
+{
+"id": "in-4e39d9f3aee21f97",
+"title": "Senior Associate, Product Portfolio Operations, Pay Chase & Bill Pay",
+"priority": "C"
+}
+],
+"signals": [
+"6 fitting openings, 6 posted in 14 days (0 the 14 before)",
+"hiring Finance & Business Management again (reposted 3x)",
+"Senior Associate, Product Portfolio Operations, Pay Chase & Bill Pay: pay: 99750-155000 yearly -> 80750-155000 yearly"
 ]
 },
 {
@@ -74,10 +123,10 @@
 "teams": {
 "Equity FP&A": 1,
 "Enterprise  & Verticals": 1,
-"Reseller Partnerships": 1,
-"Strategic Planning": 1,
 "Commercial Associate": 1,
-"Demand Planning": 1
+"Demand Planning": 1,
+"Strategic Planning": 1,
+"Reseller Partnerships": 1
 },
 "seniority": {
 "senior": 3,
@@ -106,62 +155,13 @@
 "priority": "A"
 },
 {
-"id": "greenhouse:5497274008",
-"title": "Partnership Strategy & Operations, Reseller Partnerships",
+"id": "greenhouse:5485591008",
+"title": "GTM Strategy & Operations Business Partner",
 "priority": "B"
 }
 ],
 "signals": [
 "8 fitting openings, 3 posted in 14 days (1 the 14 before)"
-]
-},
-{
-"employer": "JPMorganChase",
-"key": "jpmorganchase",
-"openings": 5,
-"new_14d": 5,
-"prev_14d": 0,
-"score": 17,
-"teams": {
-"Pay Chase & Bill Pay": 1
-},
-"seniority": {
-"analyst": 2,
-"senior": 2,
-"entry": 1
-},
-"top_pay": 155000,
-"best": [
-{
-"id": "in-4608c0cb66d3b5da",
-"title": "Corporate Planning & Analysis Senior Associate",
-"priority": "A"
-},
-{
-"id": "in-1790747422e87e5d",
-"title": "Finance & Business Management",
-"priority": "A"
-},
-{
-"id": "in-f19dd5e722bcdd02",
-"title": "Public Finance - Real Estate Infrastructure Development Team - Analyst",
-"priority": "C"
-},
-{
-"id": "in-4e39d9f3aee21f97",
-"title": "Senior Associate, Product Portfolio Operations, Pay Chase & Bill Pay",
-"priority": "C"
-},
-{
-"id": "in-5f46594217f7d760",
-"title": "Financial Analyst (Entry level)",
-"priority": "D"
-}
-],
-"signals": [
-"5 fitting openings, 5 posted in 14 days (0 the 14 before)",
-"hiring Finance & Business Management again (reposted 3x)",
-"Senior Associate, Product Portfolio Operations, Pay Chase & Bill Pay: pay: 99750-155000 yearly -> 80750-155000 yearly"
 ]
 },
 {
@@ -215,11 +215,11 @@
 "score": 16,
 "teams": {
 "Retail": 2,
-"Corporate Development": 1,
-"Restaurant Growth Strategy & Operations": 1,
-"Enterprise Strategy & Planning": 1,
 "Marketplace": 1,
-"Deal Desk": 1
+"Deal Desk": 1,
+"Enterprise Strategy & Planning": 1,
+"Corporate Development": 1,
+"Restaurant Growth Strategy & Operations": 1
 },
 "seniority": {
 "senior": 5,
@@ -233,23 +233,23 @@
 "priority": "A"
 },
 {
-"id": "greenhouse:8353733",
-"title": "Associate, Enterprise Strategy & Planning",
-"priority": "A"
-},
-{
 "id": "greenhouse:8273992",
 "title": "Associate, Finance & Strategy - Marketplace ",
 "priority": "A"
 },
 {
-"id": "greenhouse:8367968",
-"title": "Senior Associate, Marketplace - Restaurant Growth Strategy & Operations",
-"priority": "B"
+"id": "greenhouse:8353733",
+"title": "Associate, Enterprise Strategy & Planning",
+"priority": "A"
 },
 {
 "id": "greenhouse:8265444",
 "title": "Senior Associate, Finance & Strategy - Deal Desk",
+"priority": "B"
+},
+{
+"id": "greenhouse:8367968",
+"title": "Senior Associate, Marketplace - Restaurant Growth Strategy & Operations",
 "priority": "B"
 }
 ],
@@ -410,47 +410,6 @@
 ]
 },
 {
-"employer": "Brex",
-"key": "brex",
-"openings": 4,
-"new_14d": 3,
-"prev_14d": 0,
-"score": 14,
-"teams": {},
-"seniority": {
-"senior": 2,
-"analyst": 1,
-"entry": 1
-},
-"top_pay": 146900,
-"best": [
-{
-"id": "greenhouse:8606825002",
-"title": "Finance Associate",
-"priority": "A"
-},
-{
-"id": "in-e56ea2ffa5fd1f88",
-"title": "Senior Revenue Operations Analyst- Strategy & Planning",
-"priority": "B"
-},
-{
-"id": "greenhouse:8983321002",
-"title": "Commissions Analyst",
-"priority": "B"
-},
-{
-"id": "greenhouse:8995856002",
-"title": "Senior Revenue Operations Analyst- Strategy & Planning",
-"priority": "B"
-}
-],
-"signals": [
-"4 fitting openings, 3 posted in 14 days (0 the 14 before)",
-"hiring Senior Revenue Operations Analyst- Strategy & Planning x2"
-]
-},
-{
 "employer": "Broadridge",
 "key": "broadridge",
 "openings": 5,
@@ -527,12 +486,12 @@
 "priority": "A"
 },
 {
-"id": "greenhouse:8463001",
+"id": "greenhouse:8462999",
 "title": "Senior Financial Analyst",
 "priority": "A"
 },
 {
-"id": "greenhouse:8462999",
+"id": "greenhouse:8463001",
 "title": "Senior Financial Analyst",
 "priority": "A"
 },
@@ -800,6 +759,50 @@
 ]
 },
 {
+"employer": "Oscar Health",
+"key": "oscar health",
+"openings": 4,
+"new_14d": 2,
+"prev_14d": 0,
+"score": 11,
+"teams": {
+"Affordability": 1,
+"Competitive Intelligence": 1,
+"Medical Economics": 1,
+"Strategic Finance": 1
+},
+"seniority": {
+"analyst": 4
+},
+"top_pay": 161925,
+"best": [
+{
+"id": "greenhouse:8484142",
+"title": "Associate, Affordability",
+"priority": "A"
+},
+{
+"id": "greenhouse:8484144",
+"title": "Associate, Competitive Intelligence",
+"priority": "A"
+},
+{
+"id": "greenhouse:8011066",
+"title": "Associate, Strategic Finance",
+"priority": "B"
+},
+{
+"id": "greenhouse:8023759",
+"title": "Associate, Medical Economics",
+"priority": "D"
+}
+],
+"signals": [
+"4 fitting openings, 2 posted in 14 days (0 the 14 before)",
+"Associate, Affordability: pay added: 99130-148695 yearly; description edited"
+]
+},
+{
 "employer": "PwC",
 "key": "pwc",
 "openings": 3,
@@ -876,6 +879,85 @@
 ]
 },
 {
+"employer": "Brex",
+"key": "brex",
+"openings": 3,
+"new_14d": 2,
+"prev_14d": 0,
+"score": 10,
+"teams": {},
+"seniority": {
+"senior": 1,
+"entry": 1,
+"analyst": 1
+},
+"top_pay": 146900,
+"best": [
+{
+"id": "greenhouse:8606825002",
+"title": "Finance Associate",
+"priority": "A"
+},
+{
+"id": "greenhouse:8995856002",
+"title": "Senior Revenue Operations Analyst- Strategy & Planning",
+"priority": "B"
+},
+{
+"id": "greenhouse:8983321002",
+"title": "Commissions Analyst",
+"priority": "B"
+}
+],
+"signals": [
+"3 fitting openings, 2 posted in 14 days (0 the 14 before)"
+]
+},
+{
+"employer": "Judi Health",
+"key": "judi health",
+"openings": 4,
+"new_14d": 1,
+"prev_14d": 0,
+"score": 10,
+"teams": {
+"Corporate Insights": 2,
+"Business Insights": 1,
+"Jumbo Insights": 1
+},
+"seniority": {
+"entry": 1,
+"senior": 3
+},
+"top_pay": 155000,
+"best": [
+{
+"id": "greenhouse:5504969008",
+"title": "Analyst, Analytics - Corporate Insights",
+"priority": "B"
+},
+{
+"id": "greenhouse:5462823008",
+"title": "Senior Analyst, Analytics - Jumbo Insights",
+"priority": "B"
+},
+{
+"id": "greenhouse:5232500008",
+"title": "Senior Analyst, Analytics - Business Insights",
+"priority": "C"
+},
+{
+"id": "greenhouse:5355895008",
+"title": "Senior Analyst, Analytics -  Corporate Insights",
+"priority": "C"
+}
+],
+"signals": [
+"4 fitting openings, 1 posted in 14 days (0 the 14 before)",
+"2 in Corporate Insights"
+]
+},
+{
 "employer": "Profound",
 "key": "profound",
 "openings": 3,
@@ -907,94 +989,6 @@
 "signals": [
 "3 fitting openings, 2 posted in 14 days (0 the 14 before)",
 "hiring GTM Ops Business Partner x2"
-]
-},
-{
-"employer": "Oscar Health",
-"key": "oscar health",
-"openings": 4,
-"new_14d": 2,
-"prev_14d": 0,
-"score": 10,
-"teams": {
-"Affordability": 1,
-"Competitive Intelligence": 1,
-"Medical Economics": 1,
-"Strategic Finance": 1
-},
-"seniority": {
-"analyst": 4
-},
-"top_pay": 161925,
-"best": [
-{
-"id": "greenhouse:8484144",
-"title": "Associate, Competitive Intelligence",
-"priority": "A"
-},
-{
-"id": "greenhouse:8011066",
-"title": "Associate, Strategic Finance",
-"priority": "B"
-},
-{
-"id": "greenhouse:8484142",
-"title": "Associate, Affordability",
-"priority": "C"
-},
-{
-"id": "greenhouse:8023759",
-"title": "Associate, Medical Economics",
-"priority": "D"
-}
-],
-"signals": [
-"4 fitting openings, 2 posted in 14 days (0 the 14 before)",
-"Associate, Affordability: pay added: 99130-148695 yearly; description edited"
-]
-},
-{
-"employer": "Judi Health",
-"key": "judi health",
-"openings": 4,
-"new_14d": 1,
-"prev_14d": 0,
-"score": 10,
-"teams": {
-"Corporate Insights": 2,
-"Jumbo Insights": 1,
-"Business Insights": 1
-},
-"seniority": {
-"entry": 1,
-"senior": 3
-},
-"top_pay": 155000,
-"best": [
-{
-"id": "greenhouse:5504969008",
-"title": "Analyst, Analytics - Corporate Insights",
-"priority": "B"
-},
-{
-"id": "greenhouse:5462823008",
-"title": "Senior Analyst, Analytics - Jumbo Insights",
-"priority": "B"
-},
-{
-"id": "greenhouse:5355895008",
-"title": "Senior Analyst, Analytics -  Corporate Insights",
-"priority": "C"
-},
-{
-"id": "greenhouse:5232500008",
-"title": "Senior Analyst, Analytics - Business Insights",
-"priority": "C"
-}
-],
-"signals": [
-"4 fitting openings, 1 posted in 14 days (0 the 14 before)",
-"2 in Corporate Insights"
 ]
 },
 {
@@ -1072,43 +1066,6 @@
 ],
 "signals": [
 "3 fitting openings, 3 posted in 14 days (0 the 14 before)"
-]
-},
-{
-"employer": "Stripe",
-"key": "stripe",
-"openings": 3,
-"new_14d": 2,
-"prev_14d": 1,
-"score": 9,
-"teams": {
-"Crypto": 1,
-"Crypto S&O": 1
-},
-"seniority": {
-"analyst": 3
-},
-"top_pay": 238700,
-"best": [
-{
-"id": "greenhouse:8477964",
-"title": "Finance & Strategy Analyst, Crypto",
-"priority": "A"
-},
-{
-"id": "greenhouse:8421263",
-"title": "Product Strategy & Operations, Crypto S&O",
-"priority": "A"
-},
-{
-"id": "li-4505994537",
-"title": "Finance & Strategy Analyst",
-"priority": "C"
-}
-],
-"signals": [
-"3 fitting openings, 2 posted in 14 days (1 the 14 before)",
-"hiring Finance & Strategy Analyst again (reposted 1x)"
 ]
 },
 {
@@ -1358,12 +1315,17 @@
 "Housing": 3
 },
 "seniority": {
+"senior": 1,
 "analyst": 1,
-"entry": 1,
-"senior": 1
+"entry": 1
 },
 "top_pay": 250000,
 "best": [
+{
+"id": "ashby:fc5cfb48-4f4e-4eaf-bc9a-5a8c00aa5c6a",
+"title": "Business Value, Senior Associate | Housing",
+"priority": "B"
+},
 {
 "id": "ashby:5253b19c-aeaa-4f9a-9950-0d8f0896352f",
 "title": "Asset Management Consultant | Housing",
@@ -1372,11 +1334,6 @@
 {
 "id": "ashby:49862861-ead9-4fef-a3bf-6c5026bf913f",
 "title": "Growth Strategy Analyst, Future Platforms | Housing",
-"priority": "B"
-},
-{
-"id": "ashby:fc5cfb48-4f4e-4eaf-bc9a-5a8c00aa5c6a",
-"title": "Business Value, Senior Associate | Housing",
 "priority": "B"
 }
 ],
@@ -1536,6 +1493,35 @@
 "2 fitting openings, 2 posted in 14 days (0 the 14 before)",
 "hiring Senior Analyst, Corporate Financial Analysis again (reposted 2x)",
 "Senior Analyst, Corporate Financial Analysis: pay added: 82000-118000 yearly"
+]
+},
+{
+"employer": "Kiss Beauty Group",
+"key": "kiss beauty",
+"openings": 2,
+"new_14d": 2,
+"prev_14d": 0,
+"score": 7,
+"teams": {},
+"seniority": {
+"senior": 2
+},
+"top_pay": "",
+"best": [
+{
+"id": "li-4488384776",
+"title": "Senior Financial Analyst",
+"priority": "A"
+},
+{
+"id": "li-4470030844",
+"title": "Senior Financial Analyst",
+"priority": "C"
+}
+],
+"signals": [
+"2 fitting openings, 2 posted in 14 days (0 the 14 before)",
+"hiring Senior Financial Analyst x2"
 ]
 },
 {
@@ -2079,6 +2065,40 @@
 ]
 },
 {
+"employer": "Seneca Holdings",
+"key": "seneca",
+"openings": 3,
+"new_14d": 1,
+"prev_14d": 0,
+"score": 6,
+"teams": {},
+"seniority": {
+"analyst": 2,
+"senior": 1
+},
+"top_pay": "",
+"best": [
+{
+"id": "greenhouse:4764317005",
+"title": "Workforce Management Analyst",
+"priority": "A"
+},
+{
+"id": "greenhouse:4755002005",
+"title": "Sr. Project Controls Analyst",
+"priority": "C"
+},
+{
+"id": "greenhouse:4680966005",
+"title": "Business Analyst",
+"priority": "D"
+}
+],
+"signals": [
+"3 fitting openings, 1 posted in 14 days (0 the 14 before)"
+]
+},
+{
 "employer": "Pavago",
 "key": "pavago",
 "openings": 3,
@@ -2111,40 +2131,6 @@
 "3 fitting openings, 1 posted in 14 days (0 the 14 before)",
 "hiring Financial Planning Analyst again (reposted 2x)",
 "hiring Financial & Data Analyst again (reposted 1x)"
-]
-},
-{
-"employer": "Seneca Holdings",
-"key": "seneca",
-"openings": 3,
-"new_14d": 1,
-"prev_14d": 0,
-"score": 6,
-"teams": {},
-"seniority": {
-"analyst": 2,
-"senior": 1
-},
-"top_pay": "",
-"best": [
-{
-"id": "greenhouse:4764317005",
-"title": "Workforce Management Analyst",
-"priority": "A"
-},
-{
-"id": "greenhouse:4755002005",
-"title": "Sr. Project Controls Analyst",
-"priority": "C"
-},
-{
-"id": "greenhouse:4680966005",
-"title": "Business Analyst",
-"priority": "D"
-}
-],
-"signals": [
-"3 fitting openings, 1 posted in 14 days (0 the 14 before)"
 ]
 },
 {
@@ -2237,34 +2223,42 @@
 ]
 },
 {
-"employer": "Red Ventures",
-"key": "red ventures",
-"openings": 2,
+"employer": "Job Mobz",
+"key": "job mobz",
+"openings": 4,
 "new_14d": 0,
-"prev_14d": 1,
+"prev_14d": 0,
 "score": 6,
-"teams": {
-"The Points Guy": 2
-},
+"teams": {},
 "seniority": {
-"analyst": 1,
-"senior": 1
+"analyst": 4
 },
-"top_pay": 145000,
+"top_pay": "",
 "best": [
 {
-"id": "greenhouse:8442145",
-"title": "Solutions Analyst | The Points Guy",
-"priority": "A"
+"id": "smartrecruiters:744000162608281",
+"title": "Corporate Development Associate",
+"priority": "B"
 },
 {
-"id": "greenhouse:8274639",
-"title": "Sr Analyst, Revenue Operations | The Points Guy",
+"id": "smartrecruiters:744000054380336",
+"title": "Business Operations Associate ",
 "priority": "B"
+},
+{
+"id": "smartrecruiters:744000162608589",
+"title": "Corporate Development Associate",
+"priority": "C"
+},
+{
+"id": "smartrecruiters:744000156614192",
+"title": "Contingent Workforce Program Coordinator (A1313 Contract)",
+"priority": "D"
 }
 ],
 "signals": [
-"2 in The Points Guy"
+"4 fitting openings, 0 posted in 14 days (0 the 14 before)",
+"hiring Corporate Development Associate x2"
 ]
 },
 {
@@ -2303,42 +2297,34 @@
 ]
 },
 {
-"employer": "Job Mobz",
-"key": "job mobz",
-"openings": 4,
+"employer": "Red Ventures",
+"key": "red ventures",
+"openings": 2,
 "new_14d": 0,
-"prev_14d": 0,
+"prev_14d": 1,
 "score": 6,
-"teams": {},
-"seniority": {
-"analyst": 4
+"teams": {
+"The Points Guy": 2
 },
-"top_pay": "",
+"seniority": {
+"senior": 1,
+"analyst": 1
+},
+"top_pay": 145000,
 "best": [
 {
-"id": "smartrecruiters:744000054380336",
-"title": "Business Operations Associate ",
+"id": "greenhouse:8442145",
+"title": "Solutions Analyst | The Points Guy",
+"priority": "A"
+},
+{
+"id": "greenhouse:8274639",
+"title": "Sr Analyst, Revenue Operations | The Points Guy",
 "priority": "B"
-},
-{
-"id": "smartrecruiters:744000162608281",
-"title": "Corporate Development Associate",
-"priority": "B"
-},
-{
-"id": "smartrecruiters:744000162608589",
-"title": "Corporate Development Associate",
-"priority": "C"
-},
-{
-"id": "smartrecruiters:744000156614192",
-"title": "Contingent Workforce Program Coordinator (A1313 Contract)",
-"priority": "D"
 }
 ],
 "signals": [
-"4 fitting openings, 0 posted in 14 days (0 the 14 before)",
-"hiring Corporate Development Associate x2"
+"2 in The Points Guy"
 ]
 },
 {
@@ -2559,13 +2545,13 @@
 "top_pay": 100000,
 "best": [
 {
-"id": "greenhouse:4528760009",
-"title": "Associate Planner",
+"id": "greenhouse:4507559009",
+"title": "FP&A Analyst",
 "priority": "A"
 },
 {
-"id": "greenhouse:4507559009",
-"title": "FP&A Analyst",
+"id": "greenhouse:4528760009",
+"title": "Associate Planner",
 "priority": "A"
 },
 {
@@ -2921,6 +2907,53 @@
 ],
 "signals": [
 "hiring Oliver Wyman - Senior FP&A Analyst - New York again (reposted 1x)"
+]
+},
+{
+"employer": "Phyton Talent Advisors",
+"key": "phyton talent advisors",
+"openings": 1,
+"new_14d": 1,
+"prev_14d": 0,
+"score": 4,
+"teams": {},
+"seniority": {
+"analyst": 1
+},
+"top_pay": 165000,
+"best": [
+{
+"id": "li-4505960340",
+"title": "Revenue Operations Associate",
+"priority": "A"
+}
+],
+"signals": [
+"Revenue Operations Associate: pay added: 115000-165000 yearly"
+]
+},
+{
+"employer": "Brown & Brown",
+"key": "brown brown",
+"openings": 1,
+"new_14d": 1,
+"prev_14d": 0,
+"score": 4,
+"teams": {},
+"seniority": {
+"senior": 1
+},
+"top_pay": 125000,
+"best": [
+{
+"id": "li-4505113169",
+"title": "Sr. Financial Analyst",
+"priority": "A"
+}
+],
+"signals": [
+"hiring Sr. Financial Analyst again (reposted 1x)",
+"Sr. Financial Analyst: pay added: 100000-125000 yearly"
 ]
 },
 {
@@ -3304,29 +3337,6 @@
 ]
 },
 {
-"employer": "Phyton Talent Advisors",
-"key": "phyton talent advisors",
-"openings": 1,
-"new_14d": 1,
-"prev_14d": 0,
-"score": 3,
-"teams": {},
-"seniority": {
-"analyst": 1
-},
-"top_pay": 165000,
-"best": [
-{
-"id": "li-4505960340",
-"title": "Revenue Operations Associate",
-"priority": "C"
-}
-],
-"signals": [
-"Revenue Operations Associate: pay added: 115000-165000 yearly"
-]
-},
-{
 "employer": "Evlo AI",
 "key": "evlo ai",
 "openings": 1,
@@ -3372,30 +3382,6 @@
 ],
 "signals": [
 "Senior Financial Analyst, GTM: pay removed"
-]
-},
-{
-"employer": "Brown & Brown",
-"key": "brown brown",
-"openings": 1,
-"new_14d": 1,
-"prev_14d": 0,
-"score": 3,
-"teams": {},
-"seniority": {
-"senior": 1
-},
-"top_pay": "",
-"best": [
-{
-"id": "li-4505113169",
-"title": "Sr. Financial Analyst",
-"priority": "C"
-}
-],
-"signals": [
-"hiring Sr. Financial Analyst again (reposted 1x)",
-"Sr. Financial Analyst: pay removed"
 ]
 },
 {
@@ -3596,8 +3582,8 @@
 "Finance": 1
 },
 "seniority": {
-"analyst": 1,
-"senior": 1
+"senior": 1,
+"analyst": 1
 },
 "top_pay": 410000,
 "best": [
@@ -3886,6 +3872,29 @@
 ]
 },
 {
+"employer": "KBRA",
+"key": "kbra",
+"openings": 1,
+"new_14d": 0,
+"prev_14d": 0,
+"score": 2,
+"teams": {},
+"seniority": {
+"senior": 1
+},
+"top_pay": 110000,
+"best": [
+{
+"id": "greenhouse:8936315002",
+"title": "Corporate Ratings - Analyst / Senior Analyst (NY)",
+"priority": "B"
+}
+],
+"signals": [
+"Corporate Ratings - Analyst / Senior Analyst (NY): title: Corporate Ratings - Senior Analyst (NY) -> Corporate "
+]
+},
+{
 "employer": "Okta",
 "key": "okta",
 "openings": 1,
@@ -3962,26 +3971,26 @@
 ]
 },
 {
-"employer": "KBRA",
-"key": "kbra",
+"employer": "iheartmedia",
+"key": "iheartmedia",
 "openings": 1,
 "new_14d": 0,
 "prev_14d": 0,
 "score": 2,
 "teams": {},
 "seniority": {
-"senior": 1
+"analyst": 1
 },
-"top_pay": 110000,
+"top_pay": "",
 "best": [
 {
-"id": "greenhouse:8936315002",
-"title": "Corporate Ratings - Analyst / Senior Analyst (NY)",
-"priority": "B"
+"id": "workday:Req39437-2",
+"title": "Financial Analyst",
+"priority": "A"
 }
 ],
 "signals": [
-"Corporate Ratings - Analyst / Senior Analyst (NY): title: Corporate Ratings - Senior Analyst (NY) -> Corporate "
+"Financial Analyst: pay removed"
 ]
 },
 {
@@ -4055,29 +4064,6 @@
 ],
 "signals": [
 "hiring US Programmatic Analyst again (reposted 1x)"
-]
-},
-{
-"employer": "iheartmedia",
-"key": "iheartmedia",
-"openings": 1,
-"new_14d": 0,
-"prev_14d": 0,
-"score": 1,
-"teams": {},
-"seniority": {
-"analyst": 1
-},
-"top_pay": "",
-"best": [
-{
-"id": "workday:Req39437-2",
-"title": "Financial Analyst",
-"priority": "C"
-}
-],
-"signals": [
-"Financial Analyst: pay removed"
 ]
 },
 {
