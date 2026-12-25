@@ -1,14 +1,14 @@
 # Feed audit
 
-2026-12-25T17:56+00:00 · **OK** · All checks passed.
+2026-12-25T22:57+00:00 · **WARN** · Published, with warnings.
 
-## INFO: 2 linkedin job(s) left the feed without a confirmed closing.
+## WARN: 1 rows hold two different openings from the same board.
 
-- What the feed did: Left out (too few to suggest a broken reader).
-  - Stripe: Finance & Strategy Analyst
-  - Stripe: Finance and Strategy Partner
+- What the feed did: Left as they are.
+- What to do: Identity rules may be merging separate openings; each should be its own row.
+  - City of New York: Bureau of Bridges-PAR Analyst (smartrecruiters:3743990017362346;smartrecruiters:3743990017624126)
 
-## INFO: 361 jobs are shown from earlier runs (159 job-site listings past the 3-day search window, 93 not shown by their source for 2+ days, 71 missed by this run only, 38 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-12.
+## INFO: 355 jobs are shown from earlier runs (159 job-site listings past the 3-day search window, 92 not shown by their source for 2+ days, 69 missed by this run only, 35 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-12.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - The Port Authority of New York and New Jersey: Employee Relations Analyst (last 2026-12-23)
@@ -21,8 +21,8 @@
 
 - What the feed did: Kept apart: employers sometimes post several seats with one description.
 - What to do: If the tracker shows these twice, tell Claude so identity can merge them.
+  - in-ebec4c8a6ed57234 / greenhouse:4935623101 (NiCE: People Analytics Analyst)
   - li-4495104271 / greenhouse:8434486 (DoorDash: Senior Associate, Finance & Strategy - New Verticals, Retail)
-  - smartrecruiters:3743990017624111 / smartrecruiters:3743990017619626 (City of New York: Cyber Budget Coordinator)
+  - smartrecruiters:3743990017624086 / smartrecruiters:3743990016990546 (City of New York: Senior Data Analyst for the Division of Budget & Program Operations (City HAP Program))
   - smartrecruiters:3743990017603896 / smartrecruiters:3743990017529996 (City of New York: Financial Reporting Analyst)
   - smartrecruiters:3743990017529596 / smartrecruiters:3743990017103596 (City of New York: HR Workforce Operations Representative)
-  - smartrecruiters:3743990017362346 / smartrecruiters:3743990017624126 (City of New York: Bureau of Bridges-PAR Analyst)
