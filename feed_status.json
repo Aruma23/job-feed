@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-27T09:26:10+00:00",
+ "ran_at": "2026-12-27T14:26:50+00:00",
  "partial": false,
  "empty_sites": [],
  "paused_sites": [
@@ -10,24 +10,24 @@
  "paused_probes_empty": [],
  "searches": 28,
  "failed": 0,
- "fresh_rows": 107,
- "rows_written": 1493,
+ "fresh_rows": 150,
+ "rows_written": 1503,
  "by_site": {
   "indeed": {
    "searches": 21,
    "failed": 0,
-   "returned": 164,
-   "usable": 164,
-   "new": 74,
+   "returned": 126,
+   "usable": 126,
+   "new": 65,
    "qualified_new": 0
   },
   "linkedin": {
    "searches": 7,
    "failed": 0,
-   "returned": 50,
-   "usable": 50,
-   "new": 33,
-   "qualified_new": 1.0
+   "returned": 159,
+   "usable": 159,
+   "new": 85,
+   "qualified_new": 1.9989999999999999
   }
  },
  "detail": [
@@ -47,10 +47,10 @@
    "site": "indeed",
    "search": "financial planning and analysis",
    "results": 60,
-   "returned": 11,
-   "usable": 11,
-   "new": 11,
-   "qualified": 4,
+   "returned": 8,
+   "usable": 8,
+   "new": 8,
+   "qualified": 2,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -59,10 +59,10 @@
    "site": "indeed",
    "search": "financial analyst",
    "results": 60,
-   "returned": 11,
-   "usable": 11,
+   "returned": 8,
+   "usable": 8,
    "new": 3,
-   "qualified": 4,
+   "qualified": 2,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -71,10 +71,10 @@
    "site": "indeed",
    "search": "strategic finance",
    "results": 60,
-   "returned": 34,
-   "usable": 34,
-   "new": 28,
-   "qualified": 3,
+   "returned": 26,
+   "usable": 26,
+   "new": 23,
+   "qualified": 2,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -83,8 +83,8 @@
    "site": "indeed",
    "search": "corporate finance analyst",
    "results": 40,
-   "returned": 2,
-   "usable": 2,
+   "returned": 1,
+   "usable": 1,
    "new": 0,
    "qualified": 0,
    "qnew": 0,
@@ -95,10 +95,10 @@
    "site": "indeed",
    "search": "business finance analyst",
    "results": 40,
-   "returned": 7,
-   "usable": 7,
+   "returned": 5,
+   "usable": 5,
    "new": 0,
-   "qualified": 4,
+   "qualified": 2,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -107,10 +107,10 @@
    "site": "indeed",
    "search": "workforce planning analyst",
    "results": 40,
-   "returned": 7,
-   "usable": 7,
-   "new": 3,
-   "qualified": 3,
+   "returned": 4,
+   "usable": 4,
+   "new": 2,
+   "qualified": 1,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -119,10 +119,10 @@
    "site": "indeed",
    "search": "headcount planning",
    "results": 30,
-   "returned": 2,
-   "usable": 2,
+   "returned": 1,
+   "usable": 1,
    "new": 1,
-   "qualified": 1,
+   "qualified": 0,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -131,10 +131,10 @@
    "site": "indeed",
    "search": "business planning analyst",
    "results": 40,
-   "returned": 21,
-   "usable": 21,
+   "returned": 13,
+   "usable": 13,
    "new": 4,
-   "qualified": 4,
+   "qualified": 2,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -146,7 +146,7 @@
    "returned": 9,
    "usable": 9,
    "new": 5,
-   "qualified": 2,
+   "qualified": 3,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -155,8 +155,8 @@
    "site": "indeed",
    "search": "economic consulting analyst",
    "results": 30,
-   "returned": 1,
-   "usable": 1,
+   "returned": 0,
+   "usable": 0,
    "new": 0,
    "qualified": 0,
    "qnew": 0,
@@ -167,22 +167,22 @@
    "site": "linkedin",
    "search": "FP&A analyst",
    "results": 37,
-   "returned": 10,
-   "usable": 10,
-   "new": 10,
-   "qualified": 8,
-   "qnew": 0,
-   "excl": 0,
+   "returned": 37,
+   "usable": 37,
+   "new": 37,
+   "qualified": 20,
+   "qnew": 1.333,
+   "excl": 1,
    "error": ""
   },
   {
    "site": "linkedin",
    "search": "financial analyst",
    "results": 37,
-   "returned": 10,
-   "usable": 10,
-   "new": 3,
-   "qualified": 7,
+   "returned": 20,
+   "usable": 20,
+   "new": 1,
+   "qualified": 13,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -191,11 +191,11 @@
    "site": "linkedin",
    "search": "strategic finance",
    "results": 25,
-   "returned": 10,
-   "usable": 10,
-   "new": 9,
-   "qualified": 3,
-   "qnew": 0.5,
+   "returned": 25,
+   "usable": 25,
+   "new": 17,
+   "qualified": 6,
+   "qnew": 0,
    "excl": 0,
    "error": ""
   },
@@ -203,10 +203,10 @@
    "site": "linkedin",
    "search": "workforce planning",
    "results": 20,
-   "returned": 10,
-   "usable": 10,
-   "new": 10,
-   "qualified": 3,
+   "returned": 20,
+   "usable": 20,
+   "new": 18,
+   "qualified": 4,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -215,8 +215,32 @@
    "site": "linkedin",
    "search": "commercial finance",
    "results": 30,
-   "returned": 0,
-   "usable": 0,
+   "returned": 10,
+   "usable": 10,
+   "new": 2,
+   "qualified": 6,
+   "qnew": 0.333,
+   "excl": 0,
+   "error": ""
+  },
+  {
+   "site": "linkedin",
+   "search": "financial planning and analysis",
+   "results": 37,
+   "returned": 37,
+   "usable": 37,
+   "new": 4,
+   "qualified": 12,
+   "qnew": 0.333,
+   "excl": 0,
+   "error": ""
+  },
+  {
+   "site": "indeed",
+   "search": "forecasting analyst",
+   "results": 30,
+   "returned": 4,
+   "usable": 4,
    "new": 0,
    "qualified": 0,
    "qnew": 0,
@@ -225,35 +249,11 @@
   },
   {
    "site": "linkedin",
-   "search": "financial planning and analysis",
-   "results": 37,
-   "returned": 10,
-   "usable": 10,
-   "new": 1,
-   "qualified": 9,
-   "qnew": 0.5,
-   "excl": 0,
-   "error": ""
-  },
-  {
-   "site": "indeed",
-   "search": "forecasting analyst",
-   "results": 30,
-   "returned": 6,
-   "usable": 6,
-   "new": 0,
-   "qualified": 1,
-   "qnew": 0,
-   "excl": 0,
-   "error": ""
-  },
-  {
-   "site": "linkedin",
    "search": "strategy and operations finance",
    "results": 20,
-   "returned": 0,
-   "usable": 0,
-   "new": 0,
+   "returned": 10,
+   "usable": 10,
+   "new": 6,
    "qualified": 0,
    "qnew": 0,
    "excl": 0,
@@ -263,8 +263,8 @@
    "site": "indeed",
    "search": "corporate development analyst",
    "results": 30,
-   "returned": 7,
-   "usable": 7,
+   "returned": 6,
+   "usable": 6,
    "new": 5,
    "qualified": 0,
    "qnew": 0,
@@ -275,10 +275,10 @@
    "site": "indeed",
    "search": "finance business partner",
    "results": 30,
-   "returned": 13,
-   "usable": 13,
+   "returned": 10,
+   "usable": 10,
    "new": 3,
-   "qualified": 3,
+   "qualified": 1,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -290,7 +290,7 @@
    "returned": 17,
    "usable": 17,
    "new": 6,
-   "qualified": 0,
+   "qualified": 1,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -311,10 +311,10 @@
    "site": "indeed",
    "search": "capacity planning analyst",
    "results": 30,
-   "returned": 2,
-   "usable": 2,
+   "returned": 1,
+   "usable": 1,
    "new": 0,
-   "qualified": 1,
+   "qualified": 0,
    "qnew": 0,
    "excl": 0,
    "error": ""
@@ -323,8 +323,8 @@
    "site": "indeed",
    "search": "pricing strategy financial model",
    "results": 30,
-   "returned": 5,
-   "usable": 5,
+   "returned": 4,
+   "usable": 4,
    "new": 3,
    "qualified": 0,
    "qnew": 0,
@@ -371,8 +371,8 @@
  "direct": {
   "boards_new": 2,
   "version": "v5",
-  "links_opened": 18,
-  "names_tried": 1,
+  "links_opened": 15,
+  "names_tried": 3,
   "harvest_blocks": 0,
   "harvest_new": 0,
   "harvest_seconds": 0.0,
@@ -382,77 +382,69 @@
   },
   "verified": 25,
   "verified_by_status": {
-   "local": 3,
-   "error": 21,
-   "other": 1
+   "empty": 3,
+   "error": 16,
+   "other": 3,
+   "blocked": 1,
+   "local": 2
   },
-  "verify_seconds": 40.5,
+  "verify_seconds": 36.1,
   "registry_size": 61597,
-  "registry_waiting": 7343,
+  "registry_waiting": 7318,
   "requests_by_system": {
    "workday": {
-    "hosts": 268,
-    "requests": 1080,
-    "retries": 253,
-    "throttled": 504,
-    "failed": 251,
+    "hosts": 323,
+    "requests": 897,
+    "retries": 311,
+    "throttled": 619,
+    "failed": 309,
     "throttled_hosts": [
+     "unitytech.wd1.myworkdayjobs.com 4",
      "roberthalf.wd1.myworkdayjobs.com 3",
-     "novartis.wd3.myworkdayjobs.com 3",
-     "hubinternational.wd1.myworkdayjobs.com 3",
-     "zoetis.wd5.myworkdayjobs.com 2",
-     "zillow.wd5.myworkdayjobs.com 2"
+     "jacksonhealthcare.wd1.myworkdayjobs.com 3",
+     "abbott.wd5.myworkdayjobs.com 3",
+     "zoetis.wd5.myworkdayjobs.com 2"
     ],
-    "left_alone": 229,
+    "left_alone": 291,
     "left_alone_sample": [
      "3m.wd1.myworkdayjobs.com",
+     "abb.wd3.myworkdayjobs.com",
+     "abbott.wd5.myworkdayjobs.com",
      "abglobal.wd1.myworkdayjobs.com",
-     "advanceauto.wd5.myworkdayjobs.com",
-     "advisorgroup.wd1.myworkdayjobs.com",
-     "aenetworks.wd1.myworkdayjobs.com"
+     "adobe.wd5.myworkdayjobs.com"
     ]
-   },
-   "oracle": {
-    "hosts": 6,
-    "requests": 58,
-    "retries": 0,
-    "throttled": 0,
-    "failed": 0,
-    "throttled_hosts": [],
-    "left_alone": 0,
-    "left_alone_sample": []
    }
   },
   "workday_searches": {
    "financial planning": {
-    "requests": 282,
-    "kept": 288
+    "requests": 180,
+    "kept": 157
    },
    "FP&A": {
-    "requests": 81,
-    "kept": 2
+    "requests": 47,
+    "kept": 0
    },
    "financial analyst": {
-    "requests": 61,
-    "kept": 22
+    "requests": 29,
+    "kept": 0
    },
    "strategic finance": {
-    "requests": 54,
-    "kept": 5
+    "requests": 21,
+    "kept": 3
    },
    "workforce planning": {
-    "requests": 39,
-    "kept": 1
+    "requests": 18,
+    "kept": 0
    },
    "business planning": {
-    "requests": 40,
-    "kept": 7
+    "requests": 18,
+    "kept": 3
    }
   },
-  "boards_total": 13077,
-  "boards_due": 1886,
-  "boards_ok": 956,
-  "boards_failed": 43,
+  "boards_total": 13079,
+  "boards_due": 1537,
+  "boards_ok": 573,
+  "boards_failed": 41,
   "failed_sample": [
    "rippling:cancer-research-institute-inc",
    "rippling:pace",
@@ -460,31 +452,26 @@
    "rippling:qpwblaw",
    "rippling:pet-screening-job-board",
    "rippling:johnson-lambert-careers",
-   "ashby:kinetic",
-   "greenhouse:crescendohealth"
+   "greenhouse:crescendohealth",
+   "greenhouse:greenirony"
   ],
   "sweep_seconds": 1223.2,
-  "borderline": 276,
+  "borderline": 334,
   "boards_hot": 1084,
-  "drops": 4,
-  "drops_sample": [
-   "ashby:answersnow: sudden drop: 0 jobs vs usual 2",
-   "ashby:clueso: sudden drop: 0 jobs vs usual 3",
-   "ashby:TheyDo: sudden drop: 0 jobs vs usual 2",
-   "ashby:binalyze: sudden drop: 0 jobs vs usual 1"
-  ],
+  "drops": 0,
+  "drops_sample": [],
   "adapter_health": {
    "ashby": {
-    "due": 192,
-    "read": 182,
-    "failed": 10,
-    "drops": 4,
+    "due": 121,
+    "read": 112,
+    "failed": 9,
+    "drops": 0,
     "repeated": 0,
-    "kept": 117,
+    "kept": 147,
     "no_desc": 0,
     "no_loc": 0,
     "no_link": 0,
-    "skipped": 1415,
+    "skipped": 1397,
     "new": 0,
     "late": 0,
     "throttled": 0,
@@ -492,19 +479,19 @@
     "state": "ok",
     "since": "2026-11-15",
     "why": "",
-    "coverage": 0.95
+    "coverage": 0.93
    },
    "breezy": {
-    "due": 55,
-    "read": 55,
+    "due": 24,
+    "read": 24,
     "failed": 0,
     "drops": 0,
     "repeated": 0,
-    "kept": 41,
+    "kept": 37,
     "no_desc": 0,
     "no_loc": 0,
     "no_link": 0,
-    "skipped": 569,
+    "skipped": 574,
     "new": 0,
     "late": 0,
     "throttled": 0,
@@ -515,16 +502,16 @@
     "coverage": 1.0
    },
    "greenhouse": {
-    "due": 194,
-    "read": 187,
+    "due": 186,
+    "read": 179,
     "failed": 7,
     "drops": 0,
     "repeated": 0,
-    "kept": 304,
+    "kept": 333,
     "no_desc": 0,
     "no_loc": 0,
     "no_link": 0,
-    "skipped": 1632,
+    "skipped": 1640,
     "new": 59,
     "late": 0,
     "throttled": 0,
@@ -535,28 +522,28 @@
     "coverage": 0.96
    },
    "lever": {
-    "due": 44,
-    "read": 42,
+    "due": 34,
+    "read": 32,
     "failed": 2,
     "drops": 0,
     "repeated": 0,
-    "kept": 179,
-    "no_desc": 0,
+    "kept": 161,
+    "no_desc": 2,
     "no_loc": 0,
     "no_link": 0,
-    "skipped": 410,
-    "new": 39,
+    "skipped": 420,
+    "new": 45,
     "late": 0,
     "throttled": 0,
     "partial": 0,
     "state": "ok",
     "since": "2026-11-15",
     "why": "",
-    "coverage": 0.95
+    "coverage": 0.94
    },
    "oracle": {
-    "due": 6,
-    "read": 6,
+    "due": 0,
+    "read": 0,
     "failed": 0,
     "drops": 0,
     "repeated": 0,
@@ -569,30 +556,28 @@
     "late": 0,
     "throttled": 0,
     "partial": 0,
-    "throttled_requests": 0,
     "state": "ok",
     "since": "2026-12-26",
-    "why": "",
-    "coverage": 1.0
+    "why": ""
    },
    "personio": {
-    "due": 9,
-    "read": 9,
+    "due": 6,
+    "read": 6,
     "failed": 0,
     "drops": 0,
     "repeated": 0,
-    "kept": 6,
-    "no_desc": 6,
+    "kept": 7,
+    "no_desc": 7,
     "no_loc": 0,
     "no_link": 0,
-    "skipped": 201,
+    "skipped": 202,
     "new": 0,
     "late": 0,
     "throttled": 0,
     "partial": 0,
     "state": "degraded",
     "since": "2026-12-18",
-    "why": "6 of 6 kept jobs had no description",
+    "why": "7 of 7 kept jobs had no description",
     "coverage": 1.0
    },
    "pinpoint": {
@@ -601,7 +586,7 @@
     "failed": 0,
     "drops": 0,
     "repeated": 0,
-    "kept": 1,
+    "kept": 2,
     "no_desc": 0,
     "no_loc": 0,
     "no_link": 0,
@@ -616,16 +601,16 @@
     "coverage": 1.0
    },
    "recruitee": {
-    "due": 22,
-    "read": 20,
+    "due": 15,
+    "read": 13,
     "failed": 2,
     "drops": 0,
     "repeated": 0,
-    "kept": 20,
+    "kept": 31,
     "no_desc": 0,
     "no_loc": 0,
     "no_link": 0,
-    "skipped": 297,
+    "skipped": 293,
     "new": 0,
     "late": 0,
     "throttled": 0,
@@ -633,12 +618,12 @@
     "state": "ok",
     "since": "2026-12-02",
     "why": "",
-    "coverage": 0.91
+    "coverage": 0.87
    },
    "rippling": {
     "due": 667,
     "read": 0,
-    "failed": 22,
+    "failed": 21,
     "drops": 0,
     "repeated": 0,
     "kept": 0,
@@ -648,7 +633,7 @@
     "skipped": 0,
     "new": 0,
     "late": 0,
-    "throttled": 645,
+    "throttled": 646,
     "partial": 0,
     "state": "ok",
     "since": "2026-12-26",
@@ -656,16 +641,16 @@
     "coverage": 0.0
    },
    "smartrecruiters": {
-    "due": 85,
-    "read": 85,
+    "due": 51,
+    "read": 51,
     "failed": 0,
     "drops": 0,
     "repeated": 0,
-    "kept": 83,
+    "kept": 77,
     "no_desc": 0,
     "no_loc": 0,
     "no_link": 0,
-    "skipped": 285,
+    "skipped": 264,
     "new": 0,
     "late": 0,
     "throttled": 0,
@@ -681,9 +666,9 @@
     "failed": 0,
     "drops": 0,
     "repeated": 0,
-    "kept": 5,
+    "kept": 8,
     "no_desc": 0,
-    "no_loc": 0,
+    "no_loc": 1,
     "no_link": 0,
     "skipped": 132,
     "new": 0,
@@ -696,16 +681,16 @@
     "coverage": 1.0
    },
    "workable": {
-    "due": 213,
-    "read": 213,
+    "due": 48,
+    "read": 48,
     "failed": 0,
     "drops": 0,
-    "repeated": 97,
-    "kept": 92,
+    "repeated": 32,
+    "kept": 119,
     "no_desc": 0,
     "no_loc": 0,
     "no_link": 0,
-    "skipped": 827,
+    "skipped": 841,
     "new": 0,
     "late": 0,
     "throttled": 0,
@@ -716,25 +701,25 @@
     "coverage": 1.0
    },
    "workday": {
-    "due": 256,
-    "read": 147,
+    "due": 318,
+    "read": 98,
     "failed": 0,
     "drops": 0,
-    "repeated": 1,
-    "kept": 62,
-    "no_desc": 21,
+    "repeated": 0,
+    "kept": 27,
+    "no_desc": 22,
     "no_loc": 0,
     "no_link": 0,
     "skipped": 8,
     "new": 0,
-    "late": 133,
-    "throttled": 109,
-    "partial": 131,
-    "throttled_requests": 504,
+    "late": 57,
+    "throttled": 220,
+    "partial": 88,
+    "throttled_requests": 619,
     "state": "degraded",
     "since": "2026-12-10",
-    "why": "read 147 of 389 boards due (38%), 224 of 289 NYC-listing boards 4+ days old, 109 boards stopped by throttling, 131 read in part, 504 throttled answers",
-    "coverage": 0.38
+    "why": "read 98 of 375 boards due (26%), 222 of 286 NYC-listing boards 4+ days old, 220 boards stopped by throttling, 88 read in part, 619 throttled answers; 22 of 27 kept jobs had no description",
+    "coverage": 0.26
    }
   },
   "adapters_degraded": [
@@ -742,48 +727,48 @@
    "workday"
   ],
   "footprint": {
-   "run": 188,
-   "skipped_unchanged": 5831,
+   "run": 189,
+   "skipped_unchanged": 5826,
    "by_system": {
     "ashby": {
-     "read": 182,
-     "skipped": 1415,
-     "requests": 193,
+     "read": 112,
+     "skipped": 1397,
+     "requests": 123,
      "new_fitting": 0,
      "per_100_requests": 0.0
     },
     "breezy": {
-     "read": 55,
-     "skipped": 569,
-     "requests": 139,
+     "read": 24,
+     "skipped": 574,
+     "requests": 84,
      "new_fitting": 0,
      "per_100_requests": 0.0
     },
     "greenhouse": {
-     "read": 187,
-     "skipped": 1632,
-     "requests": 195,
+     "read": 179,
+     "skipped": 1640,
+     "requests": 189,
      "new_fitting": 59,
-     "per_100_requests": 30.3
+     "per_100_requests": 31.2
     },
     "lever": {
-     "read": 42,
-     "skipped": 410,
-     "requests": 48,
-     "new_fitting": 39,
-     "per_100_requests": 81.2
+     "read": 32,
+     "skipped": 420,
+     "requests": 41,
+     "new_fitting": 45,
+     "per_100_requests": 109.8
     },
     "oracle": {
-     "read": 6,
+     "read": 0,
      "skipped": 2,
-     "requests": 58,
+     "requests": 0,
      "new_fitting": 0,
-     "per_100_requests": 0.0
+     "per_100_requests": null
     },
     "personio": {
-     "read": 9,
-     "skipped": 201,
-     "requests": 9,
+     "read": 6,
+     "skipped": 202,
+     "requests": 6,
      "new_fitting": 0,
      "per_100_requests": 0.0
     },
@@ -795,23 +780,23 @@
      "per_100_requests": 0.0
     },
     "recruitee": {
-     "read": 20,
-     "skipped": 297,
-     "requests": 23,
+     "read": 13,
+     "skipped": 293,
+     "requests": 15,
      "new_fitting": 0,
      "per_100_requests": 0.0
     },
     "rippling": {
      "read": 0,
      "skipped": 0,
-     "requests": 22,
+     "requests": 21,
      "new_fitting": 0,
      "per_100_requests": 0.0
     },
     "smartrecruiters": {
-     "read": 85,
-     "skipped": 285,
-     "requests": 284,
+     "read": 51,
+     "skipped": 264,
+     "requests": 294,
      "new_fitting": 0,
      "per_100_requests": 0.0
     },
@@ -823,150 +808,150 @@
      "per_100_requests": 0.0
     },
     "workable": {
-     "read": 213,
-     "skipped": 827,
-     "requests": 213,
+     "read": 48,
+     "skipped": 841,
+     "requests": 48,
      "new_fitting": 0,
      "per_100_requests": 0.0
     },
     "workday": {
-     "read": 147,
+     "read": 98,
      "skipped": 8,
-     "requests": 1080,
+     "requests": 897,
      "new_fitting": 0,
      "per_100_requests": 0.0
     }
    },
-   "read": 956,
-   "new_fitting": 98
+   "read": 573,
+   "new_fitting": 104
   },
   "system_rates": {
-   "ashby": 0.00245,
-   "breezy": 0.00289,
-   "greenhouse": 0.14053,
-   "lever": 0.19589,
+   "ashby": 0.00306,
+   "breezy": 0.00365,
+   "greenhouse": 0.16065,
+   "lever": 0.235,
    "oracle": 0.00555,
-   "personio": 0.00683,
-   "pinpoint": 0.0084,
-   "recruitee": 0.00644,
-   "rippling": 0.00817,
-   "smartrecruiters": 0.00248,
-   "teamtailor": 0.00717,
-   "workable": 0.00345,
-   "workday": 0.00177
+   "personio": 0.00761,
+   "pinpoint": 0.00879,
+   "recruitee": 0.00712,
+   "rippling": 0.0082,
+   "smartrecruiters": 0.0025,
+   "teamtailor": 0.00782,
+   "workable": 0.00444,
+   "workday": 0.00154
   },
-  "unconventional": 84,
+  "unconventional": 87,
   "held": {
-   "carried": 466,
+   "carried": 450,
    "closed": 0,
    "no_longer_borderline": 0,
-   "now_in_feed": 0,
-   "board_removed": 50,
+   "now_in_feed": 1,
+   "board_removed": 24,
    "page_checks": 10,
-   "carried_not_due": 390
+   "carried_not_due": 409
   },
-  "rejects_pooled": 1390,
+  "rejects_pooled": 1392,
   "cap": {
    "cap": 1500,
-   "candidates": 1650,
-   "trimmed": 150,
+   "candidates": 1612,
+   "trimmed": 112,
    "trimmed_qualified": 0,
-   "trimmed_avg_fit": 29.1,
+   "trimmed_avg_fit": 27.8,
    "note": ""
   },
   "reclassified": 0,
   "rows_direct": 1500,
-  "kept_unread": 146,
-  "kept_unread_board": 44,
+  "kept_unread": 180,
+  "kept_unread_board": 43,
   "unread_board_checks": {
    "checked": 25,
    "closed": 0,
    "open": 0
   },
-  "kept_not_due": 536,
-  "closed_confirmed": 0,
+  "kept_not_due": 426,
+  "closed_confirmed": 8,
   "still_open_checked": 40,
-  "still_open": 16,
+  "still_open": 29,
   "requests": {
    "api.smartrecruiters.com": {
-    "requests": 300,
-    "retries": 0,
-    "throttled": 0,
-    "failed": 0
-   },
-   "workable.com": {
-    "requests": 213,
+    "requests": 323,
     "retries": 0,
     "throttled": 0,
     "failed": 0
    },
    "boards-api.greenhouse.io": {
-    "requests": 195,
+    "requests": 189,
     "retries": 0,
     "throttled": 0,
     "failed": 0
    },
    "api.ashbyhq.com": {
-    "requests": 193,
+    "requests": 123,
     "retries": 0,
     "throttled": 0,
     "failed": 0
    },
    "breezy.hr": {
-    "requests": 139,
+    "requests": 84,
+    "retries": 0,
+    "throttled": 0,
+    "failed": 0
+   },
+   "workable.com": {
+    "requests": 48,
     "retries": 0,
     "throttled": 0,
     "failed": 0
    },
    "api.lever.co": {
-    "requests": 45,
+    "requests": 37,
+    "retries": 1,
+    "throttled": 0,
+    "failed": 0
+   },
+   "rippling.com": {
+    "requests": 21,
     "retries": 0,
     "throttled": 0,
     "failed": 0
    },
    "recruitee.com": {
-    "requests": 23,
-    "retries": 1,
-    "throttled": 1,
-    "failed": 0
-   },
-   "rippling.com": {
-    "requests": 22,
+    "requests": 15,
     "retries": 0,
     "throttled": 0,
     "failed": 0
    },
-   "ceritypartners.wd12.myworkdayjobs.com": {
-    "requests": 18,
+   "factset.wd108.myworkdayjobs.com": {
+    "requests": 14,
     "retries": 0,
     "throttled": 0,
     "failed": 0
    },
-   "hubinternational.wd1.myworkdayjobs.com": {
-    "requests": 16,
-    "retries": 2,
-    "throttled": 3,
-    "failed": 1
+   "weis.wd108.myworkdayjobs.com": {
+    "requests": 11,
+    "retries": 0,
+    "throttled": 0,
+    "failed": 0
    },
-   "fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com": {
-    "requests": 16,
+   "cppib.wd10.myworkdayjobs.com": {
+    "requests": 11,
     "retries": 0,
     "throttled": 0,
     "failed": 0
    },
    "lithia.wd504.myworkdayjobs.com": {
-    "requests": 16,
+    "requests": 9,
     "retries": 1,
     "throttled": 2,
     "failed": 1
    }
   },
-  "new_today": 325,
-  "employers": 792,
+  "new_today": 336,
+  "employers": 784,
   "routes_gone": 0,
-  "employers_checked": 3,
+  "employers_checked": 2,
   "employers_verified": 449,
-  "held_saved": 565,
+  "held_saved": 563,
   "read_age": {
    "ashby": {
     "boards": 2258,
@@ -1065,11 +1050,11 @@
     "oldest": "workable:elesta"
    },
    "workday": {
-    "boards": 289,
+    "boards": 286,
     "p50": 26,
     "p90": 27,
     "max": 99,
-    "over_4_days": 224,
+    "over_4_days": 222,
     "oldest": "workday:viatris|wd5|External"
    }
   },
@@ -1078,17 +1063,17 @@
    "contacthr": [],
    "workday": []
   },
-  "aggregator_rows_folded": 6,
+  "aggregator_rows_folded": 14,
   "held_oldest_days": 0,
-  "rows_aggregator": 300,
-  "pct_direct": 84,
-  "held_for_review": 6,
-  "rescued_by_review": 44,
+  "rows_aggregator": 333,
+  "pct_direct": 82,
+  "held_for_review": 4,
+  "rescued_by_review": 43,
   "sources": {
-   "employers": 1775,
-   "boards": 1823,
+   "employers": 1777,
+   "boards": 1825,
    "roles": {
-    "primary": 1682,
+    "primary": 1684,
     "secondary": 59,
     "failing": 82,
     "quiet": 0
@@ -1098,51 +1083,51 @@
  },
  "relevance": {
   "by_category": {
-   "Accounting-heavy / unsuitable": 252,
-   "FP&A / forecasting / budgeting": 341,
-   "Commercial finance / business partnering": 139,
-   "Workforce & capacity planning": 80,
-   "Treasury / investment / adjacent finance": 475,
-   "Corporate / strategic finance": 206
+   "Accounting-heavy / unsuitable": 256,
+   "FP&A / forecasting / budgeting": 337,
+   "Commercial finance / business partnering": 141,
+   "Workforce & capacity planning": 81,
+   "Treasury / investment / adjacent finance": 482,
+   "Corporate / strategic finance": 207
   },
-  "strong_fits": 428,
-  "queued_for_review": 10,
-  "reviewed_by_model": 894
+  "strong_fits": 430,
+  "queued_for_review": 7,
+  "reviewed_by_model": 900
  },
  "regions": {
-  "New York City": 727,
-  "Remote (US)": 601,
+  "New York City": 735,
+  "Remote (US)": 600,
   "Morris County NJ": 38,
-  "Hudson County NJ": 24,
-  "Bergen/Passaic NJ": 23,
+  "Hudson County NJ": 25,
+  "Bergen/Passaic NJ": 24,
   "Essex/Union NJ": 21,
-  "Long Island": 19,
-  "Fairfield County CT": 16,
-  "Westchester": 11,
+  "Long Island": 18,
+  "Fairfield County CT": 17,
+  "Westchester": 13,
   "Somerset NJ": 7,
   "Middlesex/Monmouth NJ": 3,
   "Rockland": 3
  },
  "description_fit": {
-  "over_cap": 541,
-  "years_recovered": 28,
-  "chars_boilerplate_dropped": 260741
+  "over_cap": 613,
+  "years_recovered": 37,
+  "chars_boilerplate_dropped": 312468
  },
  "history": {
-  "new": 3,
-  "changed": 5,
+  "new": 16,
+  "changed": 3,
   "reappeared": 0,
-  "closed": 0,
-  "refreshed": 0,
-  "tracked": 11704
+  "closed": 8,
+  "refreshed": 2,
+  "tracked": 11720
  },
  "seniority": {
-  "analyst": 893,
-  "senior": 454,
-  "entry": 146
+  "analyst": 904,
+  "senior": 453,
+  "entry": 147
  },
  "scheduler": {
-  "run": 195,
+  "run": 196,
   "sites": {
    "glassdoor": {
     "probed": "2026-12-27",
@@ -1249,19 +1234,19 @@
     "search": "indeed|FP&A analyst",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 0.69,
     "qualified_new_30d": 10.09,
     "only_here_7d": 0,
     "mined": "",
     "returned_7d": 267,
-    "qualified_per_run_7d": 4.6
+    "qualified_per_run_7d": 4.5
    },
    {
     "search": "indeed|FP&A associate",
     "state": "active",
     "src": "pool",
-    "runs_7d": 1,
+    "runs_7d": 2,
     "qualified_new_7d": 0,
     "qualified_new_30d": 0.25,
     "only_here_7d": 0,
@@ -1285,37 +1270,37 @@
     "search": "indeed|business finance analyst",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 5.84,
     "qualified_new_30d": 32.26,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 1005,
-    "qualified_per_run_7d": 11.4
+    "returned_7d": 1010,
+    "qualified_per_run_7d": 11.2
    },
    {
     "search": "indeed|business operations forecasting budget",
     "state": "active",
     "src": "pool",
-    "runs_7d": 30,
+    "runs_7d": 31,
     "qualified_new_7d": 0.12,
     "qualified_new_30d": 3.0,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 711,
+    "returned_7d": 715,
     "qualified_per_run_7d": 1.4
    },
    {
     "search": "indeed|business planning analyst",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 4.96,
     "qualified_new_30d": 25.98,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 1200,
-    "qualified_per_run_7d": 9.0
+    "returned_7d": 1213,
+    "qualified_per_run_7d": 8.8
    },
    {
     "search": "indeed|business planning manager",
@@ -1333,67 +1318,67 @@
     "search": "indeed|capacity planning analyst",
     "state": "active",
     "src": "pool",
-    "runs_7d": 20,
+    "runs_7d": 21,
     "qualified_new_7d": 0.43,
     "qualified_new_30d": 2.59,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 77,
-    "qualified_per_run_7d": 1.1
+    "returned_7d": 78,
+    "qualified_per_run_7d": 1.0
    },
    {
     "search": "indeed|commercial finance",
     "state": "active",
     "src": "pool",
-    "runs_7d": 28,
-    "qualified_new_7d": 0.83,
-    "qualified_new_30d": 12.24,
+    "runs_7d": 29,
+    "qualified_new_7d": 1.17,
+    "qualified_new_30d": 12.58,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 821,
-    "qualified_per_run_7d": 2.8
+    "returned_7d": 838,
+    "qualified_per_run_7d": 2.7
    },
    {
     "search": "indeed|commercial finance analyst",
     "state": "active",
     "src": "pool",
-    "runs_7d": 30,
+    "runs_7d": 31,
     "qualified_new_7d": 0.73,
     "qualified_new_30d": 7.5,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 611,
-    "qualified_per_run_7d": 3.7
+    "returned_7d": 614,
+    "qualified_per_run_7d": 3.6
    },
    {
     "search": "indeed|corporate development analyst",
     "state": "active",
     "src": "pool",
-    "runs_7d": 25,
+    "runs_7d": 26,
     "qualified_new_7d": 1.94,
     "qualified_new_30d": 4.48,
     "only_here_7d": 1,
     "mined": "",
-    "returned_7d": 610,
-    "qualified_per_run_7d": 3.3
+    "returned_7d": 616,
+    "qualified_per_run_7d": 3.2
    },
    {
     "search": "indeed|corporate finance analyst",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 2.34,
     "qualified_new_30d": 17.22,
     "only_here_7d": 1,
     "mined": "",
-    "returned_7d": 777,
-    "qualified_per_run_7d": 4.9
+    "returned_7d": 778,
+    "qualified_per_run_7d": 4.8
    },
    {
     "search": "indeed|economic consulting analyst",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 0.11,
     "qualified_new_30d": 5.64,
     "only_here_7d": 0,
@@ -1417,72 +1402,72 @@
     "search": "indeed|finance associate",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
-    "qualified_new_7d": 8.44,
-    "qualified_new_30d": 31.65,
+    "runs_7d": 33,
+    "qualified_new_7d": 8.78,
+    "qualified_new_30d": 31.99,
     "only_here_7d": 2,
     "mined": "",
-    "returned_7d": 967,
-    "qualified_per_run_7d": 6.1
+    "returned_7d": 976,
+    "qualified_per_run_7d": 6.0
    },
    {
     "search": "indeed|finance business partner",
     "state": "active",
     "src": "pool",
-    "runs_7d": 31,
+    "runs_7d": 32,
     "qualified_new_7d": 1.74,
     "qualified_new_30d": 5.55,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 891,
-    "qualified_per_run_7d": 5.0
+    "returned_7d": 901,
+    "qualified_per_run_7d": 4.9
    },
    {
     "search": "indeed|financial analyst",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 4.34,
     "qualified_new_30d": 41.42,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 938,
-    "qualified_per_run_7d": 11.7
+    "returned_7d": 946,
+    "qualified_per_run_7d": 11.4
    },
    {
     "search": "indeed|financial planning and analysis",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 3.09,
     "qualified_new_30d": 27.2,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 1443,
-    "qualified_per_run_7d": 9.4
+    "returned_7d": 1451,
+    "qualified_per_run_7d": 9.2
    },
    {
     "search": "indeed|forecasting analyst",
     "state": "active",
     "src": "pool",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 5.63,
     "qualified_new_30d": 37.17,
     "only_here_7d": 1,
     "mined": "",
-    "returned_7d": 832,
-    "qualified_per_run_7d": 9.6
+    "returned_7d": 836,
+    "qualified_per_run_7d": 9.3
    },
    {
     "search": "indeed|headcount planning",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 0.62,
     "qualified_new_30d": 9.91,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 427,
+    "returned_7d": 428,
     "qualified_per_run_7d": 2.0
    },
    {
@@ -1513,12 +1498,12 @@
     "search": "indeed|planning and analysis associate",
     "state": "active",
     "src": "pool",
-    "runs_7d": 29,
+    "runs_7d": 30,
     "qualified_new_7d": 0.28,
     "qualified_new_30d": 3.28,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 239,
+    "returned_7d": 241,
     "qualified_per_run_7d": 1.0
    },
    {
@@ -1537,13 +1522,13 @@
     "search": "indeed|pricing strategy financial model",
     "state": "active",
     "src": "pool",
-    "runs_7d": 31,
+    "runs_7d": 32,
     "qualified_new_7d": 0.5,
     "qualified_new_30d": 2.99,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 701,
-    "qualified_per_run_7d": 1.0
+    "returned_7d": 705,
+    "qualified_per_run_7d": 0.9
    },
    {
     "search": "indeed|revenue analyst",
@@ -1585,13 +1570,13 @@
     "search": "indeed|strategic finance",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
-    "qualified_new_7d": 7.51,
-    "qualified_new_30d": 30.57,
+    "runs_7d": 33,
+    "qualified_new_7d": 7.84,
+    "qualified_new_30d": 30.9,
     "only_here_7d": 8,
     "mined": "",
-    "returned_7d": 1877,
-    "qualified_per_run_7d": 8.1
+    "returned_7d": 1903,
+    "qualified_per_run_7d": 7.9
    },
    {
     "search": "indeed|strategy and operations analyst",
@@ -1645,61 +1630,61 @@
     "search": "indeed|workforce planning analyst",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 0.63,
     "qualified_new_30d": 11.72,
     "only_here_7d": 0,
     "mined": "",
-    "returned_7d": 243,
+    "returned_7d": 247,
     "qualified_per_run_7d": 2.2
    },
    {
     "search": "linkedin|FP&A analyst",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
-    "qualified_new_7d": 38.6,
-    "qualified_new_30d": 102.78,
-    "only_here_7d": 24,
+    "runs_7d": 33,
+    "qualified_new_7d": 39.93,
+    "qualified_new_30d": 104.11,
+    "only_here_7d": 25,
     "mined": "",
-    "returned_7d": 839,
-    "qualified_per_run_7d": 18.4
+    "returned_7d": 876,
+    "qualified_per_run_7d": 18.5
    },
    {
     "search": "linkedin|commercial finance",
     "state": "active",
     "src": "pool",
-    "runs_7d": 32,
-    "qualified_new_7d": 13.31,
-    "qualified_new_30d": 60.49,
+    "runs_7d": 33,
+    "qualified_new_7d": 13.65,
+    "qualified_new_30d": 60.82,
     "only_here_7d": 3,
     "mined": "",
-    "returned_7d": 520,
+    "returned_7d": 530,
     "qualified_per_run_7d": 7.1
    },
    {
     "search": "linkedin|financial analyst",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 20.74,
     "qualified_new_30d": 99.8,
     "only_here_7d": 10,
     "mined": "",
-    "returned_7d": 692,
+    "returned_7d": 712,
     "qualified_per_run_7d": 12.8
    },
    {
     "search": "linkedin|financial planning and analysis",
     "state": "active",
     "src": "pool",
-    "runs_7d": 32,
-    "qualified_new_7d": 12.72,
-    "qualified_new_30d": 51.31,
+    "runs_7d": 33,
+    "qualified_new_7d": 13.05,
+    "qualified_new_30d": 51.64,
     "only_here_7d": 1,
     "mined": "",
-    "returned_7d": 612,
-    "qualified_per_run_7d": 10.0
+    "returned_7d": 649,
+    "qualified_per_run_7d": 10.1
    },
    {
     "search": "linkedin|revenue strategy",
@@ -1717,37 +1702,37 @@
     "search": "linkedin|strategic finance",
     "state": "active",
     "src": "base",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 10.4,
     "qualified_new_30d": 33.14,
     "only_here_7d": 1,
     "mined": "",
-    "returned_7d": 585,
-    "qualified_per_run_7d": 3.9
+    "returned_7d": 610,
+    "qualified_per_run_7d": 4.0
    },
    {
     "search": "linkedin|strategy and operations finance",
     "state": "active",
     "src": "pool",
-    "runs_7d": 32,
+    "runs_7d": 33,
     "qualified_new_7d": 4.45,
     "qualified_new_30d": 16.78,
     "only_here_7d": 2,
     "mined": "",
-    "returned_7d": 400,
+    "returned_7d": 410,
     "qualified_per_run_7d": 1.6
    },
    {
     "search": "linkedin|workforce planning",
     "state": "active",
     "src": "base",
-    "runs_7d": 31,
+    "runs_7d": 32,
     "qualified_new_7d": 2.0,
     "qualified_new_30d": 9.5,
     "only_here_7d": 2,
     "mined": "",
-    "returned_7d": 480,
-    "qualified_per_run_7d": 1.5
+    "returned_7d": 500,
+    "qualified_per_run_7d": 1.6
    },
    {
     "search": "zip_recruiter|FP&A analyst",
@@ -1825,71 +1810,71 @@
    "linkedin|revenue strategy": "reduced: no new qualified jobs in 7 days"
   },
   "settled": {
-   "waiting": 24,
+   "waiting": 25,
    "settled": 1,
-   "rescued": 0,
+   "rescued": 1,
    "demoted": 0
   }
  },
  "contract": {
   "version": 9,
   "employer_type": {
-   "unknown": 208,
-   "direct": 1231,
-   "staffing": 43,
+   "unknown": 214,
+   "direct": 1235,
+   "staffing": 44,
    "search_firm": 3,
    "marketplace": 8
   },
   "freshness": {
-   "active": 443,
-   "stale": 415,
-   "fresh": 395,
-   "aging": 240
+   "active": 440,
+   "stale": 414,
+   "fresh": 413,
+   "aging": 237
   },
   "ghost_risk": {
-   "low": 1113,
+   "low": 1124,
    "medium": 377,
    "high": 3
   },
   "trust": {
-   "consistent": 898,
-   "verified": 424,
-   "unverified": 170,
+   "consistent": 901,
+   "verified": 425,
+   "unverified": 177,
    "suspicious": 1
   },
   "priority": {
-   "D": 816,
-   "C": 314,
-   "A": 227,
+   "D": 828,
+   "C": 312,
+   "A": 228,
    "B": 136
   },
   "confirm": {
-   "current": 594,
-   "not_due": 512,
+   "current": 660,
+   "not_due": 423,
+   "recent": 172,
    "window": 161,
-   "recent": 149,
-   "unconfirmed": 77
+   "unconfirmed": 88
   },
   "quality": {
-   "a_b": 363,
+   "a_b": 364,
    "a_b_direct_employer": 327,
    "a_b_intermediary": 0,
    "a_b_accounting": 0,
-   "a_b_confirmed_current": 286,
+   "a_b_confirmed_current": 285,
    "a_b_by_seniority": {
-    "analyst": 202,
-    "senior": 131,
+    "analyst": 201,
+    "senior": 133,
     "entry": 30
    },
    "a_b_by_evidence": {
-    "grounded": 357,
+    "grounded": 360,
     "partial": 3,
-    "rules": 3
+    "rules": 1
    },
-   "share_direct_employer": 0.825
+   "share_direct_employer": 0.821
   },
-  "reposted": 163,
-  "tier_A_fresh_verified": 75
+  "reposted": 166,
+  "tier_A_fresh_verified": 76
  },
  "coverage": {
   "uncovered_hosts": [
@@ -1984,10 +1969,10 @@
     "employers": 1
    }
   ],
-  "aggregator_rows_unreadable": 169
+  "aggregator_rows_unreadable": 176
  },
  "intel": {
-  "employers_with_signals": 107,
+  "employers_with_signals": 104,
   "top": [
    {
     "employer": "City of New York",
@@ -2010,6 +1995,16 @@
     "prev_14d": 1,
     "signals": [
      "8 fitting openings, 3 posted in 14 days (1 the 14 before)"
+    ]
+   },
+   {
+    "employer": "JPMorganChase",
+    "openings": 5,
+    "new_14d": 5,
+    "prev_14d": 0,
+    "signals": [
+     "5 fitting openings, 5 posted in 14 days (0 the 14 before)",
+     "hiring Finance & Business Management again (reposted 3x)"
     ]
    },
    {
@@ -2036,16 +2031,6 @@
      "hiring Senior Financial Analyst, Production & Operations x2",
      "hiring Senior Financial Analyst x2",
      "hiring Senior Financial Analyst \u2013 NBC Sports x2"
-    ]
-   },
-   {
-    "employer": "JPMorganChase",
-    "openings": 4,
-    "new_14d": 4,
-    "prev_14d": 0,
-    "signals": [
-     "4 fitting openings, 4 posted in 14 days (0 the 14 before)",
-     "hiring Finance & Business Management again (reposted 3x)"
     ]
    },
    {
@@ -2115,12 +2100,30 @@
   "level": "warn",
   "complete": true,
   "restored": 0,
-  "checked": 1497,
+  "checked": 1493,
   "items": [
+   {
+    "id": "lost-linkedin",
+    "level": "info",
+    "title": "1 linkedin job(s) left the feed without a confirmed closing.",
+    "did": "Left out (too few to suggest a broken reader).",
+    "todo": "",
+    "examples": [
+     "Figma: Strategic Finance"
+    ]
+   },
+   {
+    "id": "coverage-boards-due",
+    "level": "warn",
+    "title": "Read 573 of the 1537 company boards due this run.",
+    "did": "Boards not read keep their jobs for a few days.",
+    "todo": "Check direct.adapter_health for failing or late systems.",
+    "examples": []
+   },
    {
     "id": "unconfirmed",
     "level": "info",
-    "title": "354 jobs are shown from earlier runs (160 job-site listings past the 3-day search window, 77 not shown by their source for 2+ days, 59 on unchanged boards not due for a read, 58 missed by this run only); the oldest was last confirmed 2026-12-13.",
+    "title": "348 jobs are shown from earlier runs (160 job-site listings past the 3-day search window, 88 not shown by their source for 2+ days, 52 missed by this run only, 48 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-13.",
     "did": "Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.",
     "todo": "",
     "examples": [
@@ -2151,8 +2154,8 @@
      "smartrecruiters:3743990017624086 / smartrecruiters:3743990016990546 (City of New York: Senior Data Analyst for the Division of Budget & Program Operations (City HAP Program))",
      "smartrecruiters:3743990017603896 / smartrecruiters:3743990017529996 (City of New York: Financial Reporting Analyst)",
      "smartrecruiters:3743990017529596 / smartrecruiters:3743990017103596 (City of New York: HR Workforce Operations Representative)",
-     "smartrecruiters:744000163550639 / smartrecruiters:744000157561016 (NBCUniversal: Senior Financial Analyst, Production & Operations)",
-     "smartrecruiters:744000163549988 / smartrecruiters:744000159662349 (NBCUniversal: Senior Financial Analyst)"
+     "smartrecruiters:3743990017362346 / smartrecruiters:3743990017624126 (City of New York: Bureau of Bridges-PAR Analyst)",
+     "smartrecruiters:744000163550639 / smartrecruiters:744000157561016 (NBCUniversal: Senior Financial Analyst, Production & Operations)"
     ]
    }
   ]
@@ -2165,43 +2168,43 @@
    "lead"
   ],
   "max_required_years": 4,
-  "published": 1493,
+  "published": 1503,
   "violations": 0,
   "examples": [],
-  "reach_share": 0.349,
+  "reach_share": 0.346,
   "gate": {
-   "left_out": 351,
+   "left_out": 372,
    "by_reason": {
-    "level": 113,
-    "lane": 32,
-    "years": 166,
-    "language": 6,
-    "terms": 34
+    "level": 118,
+    "lane": 33,
+    "years": 174,
+    "language": 10,
+    "terms": 37
    },
    "by_level": {
-    "senior": 172,
-    "analyst": 59,
-    "lead": 58,
-    "director+": 31,
-    "manager": 20,
-    "entry": 7,
-    "intern": 4
+    "senior": 183,
+    "analyst": 63,
+    "lead": 47,
+    "director+": 37,
+    "manager": 27,
+    "entry": 8,
+    "intern": 7
    },
    "by_site": {
-    "greenhouse": 66,
-    "ashby": 55,
-    "workable": 50,
-    "indeed": 47,
-    "lever": 43,
-    "smartrecruiters": 28,
-    "workday": 21,
-    "linkedin": 18,
-    "breezy": 13,
-    "recruitee": 6,
-    "personio": 2,
-    "teamtailor": 2
+    "workable": 66,
+    "greenhouse": 63,
+    "ashby": 50,
+    "linkedin": 49,
+    "lever": 48,
+    "indeed": 42,
+    "smartrecruiters": 27,
+    "breezy": 9,
+    "workday": 7,
+    "recruitee": 7,
+    "teamtailor": 3,
+    "pinpoint": 1
    },
-   "share_of_collected": 0.19
+   "share_of_collected": 0.198
   }
  },
  "complete": {
@@ -2212,58 +2215,58 @@
  "same_text_merged": {
   "count": 1,
   "ids": [
-   "li-4488384776"
+   "smartrecruiters:3743990017624126"
   ]
  },
  "duplicate_ids_merged": {},
  "classifier": {
-  "queued": 8,
+  "queued": 6,
   "calls": 1,
-  "reviewed": 8,
+  "reviewed": 6,
   "model": "gemini-flash-lite-latest",
   "error": "",
   "per_request": 8,
-  "sent": 8,
+  "sent": 6,
+  "server_retries": 2,
+  "recovered": 1,
   "left": 0,
-  "server_retries": 0,
-  "recovered": 0,
   "ab_check": {
    "scope": "rules-scored A/B jobs, highest-ranked first, read by the model",
-   "sampled": 2,
-   "reviewed": 2,
-   "still_ab": 2,
+   "sampled": 1,
+   "reviewed": 1,
+   "still_ab": 1,
    "left_ab": 0,
    "examples_left": [],
    "rules_ab_unread": 0,
-   "week_reviewed": 51,
-   "week_held": 39
+   "week_reviewed": 52,
+   "week_held": 40
   },
   "status": "complete",
-  "rescued": 1,
+  "rescued": 0,
   "demoted": 1,
   "prompt_version": 1,
   "stale_verdicts": 0,
-  "borderline": 6,
-  "cache_size": 3772,
+  "borderline": 4,
+  "cache_size": 3770,
   "reused": 8,
   "held_waiting": 0,
   "held_oldest_days": 0,
   "usage": {
    "day": "2026-12-27",
-   "requests": 4,
+   "requests": 9,
    "ceiling": 160,
-   "tokens": 7487,
-   "tokens_in": 5960,
-   "tokens_out": 1527,
+   "tokens": 13564,
+   "tokens_in": 10878,
+   "tokens_out": 2686,
    "tokens_thinking": 0,
    "limited": false
   },
   "false_negatives": {
    "scope": "company-board jobs the rules dropped after the title and place filters, with 300+ characters of description; not titles the filters never kept, places misread, boards left unread or searches that missed",
    "sampled": 16,
-   "reviewed": 10,
+   "reviewed": 8,
    "fits": [],
-   "week_reviewed": 343,
+   "week_reviewed": 351,
    "week_fits": 8
   }
  }
