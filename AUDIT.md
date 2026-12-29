@@ -1,6 +1,6 @@
 # Feed audit
 
-2026-12-29T17:19+00:00 · **WARN** · Published, with warnings.
+2026-12-29T22:20+00:00 · **WARN** · Published, with warnings.
 
 ## WARN: 1 rows hold two different openings from the same board.
 
@@ -8,14 +8,19 @@
 - What to do: Identity rules may be merging separate openings; each should be its own row.
   - City of New York: Bureau of Bridges-PAR Analyst (smartrecruiters:3743990017362346;smartrecruiters:3743990017624126)
 
-## INFO: 338 jobs are shown from earlier runs (172 job-site listings past the 3-day search window, 76 not shown by their source for 2+ days, 48 missed by this run only, 42 on unchanged boards not due for a read); the oldest was last confirmed 2026-12-15.
+## INFO: 1 linkedin job(s) left the feed without a confirmed closing.
+
+- What the feed did: Left out (too few to suggest a broken reader).
+  - Broadridge: Lead Financial Analyst - FP&A
+
+## INFO: 323 jobs are shown from earlier runs (172 job-site listings past the 3-day search window, 68 not shown by their source for 2+ days, 43 on unchanged boards not due for a read, 40 missed by this run only); the oldest was last confirmed 2026-12-15.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - Zoetis: Senior Analyst, Corporate Financial Analysis (last 2026-12-26)
   - Broadridge: Financial Analyst (Hybrid - NYC, Newark, NJ, Edgewood, NY) (last 2026-12-26)
   - Pernod Ricard North America: Senior Finance Analyst, Strategic Planning (last 2026-12-26)
-  - BlackRock: Associate, Corporate Strategy & Planning (last 2026-12-24)
   - Cardinal Health: Advisor, Financial Planning & Analysis (last 2026-12-22)
+  - Pernod Ricard North America: Senior Finance Analyst, RGM Field (last 2026-12-26)
 
 ## INFO: 47 sets of rows share employer, title, place and description.
 
