@@ -1,6 +1,6 @@
 # Feed audit
 
-2027-01-01T00:00+00:00 · **WARN** · Published, with warnings.
+2027-01-01T05:01+00:00 · **WARN** · Published, with warnings.
 
 ## WARN: 1 rows hold two different openings from the same board.
 
@@ -11,18 +11,18 @@
 ## INFO: 1 linkedin job(s) left the feed without a confirmed closing.
 
 - What the feed did: Left out (too few to suggest a broken reader).
-  - Zocdoc: Senior Associate, Strategic Finance
+  - Lyft: Senior PBP, Finance
 
-## INFO: 648 jobs are shown from earlier runs (298 on unchanged boards not due for a read, 149 missed by this run only, 116 not shown by their source for 2+ days, 85 job-site listings past the 3-day search window); the oldest was last confirmed 2026-12-16.
+## INFO: 305 jobs are shown from earlier runs (97 not shown by their source for 2+ days, 85 job-site listings past the 3-day search window, 63 on unchanged boards not due for a read, 60 missed by this run only); the oldest was last confirmed 2026-12-16.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - Arrow Search Partners: Finance Analyst (last 2026-12-29)
   - CFS: HRIS Reporting Analyst (last 2026-12-30)
   - Navan: People Analyst (last 2026-12-30)
-  - JPMorganChase: Technology Support Specialist (last 2026-12-30)
   - Amazon.com: Senior Financial Analyst, NACF (last 2026-12-30)
+  - Evlo AI: Financial Analyst (last 2026-12-30)
 
-## INFO: 47 sets of rows share employer, title, place and description.
+## INFO: 46 sets of rows share employer, title, place and description.
 
 - What the feed did: Kept apart: employers sometimes post several seats with one description.
 - What to do: If the tracker shows these twice, tell Claude so identity can merge them.
