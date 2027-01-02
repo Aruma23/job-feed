@@ -1,6 +1,6 @@
 # Feed audit
 
-2027-01-01T18:55+00:00 · **WARN** · Published, with warnings.
+2027-01-01T23:55+00:00 · **WARN** · Published, with warnings.
 
 ## WARN: 1 rows hold two different openings from the same board.
 
@@ -8,7 +8,7 @@
 - What to do: Identity rules may be merging separate openings; each should be its own row.
   - City of New York: Bureau of Bridges-PAR Analyst (smartrecruiters:3743990017362346;smartrecruiters:3743990017624126)
 
-## INFO: 251 jobs are shown from earlier runs (91 not shown by their source for 2+ days, 85 job-site listings past the 3-day search window, 38 on unchanged boards not due for a read, 37 missed by this run only); the oldest was last confirmed 2026-12-16.
+## INFO: 237 jobs are shown from earlier runs (85 job-site listings past the 3-day search window, 85 not shown by their source for 2+ days, 37 on unchanged boards not due for a read, 30 missed by this run only); the oldest was last confirmed 2026-12-16.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
   - Arrow Search Partners: Finance Analyst (last 2026-12-29)
