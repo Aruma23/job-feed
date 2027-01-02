@@ -1,6 +1,6 @@
 # Feed audit
 
-2027-01-01T23:55+00:00 · **WARN** · Published, with warnings.
+2027-01-02T04:56+00:00 · **WARN** · Published, with warnings.
 
 ## WARN: 1 rows hold two different openings from the same board.
 
@@ -8,16 +8,16 @@
 - What to do: Identity rules may be merging separate openings; each should be its own row.
   - City of New York: Bureau of Bridges-PAR Analyst (smartrecruiters:3743990017362346;smartrecruiters:3743990017624126)
 
-## INFO: 237 jobs are shown from earlier runs (85 job-site listings past the 3-day search window, 85 not shown by their source for 2+ days, 37 on unchanged boards not due for a read, 30 missed by this run only); the oldest was last confirmed 2026-12-16.
+## INFO: 779 jobs are shown from earlier runs (475 on unchanged boards not due for a read, 119 missed by this run only, 101 job-site listings past the 3-day search window, 84 not shown by their source for 2+ days); the oldest was last confirmed 2026-12-16.
 
 - What the feed did: Kept for up to 4 days after they were last seen; the confirm column says which, and 2+ days unconfirmed holds a job at C.
-  - Arrow Search Partners: Finance Analyst (last 2026-12-29)
-  - CFS: HRIS Reporting Analyst (last 2026-12-30)
-  - Navan: People Analyst (last 2026-12-30)
-  - Amazon.com: Senior Financial Analyst, NACF (last 2026-12-30)
-  - Evlo AI: Financial Analyst (last 2026-12-30)
+  - LifeStyles Healthcare: Senior FP & A - Analyst (last 2026-12-31)
+  - Accendra Health: Sales Administrator III (last 2026-12-30)
+  - DISH TV: Field Resource Coordinator (last 2026-12-30)
+  - Starock Group: LIHTC Acquisitions Analyst (last 2026-12-30)
+  - MongoDB: Senior Financial Analyst (last 2026-12-30)
 
-## INFO: 48 sets of rows share employer, title, place and description.
+## INFO: 49 sets of rows share employer, title, place and description.
 
 - What the feed did: Kept apart: employers sometimes post several seats with one description.
 - What to do: If the tracker shows these twice, tell Claude so identity can merge them.
